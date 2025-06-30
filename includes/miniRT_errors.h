@@ -1,18 +1,13 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   miniRT_errors.h                                    :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/06 16:00:22 by daromoli          #+#    #+#             */
-/*   Updated: 2025/06/30 15:00:41 by daromoli         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
 
 #ifndef MINIRT_ERRORS_H
 # define MINIRT_ERRORS_H
 
+//	Unix error codes
+# include <errno.h>
+# define SUCCESS		0		/*	Suckseed					*/
+# define E2SMALL 		41		/*	Argument list too short		*/
 
+//	Error messages
+# define E2SMALL_MSG	"Argument list too short"
 
 #endif
