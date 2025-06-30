@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/29 19:46:04 by daromoli          #+#    #+#             */
-/*   Updated: 2025/04/15 12:47:39 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/06/30 16:25:08 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,5 +60,12 @@ typedef struct s_scale
 
 //	Other functions in their respective files
 double_t	ft_scale(double_t num, t_scale old, t_scale new);
+
+typedef struct s_vector
+{
+	double_t	x;
+	double_t	y;
+	double_t	z;
+}				t_vector;
 
 #endif
