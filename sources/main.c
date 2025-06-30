@@ -1,20 +1,15 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   main.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/30 14:14:48 by daromoli          #+#    #+#             */
-/*   Updated: 2025/06/30 14:35:10 by daromoli         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
 
-#include <libft.h>
+#include <miniRT.h>
 
 int	main(int argc, char **argv)
 {
-	(void) argc;
+	if (argc < 2)
+		errno = E2SMALL;
+	else if (argc > 2)
+		errno = E2BIG;
+	if (errno != SUCCESS)
+		return (ft_print_error(PROG_NAME, NULL), errno);
+
 	(void) argv;
 	return (0);
 }

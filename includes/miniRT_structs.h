@@ -1,23 +1,101 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   miniRT_structs.h                                   :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/04 17:10:01 by daromoli          #+#    #+#             */
-/*   Updated: 2025/06/30 15:02:16 by daromoli         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
 
 #ifndef MINIRT_STRUCTS_H
 # define MINIRT_STRUCTS_H
 
 # include "miniRT_external.h"
+# include <libft.h>
 
 //	Abbreviations
-typedef unsigned int	t_uint;
+typedef unsigned int		t_uint;
 
+//	Color channel in TRGB coloring system
+//	(or https://en.wikipedia.org/wiki/Japanese_honorifics#Chan)
+typedef unsigned char		t_chan;
 
+//	Structs typedefs
+typedef struct s_scene		t_scene;
+typedef struct s_camera		t_camera;
+typedef struct s_ambient	t_ambient;
+typedef struct s_ligth		t_ligth;
+typedef union u_object		t_object;
+typedef struct s_sphere		t_sphere;
+typedef struct s_plane		t_plane;
+typedef struct s_cylinder	t_cylinder;
+typedef struct s_color		t_color;
+
+//	Scene struct
+struct s_scene
+{
+	t_camera	camera;
+	t_ambient	ambient;
+	t_ligth		*ligths;
+	t_object	*objects;
+};
+
+//	Camera struct
+struct s_camera
+{
+	t_vector	point;
+	t_vector	dir;
+	double_t	fov;
+};
+
+//	Ambient ligth struct
+struct s_ambient
+{
+	double_t	ratio;
+	t_color		color;
+};
+
+//	Ligth struct
+struct s_ligth
+{
+	t_vector	point;
+	double_t	ratio;
+	t_color		color;
+};
+
+//	Object struct
+union u_object
+{
+	t_sphere	sphere;
+	t_plane		plane;
+	t_cylinder	cylinder;
+};
+
+//	Sphere struct
+struct s_sphere
+{
+	t_vector	center;
+	double_t	diameter;
+	t_color		color;
+};
+
+//	Plane struct
+struct s_plane
+{
+	t_vector	point;
+	t_vector	normal;
+	t_color		color;
+};
+
+//	Cylinder struct
+struct s_cylinder
+{
+	t_vector	center;
+	t_vector	axis;
+	double_t	diameter;
+	double_t	height;
+	t_color		color;
+};
+
+//	RGB Color struct
+struct s_color
+{
+	t_chan		transparency;
+	t_chan		red;
+	t_chan		blue;
+	t_chan		green;
+};
 
 #endif
