@@ -17,6 +17,12 @@
 //	CODES
 # include "miniRT_enums.h"
 
+//	MATH
+# include "miniRT_math.h"
+
+//	MLX & IMAGES STUFF
+# include "miniRT_images.h"
+
 //	PROGRAM NAME
 # define PROG_NAME "miniRT"
 
