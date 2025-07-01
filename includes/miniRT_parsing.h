@@ -12,7 +12,11 @@
 char	*ft_safe_strjoin(char *s, char *s2, int frees);
 char	*ft_add_char(char **str, char c);
 int		skip_space(char *str, int i);
-
-
+int 	ambient_light(char *cordinate);
+int 	Camera(char *cordinate);
+int	 	Light(char *cordinate);
+int		Sphere(char *cordinate);
+int		Plane(char *cordinate);
+int		Cylinder(char *cordinate);
 
 #endif

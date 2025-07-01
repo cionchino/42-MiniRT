@@ -38,3 +38,4 @@ char	*ft_add_char(char **str, char c)
 		return (NULL);
 	return ("");
 }
+

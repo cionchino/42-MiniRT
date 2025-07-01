@@ -2,34 +2,27 @@
 
 static int check_format(char *line)
 {
-	int i;
 
-	i = skip_space(line, 0);
-	if(line[i] == 'A')
-	{
-		return (errno);
-	}
-	if(line[i] == 'C')
-	{
-		return (errno);
-	}
-	if(line[i] == 'L')
-	{
-		return (errno);
-	}
-	if(line[i] == 's' && line[i + 1] == 'p')
-	{
-		return (errno);
-	}
-	if(line[i] == 'p' && line[i + 1] == 'l')
-	{
-		return (errno);
-	}
-	if(line[i] == 'c' && line[i + 1] == 'y')
-	{
-		return (errno);
-	}
+	char **matrix;
 
+	matrix = ft_split(line, ' ');
+	if(matrix == NULL)
+		return (NULL);
+	if(ft_strncmp(matrix[0], "A", ft_strlen(matrix[0]) == 0))
+		ambient_light(&matrix[1]);
+	else if (ft_strncmp(matrix[0], "C", ft_strlen(matrix[0]) == 0))
+		Camera(&matrix[1]);
+	else if (ft_strncmp(matrix[0], "L", ft_strlen(matrix[0]) == 0))
+		Light(&matrix[1]);
+	else if (ft_strncmp(matrix[0], "sp", ft_strlen(matrix[0]) == 0))
+		Sphere(&matrix[1]);
+	else if (ft_strncmp(matrix[0], "pl", ft_strlen(matrix[0]) == 0))
+		Plane(&matrix[1]);
+	else if (ft_strncmp(matrix[0], "cy", ft_strlen(matrix[0]) == 0))
+		Cylinder(&matrix[1]);
+	else
+		errno == EINVAFF;
+	return (errno);
 }
 
 static char **reading(char *name_file)
@@ -37,7 +30,6 @@ static char **reading(char *name_file)
 	int fd;
 	char *line;
 
-	all_file = ft_calloc(1, 1);
 	fd = open(name_file, 777);
 	while(1)
 	{
@@ -53,9 +45,9 @@ static char **reading(char *name_file)
 
 int check_file(char *file)
 {
-	char *ins_file;
+	//char *ins_file;
 
-	ins_file = reading(file);
+	//ins_file = reading(file);
 	if((ins_file) != SUCCESS)
 	{
 		ft_print_error(PROG_NAME, file);
