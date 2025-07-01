@@ -37,8 +37,8 @@ struct s_color
 //	Camera struct
 struct s_camera
 {
-	t_vector	point;
-	t_vector	dir;
+	t_point3	point;
+	t_vector3	dir;
 	double_t	fov;
 };
 
@@ -52,7 +52,7 @@ struct s_ambient
 //	Ligth struct
 struct s_ligth
 {
-	t_vector	point;
+	t_point3	point;
 	double_t	ratio;
 	t_color		color;
 };
@@ -60,7 +60,7 @@ struct s_ligth
 //	Sphere struct
 struct s_sphere
 {
-	t_vector	center;
+	t_point3	center;
 	double_t	diameter;
 	t_color		color;
 };
@@ -68,16 +68,16 @@ struct s_sphere
 //	Plane struct
 struct s_plane
 {
-	t_vector	point;
-	t_vector	normal;
+	t_point3	point;
+	t_vector3	normal;
 	t_color		color;
 };
 
 //	Cylinder struct
 struct s_cylinder
 {
-	t_vector	center;
-	t_vector	axis;
+	t_point3	center;
+	t_vector3	axis;
 	double_t	diameter;
 	double_t	height;
 	t_color		color;
