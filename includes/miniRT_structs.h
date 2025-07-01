@@ -17,7 +17,8 @@ typedef struct s_scene		t_scene;
 typedef struct s_camera		t_camera;
 typedef struct s_ambient	t_ambient;
 typedef struct s_ligth		t_ligth;
-typedef union u_object		t_object;
+typedef union u_obj_union	t_obj_union;
+typedef struct s_object		t_object;
 typedef struct s_sphere		t_sphere;
 typedef struct s_plane		t_plane;
 typedef struct s_cylinder	t_cylinder;
@@ -55,12 +56,19 @@ struct s_ligth
 	t_color		color;
 };
 
-//	Object struct
-union u_object
+//	Object union
+union u_obj_union
 {
 	t_sphere	sphere;
 	t_plane		plane;
 	t_cylinder	cylinder;
+};
+
+//	Object struct
+struct s_object
+{
+	t_obj_type	type;
+	t_obj_union	object;
 };
 
 //	Sphere struct
