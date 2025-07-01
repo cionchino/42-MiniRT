@@ -3,6 +3,7 @@
 # define MINIRT_STRUCTS_H
 
 # include "miniRT_external.h"
+# include "miniRT_enums.h"
 # include <libft.h>
 
 //	Abbreviations
@@ -24,13 +25,13 @@ typedef struct s_plane		t_plane;
 typedef struct s_cylinder	t_cylinder;
 typedef struct s_color		t_color;
 
-//	Scene struct
-struct s_scene
+//	RGB Color struct
+struct s_color
 {
-	t_camera	camera;
-	t_ambient	ambient;
-	t_ligth		*ligths;
-	t_object	*objects;
+	t_chan		transparency;
+	t_chan		red;
+	t_chan		blue;
+	t_chan		green;
 };
 
 //	Camera struct
@@ -54,21 +55,6 @@ struct s_ligth
 	t_vector	point;
 	double_t	ratio;
 	t_color		color;
-};
-
-//	Object union
-union u_obj_union
-{
-	t_sphere	sphere;
-	t_plane		plane;
-	t_cylinder	cylinder;
-};
-
-//	Object struct
-struct s_object
-{
-	t_obj_type	type;
-	t_obj_union	object;
 };
 
 //	Sphere struct
@@ -97,13 +83,28 @@ struct s_cylinder
 	t_color		color;
 };
 
-//	RGB Color struct
-struct s_color
+//	Object union
+union u_obj_union
 {
-	t_chan		transparency;
-	t_chan		red;
-	t_chan		blue;
-	t_chan		green;
+	t_sphere	sphere;
+	t_plane		plane;
+	t_cylinder	cylinder;
+};
+
+//	Object struct
+struct s_object
+{
+	t_obj_type	type;
+	t_obj_union	object;
+};
+
+//	Scene struct
+struct s_scene
+{
+	t_camera	camera;
+	t_ambient	ambient;
+	t_ligth		*ligths;
+	t_object	*objects;
 };
 
 #endif
