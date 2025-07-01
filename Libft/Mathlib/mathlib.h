@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/29 19:46:04 by daromoli          #+#    #+#             */
-/*   Updated: 2025/06/30 16:25:08 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/01 14:52:21 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,9 @@
 
 //	Integers limits
 # include <limits.h>
+
+//	Boolean data type
+# include <stdbool.h>
 
 //	Define Pi
 # ifndef M_PI
@@ -52,6 +55,37 @@ t_complex	ft_c_division(t_complex z1, t_complex z2);
 //	Function in file complex_operations3.c
 t_complex	ft_c_pow(t_complex z, int exp);
 
+//	Structure of a 3D vector
+struct s_vector3
+{
+	double_t	x;
+	double_t	y;
+	double_t	z;
+};
+typedef struct s_vector3	t_vector3;
+typedef struct s_vector3	t_point3;
+
+//	Functions in file vector3_operations1.c
+t_vector3	v3_init(double_t x, double_t y, double_t z);
+double_t	v3_module2(t_vector3 v);
+double_t	v3_module(t_vector3 v);
+t_vector3	v3_sum(t_vector3 v1, t_vector3 v2);
+t_vector3	v3_diff(t_vector3 v1, t_vector3 v2);
+
+//	Functions in file vector3_operations2.c
+double_t	v3_dist2(t_point3 p1, t_point3 p2);
+double_t	v3_dist(t_point3 p1, t_point3 p2);
+t_vector3	v3_opposite(t_vector3 v);
+t_vector3	v3_scalar_prod(double_t k, t_vector3 v);
+t_vector3	v3_scalar_div(t_vector3 v, double_t t);
+
+//	Functions in file vector3_operations3.c
+t_vector3	v3_unit_vector(t_vector3 v);
+double_t	v3_dot_prod(t_vector3 v1, t_vector3 v2);
+t_vector3	v3_cross_prod(t_vector3 v1, t_vector3 v2);
+double_t	v3_scalar_triple_prod(t_vector3 v1, t_vector3 v2, t_vector3 v3);
+t_vector3	v3_vector_triple_prod(t_vector3 v1, t_vector3 v2, t_vector3 v3);
+
 typedef struct s_scale
 {
 	double_t	min;
@@ -60,12 +94,5 @@ typedef struct s_scale
 
 //	Other functions in their respective files
 double_t	ft_scale(double_t num, t_scale old, t_scale new);
-
-typedef struct s_vector
-{
-	double_t	x;
-	double_t	y;
-	double_t	z;
-}				t_vector;
 
 #endif

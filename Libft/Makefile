@@ -6,7 +6,7 @@
 #    By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/11/27 13:52:44 by daromoli          #+#    #+#              #
-#    Updated: 2025/06/30 14:44:05 by daromoli         ###   ########.fr        #
+#    Updated: 2025/07/01 14:52:38 by daromoli         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -92,7 +92,10 @@ MATH_SOURCES =		$(addprefix Mathlib/,			\
 					complex_operations1.c			\
 					complex_operations2.c			\
 					complex_operations3.c			\
-					ft_scale.c)
+					ft_scale.c						\
+					vector3_operations1.c			\
+					vector3_operations2.c			\
+					vector3_operations3.c)
 HEADERS =			Libft/original_libft.h			\
 					Personal-Libft/personal_libft.h	\
 					ft_printf/ft_printf.h			\
