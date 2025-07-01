@@ -48,9 +48,6 @@ int	ft_print_error(char *func, char *s)
 		ft_dprintf(STDERR_FILENO, "%s: %s\n", func, ft_strerror(ev));
 	else
 		ft_dprintf(STDERR_FILENO, "%s: %s: %s\n", func, s, ft_strerror(ev));
-	if (ev != errno)
-		perror("write");
-	errno = ev;
 	return (ev);
 }
 
@@ -73,6 +70,12 @@ static char	*ft_strerror(int errnmb)
 {
 	if (errnmb == E2SMALL)
 		return (E2SMALL_MSG);
+	else if (errnmb == EEMPTYF)
+		return (EEMPTYF_MSG);
+	else if (errnmb == EINVALF)
+		return (EINVALF_MSG);
+	else if (errnmb == EINVAFF)
+		return (EINVAFF_MSG);
 	else
 		return (strerror(errnmb));
 }
