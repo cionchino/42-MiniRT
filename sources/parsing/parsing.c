@@ -24,10 +24,10 @@ static int	check_file_valid(char *file)
 	return (errno = EINVALF, ft_print_error(PROG_NAME, file));
 }
 
-int	check_num_args(int argc)
+int	check_num_args(int argc, t_data data)
 {
 	if (argc < 2)
-		errno = E2SMALL;
+		data.errnmb = E2SMALL;
 	else if (argc > 2)
 		errno = E2BIG;
 	if (errno != SUCCESS)
@@ -35,7 +35,7 @@ int	check_num_args(int argc)
 	return (errno);
 }
 
-int	parse_scene(int argc, char **argv)
+int	parse_scene(int argc, char **argv, t_data data)
 {
 	errno = SUCCESS;
 	if (check_num_args(argc) != SUCCESS)

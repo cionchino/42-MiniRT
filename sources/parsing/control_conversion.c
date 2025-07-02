@@ -1,0 +1,47 @@
+#include <miniRT.h>
+
+/*
+check if a string has only digit 
+value but skips all the '.' if
+the flag skip is TRUE
+return TRUE if is all digit 
+else return FALSE
+*/
+int ft_is_num(char *num, int skip)
+{
+	int i;
+
+	i = 0;
+	while(num[i])
+	{
+		
+		if(ft_isdigit(num[i]) == FALSE)
+			return (FALSE);
+		i++;
+		while (num[i] == '.' && skip == TRUE)
+			i++;
+	}
+	return (TRUE);
+}
+/*
+check how many '.' there are.
+return TRUE if there are 0 or 1 '.'
+else return FALSE
+*/
+int ft_is_double(char *num)
+{
+	int i;
+	int num_point;
+
+	i = 0;
+	num_point = 0;
+	while(num[i])
+	{
+		if(ft_isdigit(num[i]) == '.')
+			num_point++;
+		if (num_point > 1)
+			return (FALSE);
+		i++;
+	}
+	return (TRUE);
+}

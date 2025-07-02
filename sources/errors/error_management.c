@@ -66,6 +66,7 @@ RETURN VALUE
 It returns a string containing the error message associated with the error
 number errnmb given as a parameter.
 */
+
 static char	*ft_strerror(int errnmb)
 {
 	if (errnmb == E2SMALL)

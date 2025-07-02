@@ -1,0 +1,56 @@
+#include <miniRT.h>
+
+static int fill_color(char **n, t_ambient *amb)
+{
+	int i;
+	long long value;
+	i = 0;
+	while(n[i])
+	{
+		if (ft_is_num(n[i], FALSE) == FALSE)
+			return (FALSE);
+		i++;
+	}
+	if(atol(n[0]) < 0 || atol(n[0]) > 255)
+		return(FALSE);
+	amb->color.red = (int) atol(n[0]);
+	if(atol(n[1]) < 0 || atol(n[1]) > 255)
+		return(FALSE);
+	amb->color.red = (int) atol(n[1]);
+	if(atol(n[2]) < 0 || atol(n[2]) > 255)
+		return(FALSE);
+	amb->color.red = (int) atol(n[2]);
+	return (TRUE);
+}
+
+static int fill_ratio(char *num, t_ambient *amb)
+{
+
+	if(ft_is_num(num, TRUE) == FALSE || ft_is_double(num) == FALSE)
+		return(FALSE);
+	if(ft_atof(num) > 1 || ft_atof(num) < 0)
+		return (FALSE);
+	amb->ratio = ft_atof(num);
+	return (TRUE);
+}
+
+t_ambient ambient_light(char **cordinate)
+{
+	t_ambient ambient;
+	char **color;
+	int value;
+
+	color = split(cordinate[1], ',');
+	if(color == NULL)
+	{
+		errno = EINVAFF;
+		return ambient;
+	}
+	if( fill_ratio(cordinate[0], &ambient) == FALSE || \
+		fill_ratio(color, &ambient) == FALSE)
+	{
+		errno = EINVAFF;
+		return ambient;
+	}
+	return (free_matrix(color), ambient);
+}

@@ -4,10 +4,11 @@ static int check_format(char *line)
 {
 
 	char **matrix;
+	int		error;
 
 	matrix = ft_split(line, ' ');
 	if(matrix == NULL)
-		return (NULL);
+		return (errno);
 	if(ft_strncmp(matrix[0], "A", ft_strlen(matrix[0]) == 0))
 		ambient_light(&matrix[1]);
 	else if (ft_strncmp(matrix[0], "C", ft_strlen(matrix[0]) == 0))
@@ -22,10 +23,10 @@ static int check_format(char *line)
 		Cylinder(&matrix[1]);
 	else
 		errno == EINVAFF;
-	return (errno);
+	return (free(matrix), errno);
 }
 
-static char **reading(char *name_file)
+static int reading(char *name_file)
 {
 	int fd;
 	char *line;
@@ -36,7 +37,8 @@ static char **reading(char *name_file)
 		line = get_next_line(fd);
 		if(line == NULL)
 			break;
-		if(check_format(line))
+		if(check_format(line) != SUCCESS)
+
 	}
 	return (all_file);
 }
