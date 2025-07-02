@@ -26,8 +26,10 @@ typedef struct s_mlx
 	t_image		img;			/*	Actual image of the fractal		*/
 }				t_mlx;
 
-# define ASPECT_RATIO	16.0 / 9.0
-# define IMG_HEIGHT		720
-# define IMG_WIDTH		(int) IMG_HEIGHT * ASPECT_RATIO
+//# define ASPECT_RATIO	16.0 / 9.0
+# define HEIGHT		720
+# define WIDTH		1280
+
+# define WINDOW_TITLE	"Best miniRT ever!"
 
 #endif
