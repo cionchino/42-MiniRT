@@ -60,3 +60,5 @@ dkms.conf
 # Executable names
 */miniRT
 miniRT
+*/miniRT_test
+miniRT_test
