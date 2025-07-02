@@ -6,7 +6,7 @@
 #    By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/11/27 13:52:44 by daromoli          #+#    #+#              #
-#    Updated: 2025/07/01 14:52:38 by daromoli         ###   ########.fr        #
+#    Updated: 2025/07/02 15:38:41 by daromoli         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -77,7 +77,8 @@ PERSONAL_SOURCES =	$(addprefix Personal-Libft/,	\
 					ft_strmap.c						\
 					ft_atof.c						\
 					ft_lstrmnode.c					\
-					ft_ltoa.c)
+					ft_ltoa.c						\
+					alt_free.c)
 PRINTF_SOURCES =	$(addprefix ft_printf/,			\
 					ft_printf.c						\
 					ft_put_char.c					\

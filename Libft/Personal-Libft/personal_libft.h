@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/31 10:23:30 by daromoli          #+#    #+#             */
-/*   Updated: 2025/05/08 16:22:54 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/02 15:38:56 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,5 +22,7 @@ char	*ft_strmap(const char *s, int (*f)(int));
 double	ft_atof(const char *nptr);
 char	*ft_ltoa(long n);
 void	ft_lstrmnode(t_list **lst, t_list *node_to_rm, void (*del)(void *));
+void	free_char_matrix2(void *p);
+void	free_char_matrix3(void *p);
 
 #endif
