@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/24 18:21:26 by daromoli          #+#    #+#             */
-/*   Updated: 2025/06/30 16:03:23 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/02 15:31:17 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,9 +48,6 @@ int	ft_print_error(char *func, char *s)
 		ft_dprintf(STDERR_FILENO, "%s: %s\n", func, ft_strerror(ev));
 	else
 		ft_dprintf(STDERR_FILENO, "%s: %s: %s\n", func, s, ft_strerror(ev));
-	if (ev != errno)
-		perror("write");
-	errno = ev;
 	return (ev);
 }
 

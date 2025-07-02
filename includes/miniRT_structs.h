@@ -4,6 +4,7 @@
 
 # include "miniRT_external.h"
 # include "miniRT_enums.h"
+# include "miniRT_images.h"
 # include <libft.h>
 
 //	Abbreviations
