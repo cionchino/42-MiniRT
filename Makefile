@@ -6,7 +6,7 @@
 #    By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/02/17 09:59:56 by daromoli          #+#    #+#              #
-#    Updated: 2025/06/30 16:07:42 by daromoli         ###   ########.fr        #
+#    Updated: 2025/07/02 15:45:01 by daromoli         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,8 +16,17 @@ NAME = miniRT
 
 
 #	Source files
-SOURCES =	sources/main.c				\
-			sources/errors/error_management.c
+SOURCES =	sources/main.c							\
+			$(addprefix sources/cleanup/,			\
+			cleanup.c)								\
+			$(addprefix sources/errors/,			\
+			error_management.c)						\
+			$(addprefix sources/math_utils/,		\
+			rays.c)									\
+			$(addprefix sources/mlx/,				\
+			colors_management.c						\
+			colors_utils.c							\
+			init_mlx.c)
 HEADERS =	
 
 

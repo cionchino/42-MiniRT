@@ -3,13 +3,19 @@
 
 int	main(int argc, char **argv)
 {
-	if (argc < 2)
-		errno = E2SMALL;
-	else if (argc > 2)
-		errno = E2BIG;
-	if (errno != SUCCESS)
-		return (ft_print_error(PROG_NAME, NULL), errno);
+	t_data	*data;
 
+	(void) argc;
 	(void) argv;
-	return (0);
+	data = ft_calloc(1, sizeof(t_data));
+	if (data == NULL)
+		return (ft_malloc_error(NULL, NULL), errno);
+	data->mlx = ft_init_mlx();
+	if (data->mlx == NULL)
+		return (free(data), errno);
+	data->scene = NULL;
+	// ...
+	mlx_loop(data->mlx->mlx_session);
+	ft_cleanup(data);
+	return (EXIT_SUCCESS);
 }

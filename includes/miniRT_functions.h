@@ -5,10 +5,56 @@
 # include "miniRT_external.h"
 # include "miniRT_enums.h"
 # include "miniRT_structs.h"
+# include "miniRT_math.h"
 
-//	Prototypes of functions in file ...
+//
+//		CLEANUP
+
+//	Prototypes of functions in file cleanup.c
+void	ft_cleanup(void *p);
+void	ft_clean_mlx(void *p);
+void	ft_clean_scene(void *p);
+int		ft_handle_close(t_data *data);
+
+//
+//		ERRORS
+
+//	Prototypes of functions in file error_management.c
 int		ft_print_error(char *func, char *s);
 void	ft_malloc_error(void *p, void (*free)(void *));
 
+//
+//		MATH_UTILS
+
+//	Prototypes of functions in file rays.c
+t_point3	ray_param_point(t_ray ray, double_t t);
+
+//
+//		MLX
+
+//	Prototypes of functions in file colors_management.c
+void	ft_pixel_put(t_image *img, int x, int y, int color);
+int		ft_get_pixel_color(t_image *img, int x, int y);
+
+//	Prototypes of functions in file colors_utils.c
+int		ft_create_trgb(int transparency, int red, int green, int blue);
+int		ft_get_transparency(int trgb);
+int		ft_get_red(int trgb);
+int		ft_get_green(int trgb);
+int		ft_get_blue(int trgb);
+
+//	Prototypes of functions in file init_mlx.c
+t_mlx	*ft_init_mlx(void);
+
+//
+//		PARSING
+
+//
+
+//
+//		MAIN
+
+//	Prototypes of functions in file main.c
+int		main(int argc, char **argv);
 
 #endif
