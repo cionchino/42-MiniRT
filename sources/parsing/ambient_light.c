@@ -34,7 +34,7 @@ static int fill_ratio(char *num, t_ambient *amb)
 	return (TRUE);
 }
 
-t_ambient ambient_light(char **cordinate)
+t_ambient ambient_light(char **cordinate, t_data *data)
 {
 	t_ambient ambient;
 	char **color;
@@ -43,13 +43,13 @@ t_ambient ambient_light(char **cordinate)
 	color = split(cordinate[1], ',');
 	if(color == NULL)
 	{
-		errno = EINVAFF;
+		data->errnmb= EINVAFF;
 		return ambient;
 	}
 	if( fill_ratio(cordinate[0], &ambient) == FALSE || \
 		fill_ratio(color, &ambient) == FALSE)
 	{
-		errno = EINVAFF;
+		data->errnmb = EINVAFF;
 		return ambient;
 	}
 	return (free_matrix(color), ambient);
