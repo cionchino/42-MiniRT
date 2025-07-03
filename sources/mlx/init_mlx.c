@@ -1,21 +1,53 @@
 
 #include <miniRT.h>
 
-static void	ft_init_events(t_mlx *mlx);
+static void	ft_init_events(t_data *data);
 
 /*
 PARAMETERS
-argv:		argument vector of the program fractol
-set_num:	identifier of the fractal
-z0:			starting complex value for the iterations
+argc:	argument counter
+argv:	argume t vector
 
 DESCRIPTION
-This function initialize the window and image for the fractal, all the value in
-the frac struct, the events hooks, the color palette, based on the set_num iden-
-tifier and the starting value z0.
+This function initialize the data structure, which will contain the scene to
+render, the mlx stuff and the error number.
 
 RETURN VALUE
+Struct data which contains all the info of the program.
+*/
+t_data	*ft_init_data(int argc, char **argv)
+{
+	t_data	*data;
+
+	data = (t_data *) ft_calloc(1, sizeof(t_data));
+	if (data == NULL)
+		return (ft_malloc_error(NULL, NULL), NULL);
+	data->errnmb = SUCCESS;
+	// LUIS METTI QUA IL TUO PARSING
+	//data->scene = ft_init_scene(argc, argv);
+	//if (data->scene == NULL)
+	//	return (free(data), NULL);		// Sistemare il ritorno
+	(void) argc;	// Messo per compilare con -Wall -Wextra -Werror
+	(void) argv;	// Messo per compilare con -Wall -Wextra -Werror
+	data->scene = NULL;		// Da rimuovere
+	data->mlx = ft_init_mlx();
+	if (data->mlx == NULL)
+		return (ft_clean_scene(data->scene), free(data), NULL);
+	ft_init_events(data);
+	return (data);
+}
+
+
+/*
+PARAMETERS
 None.
+
+DESCRIPTION
+This function initialize the mlx session, the window and the image for the
+render.
+
+RETURN VALUE
+Struct mlx which contains all the info to display the image on the screen.
 
 EXPLANATION
 To show something on the screen using the mlx, I need to initialize 3 things: a
@@ -43,7 +75,7 @@ t_mlx	*ft_init_mlx(void)
 {
 	t_mlx	*mlx;
 
-	mlx = ft_calloc(1, sizeof(t_mlx));
+	mlx = (t_mlx *) ft_calloc(1, sizeof(t_mlx));
 	if (mlx == NULL)
 		return (ft_malloc_error(NULL, NULL), NULL);
 	mlx->name = ft_strdup(WINDOW_TITLE);
@@ -61,31 +93,14 @@ t_mlx	*ft_init_mlx(void)
 		return (ft_malloc_error(mlx, ft_clean_mlx), NULL);
 	mlx->img.addr = mlx_get_data_addr(mlx->img.image, &mlx->img.bpp, \
 		&mlx->img.line_len, &mlx->img.endian);
-	ft_init_events(mlx);
+	if (mlx->img.addr == NULL)
+		return (ft_malloc_error(mlx, ft_clean_mlx), NULL);
 	return (mlx);
 }
 
 /*
 PARAMETERS
-frac:		struct that contains all the information about the fractal to render
-set_num:	identifier of the fractal
-z0:			starting complex value for the iterations
-
-DESCRIPTION
-This function initialize all the value in the frac struct, based on the set_num
-identifier and the starting value z0.
-
-RETURN VALUE
-None.
-*/
-/* void	ft_init_data(t_fractal *frac, int set_num, t_complex z0)
-{
-	
-} */
-
-/*
-PARAMETERS
-frac:	struct which contains all the information about the fractal to render
+data:	struct which contains all the information of the program
 
 DESCRIPTION
 This function initialize the events hook of the program.
@@ -110,12 +125,12 @@ which it will be populated by the fifth parameter of mlx_hook.
 More information about the mlx events can be found in the documentation:
 https://harm-smits.github.io/42docs/libs/minilibx/events.html
 */
-static void	ft_init_events(t_mlx *mlx)
+static void	ft_init_events(t_data *data)
 {
 	/* mlx_hook(mlx->mlx_window, KeyPress, KeyPressMask, \
 		ft_handle_keys, mlx);
 	mlx_hook(mlx->mlx_window, ButtonPress, ButtonPressMask, \
 		ft_handle_mouse, mlx); */
-	mlx_hook(mlx->mlx_window, DestroyNotify, StructureNotifyMask, \
-		ft_handle_close, mlx);
+	mlx_hook(data->mlx->mlx_window, DestroyNotify, StructureNotifyMask, \
+		ft_handle_close, data);
 }

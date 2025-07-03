@@ -40,6 +40,7 @@ void	ft_clean_scene(void *p)
 	if (p == NULL)
 		return ;
 	scene = (t_scene *) p;
+	(void) scene;
 	// LUIS AGGIUNGI COSA VUOI
 }
 

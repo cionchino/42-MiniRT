@@ -5,15 +5,9 @@ int	main(int argc, char **argv)
 {
 	t_data	*data;
 
-	(void) argc;
-	(void) argv;
-	data = ft_calloc(1, sizeof(t_data));
+	data = ft_init_data(argc, argv);
 	if (data == NULL)
-		return (ft_malloc_error(NULL, NULL), errno);
-	data->mlx = ft_init_mlx();
-	if (data->mlx == NULL)
-		return (free(data), errno);
-	data->scene = NULL;
+		return (errno);
 	// ...
 	mlx_loop(data->mlx->mlx_session);
 	ft_cleanup(data);
