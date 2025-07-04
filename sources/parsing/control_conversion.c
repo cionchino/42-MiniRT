@@ -45,3 +45,28 @@ int ft_is_double(char *num)
 	}
 	return (TRUE);
 }
+
+/*
+check if a string has only digit 
+value but skips all the '.' if
+the flag skip is TRUE(but ignore the first sign)
+return TRUE if is all digit 
+else return FALSE
+*/
+int ft_is_num_sign(char *num, int skip)
+{
+	int i;
+
+	i = 0;
+	while(num[i])
+	{
+		if((num[i] == '-' || num[i] == '+') && i == 0)
+			i++;
+		if(ft_isdigit(num[i]) == FALSE)
+			return (FALSE);
+		i++;
+		while (num[i] == '.' && skip == TRUE)
+			i++;
+	}
+	return (TRUE);
+}

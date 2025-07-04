@@ -37,12 +37,14 @@ int	check_num_args(int argc, t_data *data)
 
 int	parse_scene(int argc, char **argv, t_data *data)
 {
-	data->errnmb = SUCCESS;
+	data->scene->ambient = NULL;
+	data->scene->ligths = NULL;
+	data->scene->camera = NULL;
+	data->scene->objects = NULL;
 	if (check_num_args(argc, data) != SUCCESS)
 		return (data->errnmb);
 	if(check_file_valid(argv[1], data) != SUCCESS)
 		return (data->errnmb);
 	if(read_file(argv[1], data) != SUCCESS)
 		return (data->errnmb);
-
 }

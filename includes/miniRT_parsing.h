@@ -16,15 +16,16 @@ int		skip_space(char *str, int i);
 
 int ft_is_num(char *num, int skip);
 int ft_is_double(char *num);
+int ft_is_num_sign(char *num, int skip);
 
 /*--------------------------------*/
 
-t_ambient 	*ambient_light(char *cordinate, t_data *data);
-t_camera 	*Camera(char *cordinate, t_data *data);
-t_ligth	 	*Light(char *cordinate, t_data *data);
-t_sphere	*Sphere(char *cordinate, t_data *data);
-t_plane		*Plane(char *cordinate, t_data *data);
-t_cylinder	*Cylinder(char *cordinate, t_data *data);
+t_ambient 	*ambient_light(char *coordinate, t_data *data);
+t_camera 	*Camera(char *coordinate, t_data *data);
+t_ligth	 	*Light(char *coordinate, t_data *data);
+t_sphere	*Sphere(char *coordinate, t_data *data);
+t_plane		*Plane(char *coordinate, t_data *data);
+t_cylinder	*Cylinder(char *coordinate, t_data *data);
 
 /*--------------------------------*/
 
