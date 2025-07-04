@@ -88,23 +88,23 @@ struct s_cylinder
 //	Object union
 union u_obj_union
 {
-	t_sphere	sphere;
-	t_plane		plane;
-	t_cylinder	cylinder;
+	t_sphere	*sphere;
+	t_plane		*plane;
+	t_cylinder	*cylinder;
 };
 
 //	Object struct
 struct s_object
 {
 	t_obj_type	type;
-	t_obj_union	object;
+	t_obj_union	*object;
 };
 
 //	Scene struct
 struct s_scene
 {
-	t_camera	camera;
-	t_ambient	ambient;
+	t_camera	*camera;
+	t_ambient	*ambient;
 	t_ligth		*ligths;
 	t_object	*objects;
 };
@@ -113,6 +113,7 @@ struct s_data
 {
 	t_mlx		*mlx;
 	t_scene		*scene;
+	t_render	*render;
 	t_chan		errnmb;
 };
 
