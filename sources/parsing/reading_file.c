@@ -9,9 +9,9 @@ static int check_format(char *line, t_data *data)
 	if(matrix == NULL)
 		return (errno);
 	if(ft_strncmp(matrix[0], "A", ft_strlen(matrix[0])) == 0)
-	data->scene->ambient = ambient_light(&matrix[1], data);
+		data->scene->ambient = ambient_light(&matrix[1], data);
 	else if (ft_strncmp(matrix[0], "C", ft_strlen(matrix[0])) == 0)
-		Camera(&matrix[1], data);
+		data->scene->camera =  Camera(&matrix[1], data);
 	else if (ft_strncmp(matrix[0], "L", ft_strlen(matrix[0])) == 0)
 		Light(&matrix[1], data);
 	else if (ft_strncmp(matrix[0], "sp", ft_strlen(matrix[0])) == 0)

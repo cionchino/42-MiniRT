@@ -1,10 +1,5 @@
 #include <miniRT.h>
 
-int Camera(char **cordinate, t_data *data)
-{
-
-}
-
 int Light(char **cordinate, t_data *data)
 {
 

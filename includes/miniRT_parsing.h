@@ -19,12 +19,12 @@ int ft_is_double(char *num);
 
 /*--------------------------------*/
 
-int 	ambient_light(char *cordinate, t_data *data);
-int 	Camera(char *cordinate, t_data *data);
-int	 	Light(char *cordinate, t_data *data);
-int		Sphere(char *cordinate, t_data *data);
-int		Plane(char *cordinate, t_data *data);
-int		Cylinder(char *cordinate, t_data *data);
+t_ambient 	*ambient_light(char *cordinate, t_data *data);
+t_camera 	*Camera(char *cordinate, t_data *data);
+t_ligth	 	*Light(char *cordinate, t_data *data);
+t_sphere	*Sphere(char *cordinate, t_data *data);
+t_plane		*Plane(char *cordinate, t_data *data);
+t_cylinder	*Cylinder(char *cordinate, t_data *data);
 
 /*--------------------------------*/
 

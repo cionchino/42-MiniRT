@@ -41,7 +41,11 @@ void	ft_clean_scene(void *p)
 		return ;
 	scene = (t_scene *) p;
 	(void) scene;
-	// LUIS AGGIUNGI COSA VUOI
+	free_camera(&scene->camera);
+	free_ambient(&scene->ambient);
+	free_ligths(&scene->ligths);
+	free_objects(&scene->objects);
+	free(scene);
 }
 
 /*
