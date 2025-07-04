@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/24 18:21:26 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/02 15:31:17 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/04 15:31:46 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,11 +38,8 @@ The value of errno is saved in the ev variable, so if the write function in
 ft_dprintf fails (and changes the value of errno), the errno value of the
 original error is not lost and can be returned.
 */
-int	ft_print_error(char *func, char *s)
+int	ft_print_error(char *func, char *s, int ev)
 {
-	int	ev;
-
-	ev = errno;
 	ft_dprintf(STDERR_FILENO, "Error\n");
 	if (s == NULL)
 		ft_dprintf(STDERR_FILENO, "%s: %s\n", func, ft_strerror(ev));
@@ -70,6 +67,8 @@ static char	*ft_strerror(int errnmb)
 {
 	if (errnmb == E2SMALL)
 		return (E2SMALL_MSG);
+	else if (errnmb == EMACROS)
+		return (EMACROS_MSG);
 	else
 		return (strerror(errnmb));
 }
@@ -90,7 +89,7 @@ None.
 */
 void	ft_malloc_error(void *p, void (*free)(void *))
 {
-	errno = ft_print_error("malloc", NULL);
+	errno = ft_print_error("malloc", NULL, errno);
 	if (p == NULL || free == NULL)
 		return ;
 	(*free)(p);
