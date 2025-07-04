@@ -6,6 +6,7 @@
 # include "miniRT_enums.h"
 # include "miniRT_structs.h"
 # include "miniRT_math.h"
+# include "miniRT_images.h"
 
 //
 //		CLEANUP
@@ -20,7 +21,7 @@ int			ft_handle_close(t_data *data);
 //		ERRORS
 
 //	Prototypes of functions in file error_management.c
-int			ft_print_error(char *func, char *s);
+int			ft_print_error(char *func, char *s, int ev);
 void		ft_malloc_error(void *p, void (*free)(void *));
 
 //
@@ -43,9 +44,15 @@ int			ft_get_red(int trgb);
 int			ft_get_green(int trgb);
 int			ft_get_blue(int trgb);
 
+//
+//		INIT
+
 //	Prototypes of functions in file init_mlx.c
 t_data		*ft_init_data(int argc, char **argv);
 t_mlx		*ft_init_mlx(void);
+
+//	Prototypes of functions in file init_render.c
+t_render	*ft_init_rendering_options(t_scene *scene);
 
 //
 //		PARSING

@@ -6,7 +6,7 @@ static void	ft_init_events(t_data *data);
 /*
 PARAMETERS
 argc:	argument counter
-argv:	argume t vector
+argv:	argument vector
 
 DESCRIPTION
 This function initialize the data structure, which will contain the scene to

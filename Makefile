@@ -6,7 +6,7 @@
 #    By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/02/17 09:59:56 by daromoli          #+#    #+#              #
-#    Updated: 2025/07/02 15:45:01 by daromoli         ###   ########.fr        #
+#    Updated: 2025/07/04 14:34:21 by daromoli         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -25,8 +25,10 @@ SOURCES =	sources/main.c							\
 			rays.c)									\
 			$(addprefix sources/mlx/,				\
 			colors_management.c						\
-			colors_utils.c							\
-			init_mlx.c)
+			colors_utils.c)							\
+			$(addprefix sources/init/,				\
+			init_mlx.c								\
+			init_render.c)
 HEADERS =	
 
 

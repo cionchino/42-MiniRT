@@ -7,6 +7,9 @@
 # include "miniRT_structs.h"
 # include <libft.h>
 
+//	Abbreviations
+typedef unsigned int		t_uint;
+
 //	Struct that defines an image
 typedef struct s_image
 {
@@ -33,6 +36,11 @@ typedef struct s_mlx
 # define SAMPLES_PER_PIXELS	10
 # define MAX_DEPTH			10
 
+//
+# define WIDTH_MAX			15360
+# define HEIGHT_MAX			15360
+
+//
 # define WINDOW_TITLE	"Best miniRT ever!"
 
 typedef struct s_render		t_render;
@@ -73,7 +81,7 @@ struct s_viewport
 	t_vector3	v;
 	t_vector3	pixel_delta_u;
 	t_vector3	pixel_delta_v;
-	t_point3	upper_left_corner;
+	t_point3	up_left_corner;
 	t_point3	pixel_00_location;
 };
 
