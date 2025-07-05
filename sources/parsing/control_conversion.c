@@ -70,3 +70,22 @@ int ft_is_num_sign(char *num, int skip)
 	}
 	return (TRUE);
 }
+
+/*
+check if the number of arguments
+in the args array is equal to num required
+return TRUE if the number of arguments is equal to num
+else return FALSE
+*/
+
+num_args(char **args, int num)
+{
+	int i;
+
+	i = 0;
+	while(args[i])
+		i++;
+	if(i != num)
+		return (FALSE);
+	return (TRUE);
+}

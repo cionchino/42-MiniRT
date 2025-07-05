@@ -11,15 +11,17 @@ static int fill_color(char **n, t_ambient *amb)
 			return (FALSE);
 		i++;
 	}
+	if(i != 3)
+		return (FALSE);
 	if(atol(n[0]) < 0 || atol(n[0]) > 255)
 		return(FALSE);
 	amb->color.red = (int) atol(n[0]);
 	if(atol(n[1]) < 0 || atol(n[1]) > 255)
 		return(FALSE);
-	amb->color.red = (int) atol(n[1]);
+	amb->color.green = (int) atol(n[1]);
 	if(atol(n[2]) < 0 || atol(n[2]) > 255)
 		return(FALSE);
-	amb->color.red = (int) atol(n[2]);
+	amb->color.blue = (int) atol(n[2]);
 	return (TRUE);
 }
 
@@ -39,6 +41,8 @@ t_ambient *ambient_light(char **coordinate, t_data *data)
 	t_ambient *ambient;
 	char **color;
 
+	if (num_args(coordinate, 2) == FALSE || data->scene->ambient != NULL)
+		return (data->errnmb = EINVAFF, NULL);
 	ambient = malloc(sizeof(t_ambient));
 	if(ambient == NULL)
 	{
@@ -52,7 +56,7 @@ t_ambient *ambient_light(char **coordinate, t_data *data)
 		return (free(ambient), NULL);
 	}
 	if( fill_ratio(coordinate[0], ambient) == FALSE || \
-		fill_ratio(color, ambient) == FALSE)
+		fill_color(color, ambient) == FALSE)
 	{
 		data->errnmb = EINVAFF;
 		free(ambient);

@@ -1,0 +1,89 @@
+#include <miniRT.h>
+
+static void fill_ratio(t_data *data, t_ligth *light, char *value)
+{
+	if (ft_is_num_sign(value, TRUE) == FALSE \
+	|| ft_is_double(value) == FALSE)
+		data->errnmb = EINVAFF;
+	if (data->errnmb == EINVAFF)
+		return (free(light), NULL);
+	if(ft_atof(value) > 1 || ft_atof(value) < 0)
+	{
+		data->errnmb = EINVAFF;
+		return (free(light), NULL);
+	}
+	light->ratio = ft_atof(value);
+}
+static void fill_coordinate(t_data *data, t_camera *camera, char **matrix)
+{
+	int i;
+
+	i = 0;
+	while (matrix[i] != NULL)
+	{
+		if (ft_is_num_sign(matrix[i], TRUE) == FALSE || \
+			ft_is_double(matrix[i]) == FALSE)
+			data->errnmb = EINVAFF;
+		i++;
+	}
+	if (i != 3)
+		data->errnmb = EINVAFF;
+	if (data->errnmb == EINVAFF)
+		return(free_matrix(matrix));
+	camera->point.x = ft_atof(matrix[0]);
+	camera->point.y = ft_atof(matrix[1]);
+	camera->point.z = ft_atof(matrix[2]);
+	free_matrix(matrix);
+}
+static int  fill_color(t_data *data, t_ligth *light, char **matrix)
+{
+	int i;
+
+	i = 0;
+	while (matrix[i] != NULL)
+	{
+		if (ft_is_num(matrix[i], FALSE) == FALSE)
+			return (FALSE);
+		i++;
+	}
+	if (i != 3)
+		return (FALSE);
+	if (atol(matrix[0]) < 0 || atol(matrix[0]) > 255)
+		return (FALSE);
+	light->color.red = (int)atol(matrix[0]);
+	if (atol(matrix[1]) < 0 || atol(matrix[1]) > 255)
+		return (FALSE);
+	light->color.green = (int)atol(matrix[1]);
+	if (atol(matrix[2]) < 0 || atol(matrix[2]) > 255)
+		return (FALSE);
+	light->color.blue = (int)atol(matrix[2]);
+	return (TRUE);
+}
+t_ligth *Light(char **coordinate, t_data *data)
+{
+	t_ligth *light;
+	char **matrix;
+
+	if (num_args(coordinate, 3) == FALSE || data->scene->ligths != NULL)
+		return (data->errnmb = EINVAFF, NULL);
+	light = malloc(sizeof(t_ligth));
+	if (light == NULL)
+	{
+		data->errnmb = EINVAFF;
+		return (NULL);
+	}
+	matrix = split(coordinate[0], ',');
+	if(matrix == NULL)
+		return (data->errnmb = EINVAFF, free(light), NULL);
+	fill_coordinate(data, light, matrix);
+	if(data->errnmb == EINVAFF)
+		return (free_matrix(matrix), free(light), NULL);
+	matrix = split(coordinate[1], ',');
+	if(matrix == NULL);
+		return (data->errnmb = EINVAFF, free(light), NULL);
+	if (fill_color(data, light, matrix) == FALSE)
+		return (free_matrix(matrix), free(light), NULL);
+	free_matrix(matrix);
+	fill_ratio(data, light, coordinate[2]);
+	return (light);
+}
