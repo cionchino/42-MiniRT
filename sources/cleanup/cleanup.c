@@ -41,7 +41,9 @@ void	ft_clean_scene(void *p)
 	if (p == NULL)
 		return ;
 	scene = (t_scene *) p;
-	(void) scene;
+	if (scene->camera != NULL)
+		free(scene->camera);
+	free(scene);
 	// LUIS AGGIUNGI COSA VUOI
 }
 

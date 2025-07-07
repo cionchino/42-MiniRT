@@ -1,0 +1,66 @@
+
+#include <miniRT.h>
+
+/*
+
+
+EXPLANATION
+The ray which starts from O (the camera) and goes int hte direction dir is:
+ray:		P(t) = O + t * dir
+The sphere centered in C of radius r has equation:
+sphere:		(C - P) • (C - P) = r^2
+Replacing P(t) from the ray equation into the sphere equation, with some
+calculations we obtain the quadratic equation below:
+	t^2 dir • dir - 2t dir • (C - O) + (C - O) • (C - O) - r^2 = 0
+In this equation
+	a = dir • dir
+	b = - 2 * dir • (C - O)
+	c = (C - O) • (C - O)
+And it is solved in t using the quadratic formula
+	delta = b^2 - 4ac
+	t = [-b ± sqrt(delta)] / 2a
+See: https://en.wikipedia.org/wiki/Quadratic_formula
+Since b has a -2 factor in it, we can use b = -2h, with h = dir • (C - O).
+This simplifies the quadratic formula to
+	delta = h^2 - ac
+	t = [h ± sqrt(delta)] / a
+And the simplified calculations for a, h, c are:
+	a = |dir|^2
+	h = dir • (C - O)
+	c = |C - O|^2 - r^2
+*/
+bool	hit_sphere(t_point3	center, double_t r, t_ray ray, t_hit *record)
+{
+	t_vector3	oc;
+	double_t	a;
+	double_t	h;
+	double_t	delta;
+	double_t	root;
+
+	oc = v3_diff(center, ray.origin);
+	a = v3_module2(ray.dir);
+	h = v3_dot_prod(ray.dir, oc);
+	delta = (h * h) - (a * (v3_module2(oc) - (r * r)));
+	if (delta < 0)	
+		return (FALSE);
+	root = (h - sqrt(delta)) / a;
+	if (sphere_acceptable_range(root) == FALSE)
+	{
+		root = (h + sqrt(delta)) / a;
+		if (sphere_acceptable_range(root) == FALSE)
+			return (FALSE);
+	}
+	record->t = root;
+	record->point = ray_param_point(ray, root);
+	record->normal = v3_scalar_div(v3_diff(record->point, center), r);
+	record->front_face = FALSE;
+	return (TRUE);
+}
+
+bool	sphere_acceptable_range(double_t t)
+{
+	if (t < 0)
+		return (FALSE);
+	else
+		return (TRUE);
+}
