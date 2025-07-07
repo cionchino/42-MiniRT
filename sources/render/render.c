@@ -48,13 +48,20 @@ static int		ft_ray_color(t_ray ray)
 	t_hit		record;
 
 	// DA CAMBIARE PER FARE L'EFFETTIVO RAY TRACING
-	if (hit_sphere((t_point3) {0, 0, 3}, 0.5, ray, &record) == TRUE)
-		return (ft_create_trgb(0, 255, 0, 0));
-	unit_dir = v3_unit_vector(ray.dir);
-	a = 0.5 * (unit_dir.y + 1.0);
 	color.transparency = 0;
-	color.red = (t_chan) ((1.0 - a) * 255 + a * 127.5);
-	color.green = (t_chan) ((1.0 - a) * 255 + a * 178.5);
-	color.blue = (t_chan) ((1.0 - a) * 255 + a * 255);
+	if (hit_sphere((t_point3) {0, 0, 3}, 0.5, ray, &record) == TRUE)
+	{
+		color.red = (t_chan) (127.5 * (record.normal.x + 1.0));
+		color.green = (t_chan) (127.5 * (record.normal.y + 1.0));
+		color.blue = (t_chan) (127.5 * (record.normal.z + 1.0));
+	}
+	else
+	{
+		unit_dir = v3_unit_vector(ray.dir);
+		a = 0.5 * (unit_dir.y + 1.0);
+		color.red = (t_chan) ((1.0 - a) * 255 + a * 127.5);
+		color.green = (t_chan) ((1.0 - a) * 255 + a * 178.5);
+		color.blue = (t_chan) ((1.0 - a) * 255 + a * 255);
+	}
 	return (ft_create_trgb(0, color.red, color.green, color.blue));
 }
