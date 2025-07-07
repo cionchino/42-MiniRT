@@ -15,6 +15,7 @@
 void		ft_cleanup(void *p);
 void		ft_clean_mlx(void *p);
 void		ft_clean_scene(void *p);
+void		ft_clean_render(void *p);
 int			ft_handle_close(t_data *data);
 
 //
@@ -29,6 +30,7 @@ void		ft_malloc_error(void *p, void (*free)(void *));
 
 //	Prototypes of functions in file rays.c
 t_point3	ray_param_point(t_ray ray, double_t t);
+t_ray		ray_init(t_point3 origin, t_vector3 dir);
 
 //
 //		MLX
@@ -54,10 +56,19 @@ t_mlx		*ft_init_mlx(void);
 //	Prototypes of functions in file init_render.c
 t_render	*ft_init_rendering_options(t_scene *scene);
 
+//	Prototypes of functions in file init_scene.c
+t_scene		*ft_init_scene(void);
+
 //
 //		PARSING
 
 //
+
+//
+//		RENDER
+
+//	Prototypes of functions in file render.c
+void		ft_render(t_data *data);
 
 //
 //		MAIN

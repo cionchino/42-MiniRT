@@ -20,6 +20,7 @@ void	ft_cleanup(void *p)
 	data = (t_data *) p;
 	ft_clean_mlx(data->mlx);
 	ft_clean_scene(data->scene);
+	ft_clean_render(data->render);
 	free(data);
 }
 
@@ -79,6 +80,22 @@ void	ft_clean_mlx(void *p)
 	if (mlx->name != NULL)
 		free(mlx->name);
 	free(mlx);
+}
+
+void	ft_clean_render(void *p)
+{
+	t_render	*render;
+
+	if (p == NULL)
+		return ;
+	render = (t_render *) p;
+	if (render->camera != NULL)
+		free(render->camera);
+	if (render->img_settings != NULL)
+		free(render->img_settings);
+	if (render->viewport != NULL)
+		free(render->viewport);
+	free(render);
 }
 
 /*

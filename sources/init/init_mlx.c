@@ -23,16 +23,18 @@ t_data	*ft_init_data(int argc, char **argv)
 	if (data == NULL)
 		return (ft_malloc_error(NULL, NULL), NULL);
 	data->errnmb = SUCCESS;
-	// LUIS METTI QUA IL TUO PARSING
-	//data->scene = ft_init_scene(argc, argv);
-	//if (data->scene == NULL)
-	//	return (free(data), NULL);		// Sistemare il ritorno
+	data->scene = ft_init_scene();
+	if (data->scene == NULL)
+		return (free(data), NULL);		// Sistemare il ritorno
 	(void) argc;	// Messo per compilare con -Wall -Wextra -Werror
 	(void) argv;	// Messo per compilare con -Wall -Wextra -Werror
-	data->scene = NULL;		// Da rimuovere
+	data->render = ft_init_rendering_options(data->scene);
+	if (data->render == NULL)
+		return (ft_clean_scene(data->scene), free(data), NULL);
 	data->mlx = ft_init_mlx();
 	if (data->mlx == NULL)
-		return (ft_clean_scene(data->scene), free(data), NULL);
+		return (ft_clean_scene(data->scene), ft_clean_render(data->render), \
+			free(data), NULL);
 	ft_init_events(data);
 	return (data);
 }
