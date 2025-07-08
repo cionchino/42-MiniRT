@@ -70,9 +70,15 @@ t_scene		*ft_init_scene(void);
 //	Prototypes of functions in file render.c
 void		ft_render(t_data *data);
 
+//	Prototypes of functions in file hit_anything.c
+bool		hit_anything(t_scene *scene, t_ray ray, t_hit *record);
+void		copy_hit_record(t_hit *origin, t_hit *dest);
+bool		hit_acceptable_range(double_t t);
+
 //	Prototypes of functions in file sphere_intersection.c
 bool		hit_sphere(t_point3	center, double_t r, t_ray ray, t_hit *record);
-bool		sphere_acceptable_range(double_t t);
+
+//	Prototypes of functions in file 
 
 //
 //		MAIN

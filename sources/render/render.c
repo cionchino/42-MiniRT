@@ -1,8 +1,8 @@
 
 #include <miniRT.h>
 
-static int		ft_ray_color(t_ray ray);
-static int		ft_calc_pixel_color(int x, int y, t_render *render);
+static int		ft_ray_color(t_ray ray, t_scene *scene);
+static int		ft_calc_pixel(int x, int y, t_data *data);
 
 void	ft_render(t_data *data)
 {
@@ -15,8 +15,7 @@ void	ft_render(t_data *data)
 		x = 0;
 		while (x < data->render->img_settings->img_width)
 		{
-			ft_pixel_put(&data->mlx->img, x, y, \
-				ft_calc_pixel_color(x, y, data->render));
+			ft_pixel_put(&data->mlx->img, x, y, ft_calc_pixel(x, y, data));
 			x++;
 		}
 		y++;
@@ -25,31 +24,32 @@ void	ft_render(t_data *data)
 		data->mlx->img.image, 0, 0);
 }
 
-static int		ft_calc_pixel_color(int x, int y, t_render *render)
+static int		ft_calc_pixel(int x, int y, t_data *data)
 {
 	t_ray		ray;
 	t_point3	pixel_center;
 	t_vector3	ray_dir;
 	t_vector3	tmp;
 
-	tmp = v3_sum(v3_scalar_prod(x, render->viewport->pixel_delta_u), \
-		v3_scalar_prod(y, render->viewport->pixel_delta_v));
-	pixel_center = v3_sum(render->viewport->pixel_00_location, tmp);
-	ray_dir	= v3_diff(pixel_center, render->camera->lookfrom);
-	ray = ray_init(render->camera->lookfrom, ray_dir);
-	return (ft_ray_color(ray));
+	tmp = v3_sum(v3_scalar_prod(x, data->render->viewport->pixel_delta_u), \
+		v3_scalar_prod(y, data->render->viewport->pixel_delta_v));
+	pixel_center = v3_sum(data->render->viewport->pixel_00_location, tmp);
+	ray_dir	= v3_diff(pixel_center, data->render->camera->lookfrom);
+	ray = ray_init(data->render->camera->lookfrom, ray_dir);
+	return (ft_ray_color(ray, data->scene));
 }
 
-static int		ft_ray_color(t_ray ray)
+static int		ft_ray_color(t_ray ray, t_scene *scene)
 {
 	t_vector3	unit_dir;
 	double_t	a;
 	t_color		color;
 	t_hit		record;
 
+	record.full = FALSE;
 	// DA CAMBIARE PER FARE L'EFFETTIVO RAY TRACING
 	color.transparency = 0;
-	if (hit_sphere((t_point3) {0, 0, 3}, 0.5, ray, &record) == TRUE)
+	if (hit_anything(scene, ray, &record) == TRUE)
 	{
 		color.red = (t_chan) (127.5 * (record.normal.x + 1.0));
 		color.green = (t_chan) (127.5 * (record.normal.y + 1.0));

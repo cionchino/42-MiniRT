@@ -1,0 +1,57 @@
+
+#include <miniRT.h>
+
+bool	hit_plane(){return FALSE;}
+bool	hit_cylinder(){return FALSE;}
+
+bool	hit_anything(t_scene *scene, t_ray ray, t_hit *record)
+{
+	t_uint		i;
+	t_object	obj;
+	t_hit		tmp_record;
+	t_uint		count;
+	bool		ret;
+
+	ret = FALSE;
+	count = 0;
+	tmp_record.full = FALSE;
+	i = 0;
+	while (i < scene->num_objects)
+	{
+		obj = scene->objects[i];
+		if (obj.type == SPHERE)
+			ret = hit_sphere(obj.object->sphere->center, \
+				0.5 * obj.object->sphere->diameter, ray, &tmp_record);
+		else if (obj.type == PLANE)
+			ret = hit_plane();		// TODO
+		else if (obj.type == CYLINDER)
+			ret = hit_cylinder();	// TODO
+		if (ret == TRUE && (record->full == FALSE || tmp_record.t < record->t))
+			copy_hit_record(&tmp_record, record);
+		count += ret;
+		i++;
+	}
+	if (count != 0)
+		return (TRUE);
+	return (FALSE);
+}
+
+void	copy_hit_record(t_hit *origin, t_hit *dest)
+{
+	printf("Sfera colpita\n");
+	if (origin == NULL || dest == NULL)
+		return ;
+	dest->full = origin->full;
+	dest->normal = origin->normal;
+	dest->point = origin->point;
+	dest->t = origin->t;
+	dest->front_face = origin->front_face;
+}
+
+bool	hit_acceptable_range(double_t t)
+{
+	if (t < 0)
+		return (FALSE);
+	else
+		return (TRUE);
+}

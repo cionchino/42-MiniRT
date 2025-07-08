@@ -46,30 +46,22 @@ bool	hit_sphere(t_point3	center, double_t r, t_ray ray, t_hit *record)
 	if (delta < 0)	
 		return (FALSE);
 	root = (h - sqrt(delta)) / a;
-	if (sphere_acceptable_range(root) == FALSE)
+	if (hit_acceptable_range(root) == FALSE)
 	{
 		root = (h + sqrt(delta)) / a;
-		if (sphere_acceptable_range(root) == FALSE)
+		if (hit_acceptable_range(root) == FALSE)
 			return (FALSE);
 	}
+	record->full = TRUE;
 	record->t = root;
 	record->point = ray_param_point(ray, root);
 	sphere_set_normal(ray, record, center, r);
 	return (TRUE);
 }
 
-bool	sphere_acceptable_range(double_t t)
-{
-	if (t < 0)
-		return (FALSE);
-	else
-		return (TRUE);
-}
-
 static void	sphere_set_normal(t_ray ray, t_hit *rec, t_point3 c, double_t r)
 {
 	t_vector3	outward_normal;
-	bool		front_face;
 
 	outward_normal = v3_scalar_div(v3_diff(rec->point, c), r);
 	if (v3_dot_prod(ray.dir, outward_normal) > 0.0)

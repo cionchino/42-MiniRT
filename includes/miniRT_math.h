@@ -17,6 +17,7 @@ struct s_ray
 
 struct s_hit
 {
+	bool		full;
 	t_point3	point;
 	t_vector3	normal;
 	double_t	t;
