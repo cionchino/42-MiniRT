@@ -39,3 +39,29 @@ char	*ft_add_char(char **str, char c)
 	return ("");
 }
 
+/*
+PARAMETERS
+matrix: double pointer to char array (char**)
+
+DESCRIPTION
+This function frees a matrix (array of strings) allocated with functions like ft_split.
+
+RETURN VALUE
+None.
+*/
+void free_matrix(char **matrix)
+{
+	int i;
+
+	if (matrix == NULL)
+		return;
+	i = 0;
+	while (matrix[i] != NULL)
+	{
+		free(matrix[i]);
+		matrix[i] = NULL;
+		i++;
+	}
+	free(matrix);
+}
+

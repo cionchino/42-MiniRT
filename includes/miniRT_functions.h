@@ -7,14 +7,7 @@
 # include "miniRT_structs.h"
 # include "miniRT_math.h"
 
-//
-//		CLEANUP
 
-//	Prototypes of functions in file cleanup.c
-void		ft_cleanup(void *p);
-void		ft_clean_mlx(void *p);
-void		ft_clean_scene(void *p);
-int			ft_handle_close(t_data *data);
 
 //
 //		ERRORS

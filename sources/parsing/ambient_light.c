@@ -3,7 +3,7 @@
 static int fill_color(char **n, t_ambient *amb)
 {
 	int i;
-	long long value;
+
 	i = 0;
 	while(n[i])
 	{
@@ -49,7 +49,7 @@ t_ambient *ambient_light(char **coordinate, t_data *data)
 		data->errnmb= EINVAFF;
 		return (NULL);
 	}	
-	color = split(coordinate[1], ',');
+	color = ft_split(coordinate[1], ',');
 	if(color == NULL)
 	{
 		data->errnmb= EINVAFF;

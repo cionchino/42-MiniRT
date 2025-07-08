@@ -1,6 +1,6 @@
 #include <miniRT.h>
 
-static void fill_cordinate(t_data *data, t_camera *camera, char **matrix)
+static void fill_cordinate(t_data *data, t_plane *plane, char **matrix)
 {
 	int i;
 
@@ -18,9 +18,9 @@ static void fill_cordinate(t_data *data, t_camera *camera, char **matrix)
 		return (free_matrix(matrix));
 		return;
 	}
-	camera->point.x = ft_atof(matrix[0]);
-	camera->point.y = ft_atof(matrix[1]);
-	camera->point.z = ft_atof(matrix[2]);
+	plane->point.x = ft_atof(matrix[0]);
+	plane->point.y = ft_atof(matrix[1]);
+	plane->point.z = ft_atof(matrix[2]);
 	free_matrix(matrix);
 }
 
@@ -45,7 +45,7 @@ static int check_value(char **matrix, int skip)
 	return (FALSE);
 }
 
-static void fill_normal(t_data *data, char **value, t_sphere *sphere)
+static void fill_normal(t_data *data, char **value, t_plane	*plane)
 {
 	int i;
 
@@ -62,13 +62,13 @@ static void fill_normal(t_data *data, char **value, t_sphere *sphere)
 		data->errnmb = EINVAFF;
 	if (data->errnmb == EINVAFF)
 		return (free_matrix(value));
-	sphere->center.x = ft_atof(value[0]);
-	sphere->center.y = ft_atof(value[1]);
-	sphere->center.z = ft_atof(value[2]);
+	plane->point.x = ft_atof(value[0]);
+	plane->point.y = ft_atof(value[1]);
+	plane->point.z = ft_atof(value[2]);
 	free_matrix(value);
 }
 
-static int fill_color(t_data *data, t_sphere *sphere, char **matrix)
+static int fill_color(t_data *data, t_plane	*plane, char **matrix)
 {
 	int i;
 
@@ -85,13 +85,13 @@ static int fill_color(t_data *data, t_sphere *sphere, char **matrix)
 		return (FALSE);
 	if (atol(matrix[0]) < 0 || atol(matrix[0]) > 255)
 		return (FALSE);
-	sphere->color.red = (int)atol(matrix[0]);
+	plane->color.red = (int)atol(matrix[0]);
 	if (atol(matrix[1]) < 0 || atol(matrix[1]) > 255)
 		return (FALSE);
-	sphere->color.green = (int)atol(matrix[1]);
+	plane->color.green = (int)atol(matrix[1]);
 	if (atol(matrix[2]) < 0 || atol(matrix[2]) > 255)
 		return (FALSE);
-	sphere->color.blue = (int)atol(matrix[2]);
+	plane->color.blue = (int)atol(matrix[2]);
 	return (TRUE);
 }
 
@@ -122,7 +122,7 @@ t_plane *Plane(char **coordinate, t_data *data)
 	matrix = ft_split(coordinate[2], ',');
 	if (matrix == NULL)
 		return (free(plane), data->errnmb = errno, NULL);
-	if (fill_color(data, &plane->color, matrix) == FALSE)
+	if (fill_color(data, plane, matrix) == FALSE)
 		return (free_matrix(matrix), free(plane), NULL);
 	free_matrix(matrix);
 	return (plane);

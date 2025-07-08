@@ -67,17 +67,16 @@ static void fill_div(t_data *data, t_camera *camera, char **matrix)
 	camera->dir.z = ft_atof(matrix[2]);
 	free_matrix(matrix);
 }
-static void fill_fov(t_data *data, t_camera *camera, char **matrix)
+static void fill_fov(t_data *data, t_camera *camera, char *value)
 {
-	if (ft_is_num_sign(matrix[0], TRUE) == FALSE || \
-		ft_is_double(matrix[0]) == FALSE)
+	if (ft_is_num_sign(value, TRUE) == FALSE || \
+		ft_is_double(value) == FALSE)
 		data->errnmb = EINVAFF;
 	if (data->errnmb == EINVAFF)
-		return (free_matrix(matrix));
-	camera->fov = ft_atof(matrix[0]);
+		return ;
+	camera->fov = ft_atof(value);
 	if (camera->fov < 0 || camera->fov > 180)
 		data->errnmb = EINVAFF;
-	free_matrix(matrix);
 }
 
 t_camera *Camera(char **coordinate, t_data *data)
@@ -90,14 +89,14 @@ t_camera *Camera(char **coordinate, t_data *data)
 	camera = malloc(sizeof(t_camera));
 	if(camera == NULL)
 		return(data->errnmb = errno, NULL);
-	matrix = split(coordinate[0], ',');
+	matrix = ft_split(coordinate[0], ',');
 	if(matrix == NULL)
 		return(data->errnmb = errno, free(camera), NULL);
 	fill_coordinate(data, camera, matrix);
-	matrix = split(coordinate[1], ',');
+	matrix = ft_split(coordinate[1], ',');
 	if(matrix == NULL)
 		return(data->errnmb = errno, free(camera), NULL);
-	matrix = split(coordinate[2], ',');
+	matrix = ft_split(coordinate[2], ',');
 	if(matrix == NULL)
 		return(data->errnmb = errno, free(camera), NULL);
 	fill_div(data, camera, matrix);

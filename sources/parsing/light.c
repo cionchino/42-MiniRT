@@ -6,15 +6,15 @@ static void fill_ratio(t_data *data, t_ligth *light, char *value)
 	|| ft_is_double(value) == FALSE)
 		data->errnmb = EINVAFF;
 	if (data->errnmb == EINVAFF)
-		return (free(light), NULL);
+		return (free(light));
 	if(ft_atof(value) > 1 || ft_atof(value) < 0)
 	{
 		data->errnmb = EINVAFF;
-		return (free(light), NULL);
+		return (free(light));
 	}
 	light->ratio = ft_atof(value);
 }
-static void fill_coordinate(t_data *data, t_camera *camera, char **matrix)
+static void fill_coordinate(t_data *data, t_ligth *light, char **matrix)
 {
 	int i;
 
@@ -30,12 +30,12 @@ static void fill_coordinate(t_data *data, t_camera *camera, char **matrix)
 		data->errnmb = EINVAFF;
 	if (data->errnmb == EINVAFF)
 		return(free_matrix(matrix));
-	camera->point.x = ft_atof(matrix[0]);
-	camera->point.y = ft_atof(matrix[1]);
-	camera->point.z = ft_atof(matrix[2]);
+	light->point.x = ft_atof(matrix[0]);
+	light->point.y = ft_atof(matrix[1]);
+	light->point.z = ft_atof(matrix[2]);
 	free_matrix(matrix);
 }
-static int  fill_color(t_data *data, t_ligth *light, char **matrix)
+static int  fill_color(t_ligth *light, char **matrix)
 {
 	int i;
 
@@ -72,16 +72,16 @@ t_ligth *Light(char **coordinate, t_data *data)
 		data->errnmb = EINVAFF;
 		return (NULL);
 	}
-	matrix = split(coordinate[0], ',');
+	matrix = ft_split(coordinate[0], ',');
 	if(matrix == NULL)
 		return (data->errnmb = EINVAFF, free(light), NULL);
 	fill_coordinate(data, light, matrix);
 	if(data->errnmb == EINVAFF)
 		return (free_matrix(matrix), free(light), NULL);
-	matrix = split(coordinate[1], ',');
-	if(matrix == NULL);
+	matrix = ft_split(coordinate[1], ',');
+	if(matrix == NULL)
 		return (data->errnmb = EINVAFF, free(light), NULL);
-	if (fill_color(data, light, matrix) == FALSE)
+	if (fill_color(light, matrix) == FALSE)
 		return (free_matrix(matrix), free(light), NULL);
 	free_matrix(matrix);
 	fill_ratio(data, light, coordinate[2]);

@@ -1,29 +1,65 @@
 #include <miniRT.h>
-
-add_object(t_object *object, t_data *data)
+ 
+t_object *create_object(t_data *data)
 {
+	t_object 		*object;
+	unsigned int		 i;
 
+	i = 0;
+	object = malloc(sizeof(t_object) * data->scene->num_objects);
+	if (object == NULL)
+	{
+		data->errnmb = errno;
+		return (NULL);
+	}
+	while(data->scene->num_objects - 1 > i)
+	{
+		object[i] = data->scene->objects[i];
+		i++;
+	}
+	free(data->scene->objects);
+	data->scene->objects = NULL;
+	return (object);
+}
+
+static int add_obj(void *obj, t_data *data, int type, int pos)
+{	
+	
+	if(type == SPHERE)
+		data->scene->objects[pos].object->sphere = obj;
+	else if(type == CYLINDER)
+		data->scene->objects[pos].object->cylinder = obj;
+	else if(type == PLANE)
+		data->scene->objects[pos].object->plane = obj;
+	else
+		return (FALSE);
+	data->scene->objects[pos].type = type;
+	return (TRUE);
+}
+int add_object(void *object, t_data *data, int typea)
+{
 	if (data->scene->objects == NULL)
 	{
-		data->scene->objects = malloc(sizeof(t_object) * 2);
+		data->scene->objects = malloc(sizeof(t_object));
 		if (data->scene->objects == NULL)
 		{
 			data->errnmb = errno;
 			return (ft_print_error(PROG_NAME, "malloc"), data->errnmb);
 		}
+		data->scene->num_objects ++;
+		add_obj(object, data, typea, 0);
 		return (SUCCESS);
 	}
-	tmp = data->scene->objects;
-	while (tmp->next != NULL)
-		tmp = tmp->next;
-	tmp->next = object;
+	data->scene->num_objects ++;
+	add_obj(object, data, typea, 0);
+	data->scene->objects = create_object(data);
+
 	return (SUCCESS);
 }
 
 static int check_format(char *line, t_data *data)
 {
 	char **matrix;
-	int		error;
 
 	matrix = ft_split(line, ' ');
 	if(matrix == NULL)
@@ -35,11 +71,11 @@ static int check_format(char *line, t_data *data)
 	else if (ft_strncmp(matrix[0], "L", ft_strlen(matrix[0])) == 0)
 		data->scene->ligths = Light(&matrix[1], data);
 	else if (ft_strncmp(matrix[0], "sp", ft_strlen(matrix[0])) == 0)
-		add_object Sphere(&matrix[1], data);
+		add_object(Sphere(&matrix[1], data), data, SPHERE);
 	else if (ft_strncmp(matrix[0], "pl", ft_strlen(matrix[0])) == 0)
-		Plane(&matrix[1], data);
+		add_object(Plane(&matrix[1], data), data, PLANE);
 	else if (ft_strncmp(matrix[0], "cy", ft_strlen(matrix[0])) == 0)
-		Cylinder(&matrix[1], data);
+		add_object(Cylinder(&matrix[1], data), data, CYLINDER);
 	else
 		data->errnmb = EINVAFF;
 	return (free(matrix), data->errnmb);
@@ -57,21 +93,23 @@ static int reading(char *name_file, t_data *data)
 		if(line == NULL)
 			break;
 		if(check_format(line, data) != SUCCESS)
-
+		{
+			free(line);
+			return (data->errnmb);
+		}
+		free(line);
 	}
-	return ();
+	return (SUCCESS);
 }
-
-
 
 int check_file(char *file, t_data *data)
 {
-	//char *ins_file;
 
-	//ins_file = reading(file);
+	data->scene->num_objects = 0;
 	if((reading) != SUCCESS)
 	{
 		ft_print_error(PROG_NAME, file);
-		return(errno);
+		return(data->errnmb);
 	}
+	return(SUCCESS);
 }

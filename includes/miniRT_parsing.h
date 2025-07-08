@@ -17,17 +17,27 @@ int		skip_space(char *str, int i);
 int ft_is_num(char *num, int skip);
 int ft_is_double(char *num);
 int ft_is_num_sign(char *num, int skip);
+int num_args(char **args, int num);
+int	ft_err_pri(char *func, char *s, t_data *data);
+int check_file(char *file, t_data *data);
+
 
 /*--------------------------------*/
 
-t_ambient 	*ambient_light(char *coordinate, t_data *data);
-t_camera 	*Camera(char *coordinate, t_data *data);
-t_ligth	 	*Light(char *coordinate, t_data *data);
-t_sphere	*Sphere(char *coordinate, t_data *data);
-t_plane		*Plane(char *coordinate, t_data *data);
-t_cylinder	*Cylinder(char *coordinate, t_data *data);
+t_ambient 	*ambient_light(char **coordinate, t_data *data);
+t_camera 	*Camera(char **coordinate, t_data *data);
+t_ligth	 	*Light(char **coordinate, t_data *data);
+t_sphere	*Sphere(char **coordinate, t_data *data);
+t_plane		*Plane(char **coordinate, t_data *data);
+t_cylinder	*Cylinder(char **coordinate, t_data *data);
 
 /*--------------------------------*/
 
+void print_scene_summary(t_scene *scene);
+void print_scene_debug(t_data *data);
+
+
+/*--------------------------------*/
+int	parse_scene(int argc, char **argv, t_data *data);
 
 #endif

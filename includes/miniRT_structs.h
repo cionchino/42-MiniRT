@@ -106,7 +106,9 @@ struct s_scene
 	t_camera	*camera;
 	t_ambient	*ambient;
 	t_ligth		*ligths;
+	t_uint		num_lights;
 	t_object	*objects;
+	t_uint		num_objects;
 };
 
 struct s_data

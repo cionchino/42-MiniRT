@@ -1,5 +1,6 @@
 #include <miniRT.h>
-static void fill_cordinate(t_data *data, t_camera *camera, char **matrix)
+
+static void fill_cordinate(t_data *data, t_sphere *sphere, char **matrix)
 {
 	int i;
 
@@ -17,13 +18,14 @@ static void fill_cordinate(t_data *data, t_camera *camera, char **matrix)
 		return (free_matrix(matrix));
 		return;
 	}
-	camera->point.x = ft_atof(matrix[0]);
-	camera->point.y = ft_atof(matrix[1]);
-	camera->point.z = ft_atof(matrix[2]);
+	
+	sphere->center.x = ft_atof(matrix[0]);
+	sphere->center.y = ft_atof(matrix[1]);
+	sphere->center.z = ft_atof(matrix[2]);
 	free_matrix(matrix);
 }
 
-static void fill_dia(t_data *data, char value, t_sphere *sphere)
+static void fill_dia(t_data *data, char *value, t_sphere *sphere)
 {
 	if (ft_is_num_sign(value, TRUE) == FALSE || ft_is_double(value) == FALSE)
 		data->errnmb = EINVAFF;

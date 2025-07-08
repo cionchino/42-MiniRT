@@ -39,6 +39,8 @@ typedef struct s_render		t_render;
 typedef struct s_cam_sett	t_cam_sett;
 typedef struct s_img_sett	t_img_sett;
 typedef struct s_viewport	t_viewport;
+typedef unsigned int		t_uint;
+
 
 struct s_cam_sett
 {

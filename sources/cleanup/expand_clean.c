@@ -24,20 +24,22 @@ void free_ligths(t_ligth **ligths)
 	*ligths = NULL;
 }
 
-void free_objects(t_object **object)
+void free_objects(t_object *object, unsigned int num)
 {
-	int i;
+	unsigned int i;
 
-	if (*object == NULL)
+	if (object == NULL)
 		return;
 	i = 0;
-	while(object[i] != NULL)
+	while(i < num)
 	{
-		free(object[i]);
-		object[i] = NULL;
-		
+		if(object[i].type == SPHERE)
+			free(object[i].object->sphere);
+		if(object[i].type == CYLINDER)
+			free(object[i].object->cylinder);
+		if(object[i].type == PLANE)
+			free(object[i].object->plane);
 		i++;
 	}
-	free(*object);
-	*object = NULL;
+	free(object);
 }

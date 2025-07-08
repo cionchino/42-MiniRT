@@ -19,7 +19,7 @@ void	ft_cleanup(void *p)
 		return ;
 	data = (t_data *) p;
 	ft_clean_mlx(data->mlx);
-	ft_clean_scene(data->scene);
+	ft_clean_scene(data->scene, data->scene->num_objects);
 	free(data);
 }
 
@@ -33,7 +33,7 @@ This function frees the memory allocated for the scene in miniRT.
 RETURN VALUE
 None.
 */
-void	ft_clean_scene(void *p)
+void	ft_clean_scene(void *p, unsigned int i)
 {
 	t_scene	*scene;
 
@@ -44,7 +44,7 @@ void	ft_clean_scene(void *p)
 	free_camera(&scene->camera);
 	free_ambient(&scene->ambient);
 	free_ligths(&scene->ligths);
-	free_objects(&scene->objects);
+	free_objects(scene->objects, i);
 	free(scene);
 }
 

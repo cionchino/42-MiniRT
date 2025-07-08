@@ -78,7 +78,7 @@ return TRUE if the number of arguments is equal to num
 else return FALSE
 */
 
-num_args(char **args, int num)
+int num_args(char **args, int num)
 {
 	int i;
 
