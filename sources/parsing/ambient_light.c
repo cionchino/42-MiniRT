@@ -7,6 +7,7 @@ static int fill_color(char **n, t_ambient *amb)
 	i = 0;
 	while(n[i])
 	{
+		n[i] = remove_newline(n[i]);
 		if (ft_is_num(n[i], FALSE) == FALSE)
 			return (FALSE);
 		i++;
@@ -25,14 +26,13 @@ static int fill_color(char **n, t_ambient *amb)
 	return (TRUE);
 }
 
-static int fill_ratio(char *num, t_ambient *amb)
+static int fill_ratio(char *num)
 {
 
 	if(ft_is_num(num, TRUE) == FALSE || ft_is_double(num) == FALSE)
 		return(FALSE);
 	if(ft_atof(num) > 1 || ft_atof(num) < 0)
 		return (FALSE);
-	amb->ratio = ft_atof(num);
 	return (TRUE);
 }
 
@@ -46,7 +46,7 @@ t_ambient *ambient_light(char **coordinate, t_data *data)
 	ambient = malloc(sizeof(t_ambient));
 	if(ambient == NULL)
 	{
-		data->errnmb= EINVAFF;
+		data->errnmb= errno;
 		return (NULL);
 	}	
 	color = ft_split(coordinate[1], ',');
@@ -55,9 +55,10 @@ t_ambient *ambient_light(char **coordinate, t_data *data)
 		data->errnmb= EINVAFF;
 		return (free(ambient), NULL);
 	}
-	if( fill_ratio(coordinate[0], ambient) == FALSE || \
+	if( fill_ratio(coordinate[0]) == FALSE || \
 		fill_color(color, ambient) == FALSE)
 	{
+		printf("fill?????\n");
 		data->errnmb = EINVAFF;
 		free(ambient);
 		return (NULL);

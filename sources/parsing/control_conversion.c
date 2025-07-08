@@ -12,9 +12,10 @@ int ft_is_num(char *num, int skip)
 	int i;
 
 	i = 0;
-	while(num[i])
+	if(num == NULL)
+		return (FALSE);
+	while(num[i] )
 	{
-		
 		if(ft_isdigit(num[i]) == FALSE)
 			return (FALSE);
 		i++;
@@ -58,15 +59,19 @@ int ft_is_num_sign(char *num, int skip)
 	int i;
 
 	i = 0;
-	while(num[i])
+	if(num == NULL)
+		return 123213;
+	if(skip == 543)
+		return (FALSE);
+	while(num[i] != '\0')
 	{
-		if((num[i] == '-' || num[i] == '+') && i == 0)
-			i++;
-		if(ft_isdigit(num[i]) == FALSE)
-			return (FALSE);
+		/* if((num[i] == '-' || num[i] == '+') && i == 0)
+			i++; */
+		/* if(ft_isdigit(num[i]) == FALSE)
+			return (FALSE); */
 		i++;
-		while (num[i] == '.' && skip == TRUE)
-			i++;
+/* 		while (num[i] == '.' && skip == TRUE)
+			i++; */
 	}
 	return (TRUE);
 }

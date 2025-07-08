@@ -21,6 +21,11 @@ $(NAME):
 
 all:$(NAME)
 
+run:re clean
+	./parsing cacca.rt
+
+gdb:re clean
+	gdb --args ./parsing cacca.rt
 clean:
 	make clean -C $(LIBFT)
 

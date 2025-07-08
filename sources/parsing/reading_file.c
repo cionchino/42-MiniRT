@@ -36,6 +36,7 @@ static int add_obj(void *obj, t_data *data, int type, int pos)
 	data->scene->objects[pos].type = type;
 	return (TRUE);
 }
+
 int add_object(void *object, t_data *data, int typea)
 {
 	if (data->scene->objects == NULL)
@@ -85,28 +86,30 @@ static int reading(char *name_file, t_data *data)
 {
 	int fd;
 	char *line;
-
-	fd = open(name_file, 777);
+	fd = open(name_file, O_RDONLY);
 	while(1)
 	{
 		line = get_next_line(fd);
 		if(line == NULL)
 			break;
-		if(check_format(line, data) != SUCCESS)
+		printf("%s", line);
+		if (check_format(line, data) != SUCCESS)
 		{
+			close(fd);
+			printf("qui");
 			free(line);
 			return (data->errnmb);
 		}
 		free(line);
 	}
+	close(fd);
 	return (SUCCESS);
 }
 
 int check_file(char *file, t_data *data)
 {
-
 	data->scene->num_objects = 0;
-	if((reading) != SUCCESS)
+	if(reading(file, data) != SUCCESS)
 	{
 		ft_print_error(PROG_NAME, file);
 		return(data->errnmb);

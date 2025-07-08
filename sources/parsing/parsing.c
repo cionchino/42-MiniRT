@@ -20,17 +20,18 @@ static int	check_file_valid(char *file, t_data *data)
 	if (!str)
 		return (data->errnmb = EINVALF, ft_err_pri(PROG_NAME, file, data));
 	if (str[0] == '.' && str[1] == 'r' && str[2] == 't' && str[3] == '\0')
-		return (SUCCESS);
+		return (SUCCESS);	
 	return (data->errnmb = EINVALF, ft_err_pri(PROG_NAME, file, data));
 }
 
 int	check_num_args(int argc, t_data *data)
 {
-	if (argc < 2)
+	if (argc != 2)
 		data->errnmb = E2SMALL;
-	else if (argc > 2)
-		data->errnmb = EINVAFF;
-	if (errno != SUCCESS)
+
+	else
+		data->errnmb = SUCCESS;
+	if (data->errnmb != SUCCESS)
 		return (ft_err_pri(PROG_NAME, NULL, data));
 	return (data->errnmb);
 }
@@ -38,15 +39,21 @@ int	check_num_args(int argc, t_data *data)
 int	parse_scene(int argc, char **argv, t_data *data)
 {
 	data->scene = malloc(sizeof(t_scene));
+	if (data->scene == NULL)
+	{
+		data->errnmb = errno;
+		return (ft_err_pri(PROG_NAME, "malloc", data));
+	}
 	data->scene->ambient = NULL;
 	data->scene->ligths = NULL;
 	data->scene->camera = NULL;
 	data->scene->objects = NULL;
+	data->scene->num_objects = 0;
 	if (check_num_args(argc, data) != SUCCESS)
 		return (data->errnmb);
 	if(check_file_valid(argv[1], data) != SUCCESS)
 		return (data->errnmb);
 	if(check_file(argv[1], data) != SUCCESS)
 		return (data->errnmb);
-	return(data->errnmb);
+	return(SUCCESS);
 }

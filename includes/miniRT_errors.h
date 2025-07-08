@@ -16,7 +16,7 @@
 # define E2SMALL_MSG	"Argument list too short"
 # define EEMPTYF_MSG	"Input file is empty"
 # define EINVALF_MSG	"Invalid input file"
-# define EINVAFF_MSG	"Invalid format of content of the file"
+# define EINVAFF_MSG	"Invalid content of the file"
 
 
 

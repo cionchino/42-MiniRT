@@ -49,6 +49,7 @@ This function frees a matrix (array of strings) allocated with functions like ft
 RETURN VALUE
 None.
 */
+
 void free_matrix(char **matrix)
 {
 	int i;
@@ -65,3 +66,19 @@ void free_matrix(char **matrix)
 	free(matrix);
 }
 
+/*
+Removes newline character (\n) from the end of a string
+Modifies the string in place
+return pointer to the modified string
+*/
+char *remove_newline(char *str)
+{
+	int len;
+
+	if (str == NULL)
+		return (NULL);
+	len = strlen(str);
+	if (len > 0 && str[len - 1] == '\n')
+		str[len - 1] = '\0';
+	return (str);
+}

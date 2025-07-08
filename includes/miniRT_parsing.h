@@ -12,6 +12,8 @@
 char	*ft_safe_strjoin(char *s, char *s2, int frees);
 char	*ft_add_char(char **str, char c);
 int		skip_space(char *str, int i);
+char *remove_newline(char *str);
+
 /*--------------------------------*/
 
 int ft_is_num(char *num, int skip);
