@@ -39,6 +39,7 @@ void free_objects(t_object *object, unsigned int num)
 			free(object[i].object->cylinder);
 		if(object[i].type == PLANE)
 			free(object[i].object->plane);
+		free(object[i].object);
 		i++;
 	}
 	free(object);

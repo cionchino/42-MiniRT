@@ -45,7 +45,7 @@ void	ft_clean_scene(void *p, unsigned int i)
 	free_ambient(&scene->ambient);
 	free_ligths(&scene->ligths);
 	free_objects(scene->objects, i);
-	//free(scene);
+	free(scene);
 }
 
 /*
