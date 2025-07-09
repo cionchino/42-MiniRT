@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/29 19:46:04 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/01 14:52:21 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/09 11:02:05 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,18 @@
 # ifndef M_PI
 #  define M_PI 3.14159265358979323846
 # endif
+
+//	Abbreviations
+typedef unsigned int	t_uint;
+//typedef unsigned char	t_uchar;
+
+//	Define small epsilons
+# define EPSILON3	1e-3
+# define EPSILON6	1e-6
+# define EPSILON9	1e-9
+
+//	Interations for ft_rand function
+# define RAND_ITERS	1
 
 //	Structure of a complex number
 typedef struct s_complex
@@ -86,6 +98,12 @@ t_vector3	v3_cross_prod(t_vector3 v1, t_vector3 v2);
 double_t	v3_scalar_triple_prod(t_vector3 v1, t_vector3 v2, t_vector3 v3);
 t_vector3	v3_vector_triple_prod(t_vector3 v1, t_vector3 v2, t_vector3 v3);
 
+//	Functions in file angles.c
+double_t	normalize_degrees(double_t degrees);
+double_t	normalize_radians(double_t radians);
+double_t	deg_to_rad(double_t degrees);
+double_t	rad_to_deg(double_t radians);
+
 typedef struct s_scale
 {
 	double_t	min;
@@ -94,5 +112,8 @@ typedef struct s_scale
 
 //	Other functions in their respective files
 double_t	ft_scale(double_t num, t_scale old, t_scale new);
+bool		ft_are_double_equal(double_t n1, double_t n2, double_t epsilon);
+int			ft_rand(void);
+int			ft_rand_with_seed(unsigned long new_seed, bool set_seed);
 
 #endif

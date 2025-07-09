@@ -6,7 +6,7 @@
 #    By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/11/27 13:52:44 by daromoli          #+#    #+#              #
-#    Updated: 2025/07/02 15:38:41 by daromoli         ###   ########.fr        #
+#    Updated: 2025/07/09 14:45:31 by daromoli         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -78,7 +78,8 @@ PERSONAL_SOURCES =	$(addprefix Personal-Libft/,	\
 					ft_atof.c						\
 					ft_lstrmnode.c					\
 					ft_ltoa.c						\
-					alt_free.c)
+					alt_free.c						\
+					ft_split_alt.c)
 PRINTF_SOURCES =	$(addprefix ft_printf/,			\
 					ft_printf.c						\
 					ft_put_char.c					\
@@ -96,7 +97,10 @@ MATH_SOURCES =		$(addprefix Mathlib/,			\
 					ft_scale.c						\
 					vector3_operations1.c			\
 					vector3_operations2.c			\
-					vector3_operations3.c)
+					vector3_operations3.c			\
+					ft_are_double_equal.c			\
+					angles.c						\
+					ft_rand.c)
 HEADERS =			Libft/original_libft.h			\
 					Personal-Libft/personal_libft.h	\
 					ft_printf/ft_printf.h			\
