@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/29 19:46:04 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/04 14:54:52 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/09 11:02:05 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,10 +31,17 @@
 #  define M_PI 3.14159265358979323846
 # endif
 
+//	Abbreviations
+typedef unsigned int	t_uint;
+//typedef unsigned char	t_uchar;
+
 //	Define small epsilons
 # define EPSILON3	1e-3
 # define EPSILON6	1e-6
 # define EPSILON9	1e-9
+
+//	Interations for ft_rand function
+# define RAND_ITERS	1
 
 //	Structure of a complex number
 typedef struct s_complex
@@ -106,5 +113,7 @@ typedef struct s_scale
 //	Other functions in their respective files
 double_t	ft_scale(double_t num, t_scale old, t_scale new);
 bool		ft_are_double_equal(double_t n1, double_t n2, double_t epsilon);
+int			ft_rand(void);
+int			ft_rand_with_seed(unsigned long new_seed, bool set_seed);
 
 #endif

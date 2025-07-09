@@ -6,7 +6,7 @@
 #    By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/11/27 13:52:44 by daromoli          #+#    #+#              #
-#    Updated: 2025/07/04 14:25:07 by daromoli         ###   ########.fr        #
+#    Updated: 2025/07/09 11:02:33 by daromoli         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -98,7 +98,8 @@ MATH_SOURCES =		$(addprefix Mathlib/,			\
 					vector3_operations2.c			\
 					vector3_operations3.c			\
 					ft_are_double_equal.c			\
-					angles.c)
+					angles.c						\
+					ft_rand.c)
 HEADERS =			Libft/original_libft.h			\
 					Personal-Libft/personal_libft.h	\
 					ft_printf/ft_printf.h			\
