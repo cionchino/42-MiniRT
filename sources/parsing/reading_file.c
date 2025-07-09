@@ -6,25 +6,24 @@ t_object *create_object(t_data *data)
 	unsigned int		 i;
 
 	i = 0;
-	object = malloc(sizeof(t_object) * data->scene->num_objects);
+	object = malloc(sizeof(t_object) * (data->scene->num_objects + 1));
 	if (object == NULL)
 	{
 		data->errnmb = errno;
 		return (NULL);
 	}
-	while(data->scene->num_objects - 1 > i)
+	while(data->scene->num_objects > i)
 	{
 		object[i] = data->scene->objects[i];
 		i++;
 	}
 	free(data->scene->objects);
-	data->scene->objects = NULL;
 	return (object);
 }
 
-static int add_obj(void *obj, t_data *data, int type, int pos)
+static int add_obj(void *obj, t_data *data, int type, unsigned int pos)
 {	
-	
+	data->scene->objects[pos].object = malloc(sizeof(t_obj_union));
 	if(type == SPHERE)
 		data->scene->objects[pos].object->sphere = obj;
 	else if(type == CYLINDER)
@@ -39,6 +38,7 @@ static int add_obj(void *obj, t_data *data, int type, int pos)
 
 int add_object(void *object, t_data *data, int typea)
 {
+	t_object *tmp;
 	if (data->scene->objects == NULL)
 	{
 		data->scene->objects = malloc(sizeof(t_object));
@@ -51,10 +51,10 @@ int add_object(void *object, t_data *data, int typea)
 		add_obj(object, data, typea, 0);
 		return (SUCCESS);
 	}
+	tmp = create_object(data);
+	data->scene->objects = tmp;
+	add_obj(object, data, typea, data->scene->num_objects);
 	data->scene->num_objects ++;
-	add_obj(object, data, typea, 0);
-	data->scene->objects = create_object(data);
-
 	return (SUCCESS);
 }
 
@@ -79,7 +79,7 @@ static int check_format(char *line, t_data *data)
 		add_object(Cylinder(&matrix[1], data), data, CYLINDER);
 	else
 		data->errnmb = EINVAFF;
-	return (free(matrix), data->errnmb);
+	return (free_matrix(matrix), data->errnmb);
 }
 
 static int reading(char *name_file, t_data *data)
@@ -93,6 +93,8 @@ static int reading(char *name_file, t_data *data)
 		if(line == NULL)
 			break;
 		printf("%s", line);
+		line = remove_newline(line);
+
 		if (check_format(line, data) != SUCCESS)
 		{
 			close(fd);

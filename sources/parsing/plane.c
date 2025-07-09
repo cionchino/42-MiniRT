@@ -116,7 +116,6 @@ t_plane *Plane(char **coordinate, t_data *data)
 	if (matrix == NULL)
 		return (free(plane), data->errnmb = errno, NULL);
 	fill_normal(data, matrix, plane);
-	free_matrix(matrix);
 	if (data->errnmb != SUCCESS)
 		return (free_matrix(matrix), free(plane), NULL);
 	matrix = ft_split(coordinate[2], ',');

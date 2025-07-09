@@ -4,6 +4,14 @@ CC = cc
 
 CFLAGS = -Wall -Wextra -Werror -I../../includes -I../../Minilibx -I$(LIBFT) -g
 
+VAL_FLAGS =	-s								\
+			--leak-check=full				\
+			--track-origins=yes				\
+			--show-reachable=yes			\
+			--show-leak-kinds=all			\
+			--track-fds=yes					\
+			--trace-children=yes
+
 LIBFT =	../../Libft
 
 LIBFTAR = ../../Libft/libft.a
@@ -26,6 +34,9 @@ run:re clean
 
 gdb:re clean
 	gdb --args ./parsing cacca.rt
+
+val:re clean
+	valgrind $(VAL_FLAGS) ./parsing cacca.rt
 clean:
 	make clean -C $(LIBFT)
 

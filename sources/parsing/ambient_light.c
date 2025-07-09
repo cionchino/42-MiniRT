@@ -7,7 +7,6 @@ static int fill_color(char **n, t_ambient *amb)
 	i = 0;
 	while(n[i])
 	{
-		n[i] = remove_newline(n[i]);
 		if (ft_is_num(n[i], FALSE) == FALSE)
 			return (FALSE);
 		i++;

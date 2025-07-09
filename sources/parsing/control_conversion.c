@@ -36,8 +36,11 @@ int ft_is_double(char *num)
 
 	i = 0;
 	num_point = 0;
+	if(num == NULL)
+		return (3214);
 	while(num[i])
 	{
+		
 		if(ft_isdigit(num[i]) == '.')
 			num_point++;
 		if (num_point > 1)

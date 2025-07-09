@@ -33,7 +33,6 @@ static int check_value(char **matrix, int skip)
 	x = ft_atof(matrix[0]);
 	y = ft_atof(matrix[1]);
 	z = ft_atof(matrix[2]);
-	
 	magnitude = sqrt(x * x + y * y + z * z);
 	
 	if (magnitude >= 0.99 && magnitude <= 1.01)
@@ -71,7 +70,9 @@ static void fill_fov(t_data *data, t_camera *camera, char *value)
 {
 	if (ft_is_num_sign(value, TRUE) == FALSE || \
 		ft_is_double(value) == FALSE)
-		data->errnmb = EINVAFF;
+		{
+			data->errnmb = EINVAFF;
+		}
 	if (data->errnmb == EINVAFF)
 		return ;
 	camera->fov = ft_atof(value);
@@ -85,7 +86,7 @@ t_camera *Camera(char **coordinate, t_data *data)
 	char **matrix;
 
 	if (num_args(coordinate, 3) == FALSE || data->scene->camera != NULL)
-		return (data->errnmb = EINVAFF, NULL);
+		return (data->errnmb = EINVAFF, NULL);	
 	camera = malloc(sizeof(t_camera));
 	if(camera == NULL)
 		return(data->errnmb = errno, NULL);
@@ -96,11 +97,8 @@ t_camera *Camera(char **coordinate, t_data *data)
 	matrix = ft_split(coordinate[1], ',');
 	if(matrix == NULL)
 		return(data->errnmb = errno, free(camera), NULL);
-	matrix = ft_split(coordinate[2], ',');
-	if(matrix == NULL)
-		return(data->errnmb = errno, free(camera), NULL);
 	fill_div(data, camera, matrix);
-	fill_fov(data, camera, coordinate[3]);
+	fill_fov(data, camera, coordinate[2]);
 	if (data->errnmb != SUCCESS)
 		return(free(camera), NULL);
 	return(camera);

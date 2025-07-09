@@ -14,10 +14,7 @@ static void fill_cordinate(t_data *data, t_cylinder *cylinder, char **matrix)
 	if (i != 3)
 		data->errnmb = EINVAFF;
 	if (data->errnmb == EINVAFF)
-	{
 		return (free_matrix(matrix));
-		return;
-	}
 	cylinder->center.x = ft_atof(matrix[0]);
 	cylinder->center.y = ft_atof(matrix[1]);
 	cylinder->center.z = ft_atof(matrix[2]);
@@ -138,7 +135,7 @@ t_cylinder *Cylinder(char **coordinate, t_data *data)
 	matrix = ft_split(coordinate[1], ',');
 	if (matrix == NULL)
 		return (data->errnmb = errno, free(cylinder), NULL);
-	fill_normal(data, ft_split(coordinate[1], ','), cylinder);
+	fill_normal(data, matrix, cylinder);
 	if (data->errnmb != SUCCESS)
 		return (free(cylinder), NULL);
 	matrix = ft_split(coordinate[4], ',');

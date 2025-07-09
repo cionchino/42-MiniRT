@@ -40,11 +40,13 @@ static int  fill_color(t_ligth *light, char **matrix)
 	int i;
 
 	i = 0;
+
 	while (matrix[i] != NULL)
 	{
 		if (ft_is_num(matrix[i], FALSE) == FALSE)
 			return (FALSE);
 		i++;
+
 	}
 	if (i != 3)
 		return (FALSE);
@@ -78,12 +80,12 @@ t_ligth *Light(char **coordinate, t_data *data)
 	fill_coordinate(data, light, matrix);
 	if(data->errnmb == EINVAFF)
 		return (free_matrix(matrix), free(light), NULL);
-	matrix = ft_split(coordinate[1], ',');
+	matrix = ft_split(coordinate[2], ',');
 	if(matrix == NULL)
 		return (data->errnmb = EINVAFF, free(light), NULL);
 	if (fill_color(light, matrix) == FALSE)
 		return (free_matrix(matrix), free(light), NULL);
 	free_matrix(matrix);
-	fill_ratio(data, light, coordinate[2]);
+	fill_ratio(data, light, coordinate[1]);
 	return (light);
 }
