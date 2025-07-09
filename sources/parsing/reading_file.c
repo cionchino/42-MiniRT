@@ -62,7 +62,7 @@ static int check_format(char *line, t_data *data)
 {
 	char **matrix;
 
-	matrix = ft_split(line, ' ');
+	matrix = ft_split_alt(line, " \t\r\v\f");
 	if(matrix == NULL)
 		return (errno);
 	if(ft_strncmp(matrix[0], "A", ft_strlen(matrix[0])) == 0)
