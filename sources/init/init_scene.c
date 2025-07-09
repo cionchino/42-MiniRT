@@ -1,7 +1,7 @@
 
 #include <miniRT.h>
 
-#define N_OBJ	3
+#define N_OBJ	5
 
 void		ft_clean_objects_until_now(t_object *objs, t_uint fail_i, bool w_sph);
 t_object	*ft_init_objects(void);
@@ -18,7 +18,7 @@ t_scene		*ft_init_scene(void)
 		return (free(scene), ft_malloc_error(NULL, NULL), NULL);
 	scene->camera->point = (t_point3) {0, 0, 0};
 	scene->camera->dir = (t_vector3) {0, 0, 1};
-	scene->camera->fov = 120;
+	scene->camera->fov = 90;
 	scene->ambient = NULL;
 	scene->num_lights = 0;
 	scene->ligths = NULL;
@@ -38,7 +38,7 @@ t_object	*ft_init_objects(void)
 	if (objects == NULL)
 		return (ft_malloc_error(NULL, NULL), NULL);
 	i = 0;
-	while (i < N_OBJ)
+	while (i < N_OBJ - 2)
 	{
 		objects[i].type = SPHERE;
 		objects[i].object = (t_obj_union *) ft_calloc(1, sizeof(t_obj_union));
@@ -51,12 +51,29 @@ t_object	*ft_init_objects(void)
 				ft_clean_objects_until_now(objects, i, TRUE), NULL);
 		i++;
 	}
-	objects[0].object->sphere->center = (t_point3) {0, 0, 3};
-	objects[0].object->sphere->diameter = 1.0;
+	objects[0].object->sphere->center = (t_point3) {0, 0, 12};
+	objects[0].object->sphere->diameter = 6.0;
 	objects[1].object->sphere->center = (t_point3) {1, 1, 2};
 	objects[1].object->sphere->diameter = 1.0;
 	objects[2].object->sphere->center = (t_point3) {-1, -1, 4};
 	objects[2].object->sphere->diameter = 2.0;
+	while (i < N_OBJ)
+	{
+		objects[i].type = PLANE;
+		objects[i].object = (t_obj_union *) ft_calloc(1, sizeof(t_obj_union));
+		if (objects[i].object == NULL)
+			return (ft_malloc_error(NULL, NULL), \
+				ft_clean_objects_until_now(objects, i, FALSE), NULL);
+		objects[i].object->plane = (t_plane *) ft_calloc(1, sizeof(t_plane));
+		if (objects[i].object->plane == NULL)
+			return (ft_malloc_error(NULL, NULL), \
+				ft_clean_objects_until_now(objects, i, TRUE), NULL);
+		i++;
+	}
+	objects[3].object->plane->point = (t_point3) {-1, -1, 4};
+	objects[3].object->plane->normal = (t_vector3) {1, 1, 0};
+	objects[4].object->plane->point = (t_point3) {0, -1, 10};
+	objects[4].object->plane->normal = (t_vector3) {-1, 1, 0};
 	return (objects);
 }
 

@@ -1,0 +1,44 @@
+
+#include <miniRT.h>
+
+/*
+
+
+EXPLANATION
+The ray which starts from O (the camera) and goes int hte direction dir is:
+ray:		P(t) = O + t * dir
+The plane which contains the point Q and has normal norm has equation:
+plane:		norm • (P - Q) = 0
+Replacing P(t) from the ray equation into the plane equation, with some
+calculations we obtain the linear equation below:
+	t = [norm • (Q - O)] / (norm • dir)
+This equation has a real solution if (norm • dir) != 0. If it is 0, than either
+the ray is part of the plane or it is parallel to the plane. So the solutions
+for t can either be infinite or zero.
+*/
+bool	hit_plane(t_point3 q, t_vector3 n, t_ray ray, t_hit *record)
+{
+	t_vector3	qo;
+	double_t	nxdir;
+	double_t	t;
+
+	nxdir = v3_dot_prod(n, ray.dir);
+	qo = v3_diff(q, ray.origin);
+	if (ft_are_double_equal(nxdir, 0.0, EPSILON9) == TRUE)
+	{
+		if (ft_are_double_equal(v3_dot_prod(n, qo), 0.0, EPSILON9) == TRUE)
+			return (record->full = TRUE, record->t = 0, \
+				record->point = ray_param_point(ray, 0), \
+				record->normal = n, TRUE);
+		return(FALSE);
+	}
+	t = v3_dot_prod(n, qo) / nxdir;
+	if (hit_acceptable_range(t) == FALSE)
+		return (FALSE);
+	record->full = TRUE;
+	record->t = t;
+	record->point = ray_param_point(ray, t);
+	record->normal = n;
+	return (TRUE);
+}
+

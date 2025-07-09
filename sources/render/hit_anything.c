@@ -1,7 +1,6 @@
 
 #include <miniRT.h>
 
-bool	hit_plane(){return FALSE;}
 bool	hit_cylinder(){return FALSE;}
 
 bool	hit_anything(t_scene *scene, t_ray ray, t_hit *record)
@@ -23,7 +22,8 @@ bool	hit_anything(t_scene *scene, t_ray ray, t_hit *record)
 			ret = hit_sphere(obj.object->sphere->center, \
 				0.5 * obj.object->sphere->diameter, ray, &tmp_record);
 		else if (obj.type == PLANE)
-			ret = hit_plane();		// TODO
+			ret = hit_plane(obj.object->plane->point, \
+				obj.object->plane->normal, ray, &tmp_record);
 		else if (obj.type == CYLINDER)
 			ret = hit_cylinder();	// TODO
 		if (ret == TRUE && (record->full == FALSE || tmp_record.t < record->t))
@@ -38,7 +38,6 @@ bool	hit_anything(t_scene *scene, t_ray ray, t_hit *record)
 
 void	copy_hit_record(t_hit *origin, t_hit *dest)
 {
-	printf("Sfera colpita\n");
 	if (origin == NULL || dest == NULL)
 		return ;
 	dest->full = origin->full;
@@ -50,7 +49,7 @@ void	copy_hit_record(t_hit *origin, t_hit *dest)
 
 bool	hit_acceptable_range(double_t t)
 {
-	if (t < 0)
+	if (t <= 0)
 		return (FALSE);
 	else
 		return (TRUE);
