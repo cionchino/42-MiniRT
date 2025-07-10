@@ -41,8 +41,6 @@ static int		ft_calc_pixel(int x, int y, t_data *data)
 
 static int		ft_ray_color(t_ray ray, t_scene *scene)
 {
-	t_vector3	unit_dir;
-	double_t	a;
 	t_color		color;
 	t_hit		record;
 
@@ -57,11 +55,9 @@ static int		ft_ray_color(t_ray ray, t_scene *scene)
 	}
 	else
 	{
-		unit_dir = v3_unit_vector(ray.dir);
-		a = 0.5 * (unit_dir.y + 1.0);
-		color.red = (t_chan) ((1.0 - a) * 255 + a * 127.5);
-		color.green = (t_chan) ((1.0 - a) * 255 + a * 178.5);
-		color.blue = (t_chan) ((1.0 - a) * 255 + a * 255);
+		color.red = scene->ambient->color.red;
+		color.green = scene->ambient->color.green;
+		color.blue = scene->ambient->color.blue;
 	}
 	return (ft_create_trgb(0, color.red, color.green, color.blue));
 }
