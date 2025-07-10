@@ -55,5 +55,11 @@ int	parse_scene(int argc, char **argv, t_data *data)
 		return (data->errnmb);
 	if(check_file(argv[1], data) != SUCCESS)
 		return (data->errnmb);
+	if(data->scene->ambient == NULL || data->scene->ligths == NULL \
+		|| data->scene->camera == NULL)
+		{
+			data->errnmb = EINVAFF;
+			return(data->errnmb);
+		}
 	return(SUCCESS);
 }

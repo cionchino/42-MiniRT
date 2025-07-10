@@ -97,9 +97,13 @@ static int reading(char *name_file, t_data *data)
 
 		if (check_format(line, data) != SUCCESS)
 		{
+			while(line != NULL)
+			{
+				free(line);
+				line = get_next_line(fd);	
+			}
 			close(fd);
-			printf("qui");
-			free(line);
+			//printf("qui");
 			return (data->errnmb);
 		}
 		free(line);
