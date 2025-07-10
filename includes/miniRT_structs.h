@@ -32,8 +32,8 @@ struct s_color
 {
 	t_chan		transparency;
 	t_chan		red;
-	t_chan		blue;
 	t_chan		green;
+	t_chan		blue;
 };
 
 //	Camera struct

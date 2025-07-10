@@ -36,6 +36,7 @@ None.
 void	ft_clean_scene(void *p, unsigned int i)
 {
 	t_scene	*scene;
+	t_uint	i;
 
 	if (p == NULL)
 		return ;

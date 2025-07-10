@@ -1,4 +1,3 @@
-
 #ifndef MINIRT_FUNCTIONS_H
 # define MINIRT_FUNCTIONS_H
 
@@ -44,6 +43,30 @@ t_mlx		*ft_init_mlx(void);
 //		PARSING
 
 //
+
+//
+//		RENDER
+
+//	Prototypes of functions in file render.c
+void		ft_render(t_data *data);
+
+//	Prototypes of functions in file lighting.c
+t_color		calculate_lighting(t_scene *scene, t_hit *hit, t_color object_color);
+
+//	Prototypes of functions in file object_utils.c
+t_color		get_object_color(t_object *object);
+t_object	*find_hit_object(t_scene *scene, t_ray ray, t_hit *hit_record);
+
+//	Prototypes of functions in file hit_anything.c
+bool		hit_anything(t_scene *scene, t_ray ray, t_hit *record);
+void		copy_hit_record(t_hit *origin, t_hit *dest);
+bool		hit_acceptable_range(double_t t);
+
+//	Prototypes of functions in file hit_<object_name>.c
+bool		hit_sphere(t_point3	center, double_t r, t_ray ray, t_hit *record);
+bool		hit_plane(t_point3 q, t_vector3 n, t_ray ray, t_hit *record);
+
+//	Prototypes of functions in file 
 
 //
 //		MAIN
