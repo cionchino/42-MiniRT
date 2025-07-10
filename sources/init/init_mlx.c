@@ -18,6 +18,7 @@ Struct data which contains all the info of the program.
 t_data	*ft_init_data(int argc, char **argv)
 {
 	t_data	*data;
+	int exit_status;
 
 	data = (t_data *) ft_calloc(1, sizeof(t_data));
 	if (data == NULL)
@@ -26,7 +27,13 @@ t_data	*ft_init_data(int argc, char **argv)
 	// LUIS METTI QUA IL TUO PARSING
 	parse_scene(argc, argv, data);
 	if(data->errnmb != SUCCESS)
+	{
+		ft_print_error(PROG_NAME, NULL, data->errnmb);
+		exit_status = data->errnmb;
 		ft_cleanup(data);
+		exit(exit_status);
+	}
+	ft_cleanup(data);
 	data->scene = ft_init_scene();
 	if (data->scene == NULL)
 		return (free(data), NULL);		// Sistemare il ritorno

@@ -40,9 +40,15 @@ SOURCES =	sources/main.c							\
 			object_utils.c)							\
 			$(addprefix sources/parsing/,			\
 			ambient_light.c							\
-			camera.c control_conversion.c \
-		cylinder.c error_mess.c light.c parsing.c plane.c print_scene.c \
-		reading_file.c sphere.c utils.c)
+			camera.c control_conversion.c		 	\
+			cylinder.c								\
+			error_mess.c							\
+			light.c									\
+			parsing.c								\
+			plane.c									\
+			print_scene.c 							\
+			reading_file.c							\
+			sphere.c utils.c)
 HEADERS =	
 
 

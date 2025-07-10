@@ -92,7 +92,6 @@ static int reading(char *name_file, t_data *data)
 		line = get_next_line(fd);
 		if(line == NULL)
 			break;
-		printf("%s", line);
 		line = remove_newline(line);
 
 		if (check_format(line, data) != SUCCESS)
@@ -103,7 +102,6 @@ static int reading(char *name_file, t_data *data)
 				line = get_next_line(fd);	
 			}
 			close(fd);
-			//printf("qui");
 			return (data->errnmb);
 		}
 		free(line);
