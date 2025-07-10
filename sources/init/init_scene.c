@@ -15,13 +15,23 @@ t_scene		*ft_init_scene(void)
 		return (ft_malloc_error(NULL, NULL), NULL);
 	scene->camera = (t_camera *) ft_calloc(1, sizeof(t_camera));
 	if (scene->camera == NULL)
-		return (free(scene), ft_malloc_error(NULL, NULL), NULL);
+		return (ft_malloc_error(scene, free), NULL);
 	scene->camera->point = (t_point3) {0, 0, 0};
 	scene->camera->dir = (t_vector3) {0, 0, 1};
 	scene->camera->fov = 90;
-	scene->ambient = NULL;
-	scene->num_lights = 0;
-	scene->ligths = NULL;
+	scene->ambient = (t_ambient *) ft_calloc(1, sizeof(t_ambient));
+	if (scene->ambient == NULL)
+		return (free(scene->camera), ft_malloc_error(scene, free), NULL);
+	scene->ambient->color = (t_color) {0, 50, 50, 50};
+	scene->ambient->ratio = 0.2;
+	scene->num_lights = 1;
+	scene->ligths = (t_ligth *) ft_calloc(1, sizeof(t_ligth));
+	if (scene->ligths == NULL)
+		return (free(scene->camera), free(scene->ambient), \
+		ft_malloc_error(scene, free), NULL);
+	scene->ligths[0].point = (t_point3) {-5, 5, 2};
+	scene->ligths[0].ratio = 0.8;
+	scene->ligths[0].color = (t_color) {0, 255, 255, 255};
 	scene->num_objects = N_OBJ;
 	scene->objects = ft_init_objects();
 	if (scene->objects == NULL)
@@ -53,10 +63,13 @@ t_object	*ft_init_objects(void)
 	}
 	objects[0].object->sphere->center = (t_point3) {0, 0, 12};
 	objects[0].object->sphere->diameter = 6.0;
+	objects[0].object->sphere->color = (t_color) {0, 255, 100, 100}; // Rosso
 	objects[1].object->sphere->center = (t_point3) {1, 1, 2};
 	objects[1].object->sphere->diameter = 1.0;
+	objects[1].object->sphere->color = (t_color) {0, 100, 255, 100}; // Verde
 	objects[2].object->sphere->center = (t_point3) {-1, -1, 4};
 	objects[2].object->sphere->diameter = 2.0;
+	objects[2].object->sphere->color = (t_color) {0, 100, 100, 255}; // Blu
 	while (i < N_OBJ)
 	{
 		objects[i].type = PLANE;
@@ -72,11 +85,14 @@ t_object	*ft_init_objects(void)
 	}
 	objects[3].object->plane->point = (t_point3) {-1, -1, 4};
 	objects[3].object->plane->normal = (t_vector3) {1, 1, 0};
+	objects[3].object->plane->color = (t_color) {0, 200, 200, 200}; // Grigio chiaro
 	objects[4].object->plane->point = (t_point3) {0, -1, 10};
 	objects[4].object->plane->normal = (t_vector3) {-1, 1, 0};
+	objects[4].object->plane->color = (t_color) {0, 150, 150, 150}; // Grigio
 	return (objects);
 }
 
+// NON funziona bene, andrebbe cambiata ma non ho sbatti
 void	ft_clean_objects_until_now(t_object *objs, t_uint fail_i, bool w_sph)
 {
 	t_uint	i;

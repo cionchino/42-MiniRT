@@ -6,7 +6,7 @@
 #    By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/02/17 09:59:56 by daromoli          #+#    #+#              #
-#    Updated: 2025/07/09 14:08:51 by daromoli         ###   ########.fr        #
+#    Updated: 2025/07/10 11:38:31 by daromoli         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -34,7 +34,9 @@ SOURCES =	sources/main.c							\
 			render.c								\
 			hit_anything.c							\
 			hit_sphere.c							\
-			hit_plane.c)
+			hit_plane.c								\
+			lighting.c								\
+			object_utils.c)
 HEADERS =	
 
 

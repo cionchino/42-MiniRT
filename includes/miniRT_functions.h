@@ -1,4 +1,3 @@
-
 #ifndef MINIRT_FUNCTIONS_H
 # define MINIRT_FUNCTIONS_H
 
@@ -69,6 +68,13 @@ t_scene		*ft_init_scene(void);
 
 //	Prototypes of functions in file render.c
 void		ft_render(t_data *data);
+
+//	Prototypes of functions in file lighting.c
+t_color		calculate_lighting(t_scene *scene, t_hit *hit, t_color object_color);
+
+//	Prototypes of functions in file object_utils.c
+t_color		get_object_color(t_object *object);
+t_object	*find_hit_object(t_scene *scene, t_ray ray, t_hit *hit_record);
 
 //	Prototypes of functions in file hit_anything.c
 bool		hit_anything(t_scene *scene, t_ray ray, t_hit *record);

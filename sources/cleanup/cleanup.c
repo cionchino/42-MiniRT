@@ -37,14 +37,37 @@ None.
 void	ft_clean_scene(void *p)
 {
 	t_scene	*scene;
+	t_uint	i;
 
 	if (p == NULL)
 		return ;
 	scene = (t_scene *) p;
 	if (scene->camera != NULL)
 		free(scene->camera);
+	if (scene->ambient != NULL)
+		free(scene->ambient);
+	if (scene->ligths != NULL)
+		free(scene->ligths);
+	if (scene->objects != NULL)
+	{
+		i = 0;
+		while (i < scene->num_objects)
+		{
+			if (scene->objects[i].object != NULL)
+			{
+				if (scene->objects[i].type == SPHERE && scene->objects[i].object->sphere != NULL)
+					free(scene->objects[i].object->sphere);
+				else if (scene->objects[i].type == PLANE && scene->objects[i].object->plane != NULL)
+					free(scene->objects[i].object->plane);
+				else if (scene->objects[i].type == CYLINDER && scene->objects[i].object->cylinder != NULL)
+					free(scene->objects[i].object->cylinder);
+				free(scene->objects[i].object);
+			}
+			i++;
+		}
+		free(scene->objects);
+	}
 	free(scene);
-	// LUIS AGGIUNGI COSA VUOI
 }
 
 /*
