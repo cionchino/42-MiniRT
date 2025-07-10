@@ -4,9 +4,6 @@
 static t_color	calculate_ambient_light(t_ambient *ambient, t_color object_color);
 static t_color	calculate_diffuse_light(t_ligth *light, t_hit *hit, t_color object_color);
 static bool		is_in_shadow(t_scene *scene, t_point3 hit_point, t_point3 light_pos);
-//static t_color	color_multiply(t_color c1, t_color c2);
-static t_color	color_add(t_color c1, t_color c2);
-//static t_color	color_scale(t_color color, double_t scale);
 
 /*
 DESCRIPTION
@@ -55,11 +52,10 @@ static t_color	calculate_ambient_light(t_ambient *ambient, t_color object_color)
 	t_color	result;
 
 	// Moltiplica il colore dell'oggetto per il colore ambientale e l'intensità
-	result.red = (t_chan)(object_color.red * (ambient->color.red / 255.0) * ambient->ratio);
-	result.green = (t_chan)(object_color.green * (ambient->color.green / 255.0) * ambient->ratio);
-	result.blue = (t_chan)(object_color.blue * (ambient->color.blue / 255.0) * ambient->ratio);
+	result.red = (t_chan) (object_color.red * (ambient->color.red / 255.0) * ambient->ratio);
+	result.green = (t_chan) (object_color.green * (ambient->color.green / 255.0) * ambient->ratio);
+	result.blue = (t_chan) (object_color.blue * (ambient->color.blue / 255.0) * ambient->ratio);
 	result.transparency = object_color.transparency;
-
 	return (result);
 }
 
@@ -132,46 +128,7 @@ static bool	is_in_shadow(t_scene *scene, t_point3 hit_point, t_point3 light_pos)
 		if (shadow_hit.t < light_distance - SHADOW_BIAS)
 			return (TRUE);
 	}
-
 	return (FALSE);
 }
 
-/*
-DESCRIPTION
-Utility functions per operazioni sui colori
-*/
-/* static t_color	color_multiply(t_color c1, t_color c2)
-{
-	t_color result;
 
-	result.red = (t_chan)((c1.red * c2.red) / 255);
-	result.green = (t_chan)((c1.green * c2.green) / 255);
-	result.blue = (t_chan)((c1.blue * c2.blue) / 255);
-	result.transparency = c1.transparency;
-
-	return (result);
-} */
-
-static t_color	color_add(t_color c1, t_color c2)
-{
-	t_color result;
-
-	result.red = (t_chan)(fmin(255, c1.red + c2.red));
-	result.green = (t_chan)(fmin(255, c1.green + c2.green));
-	result.blue = (t_chan)(fmin(255, c1.blue + c2.blue));
-	result.transparency = c1.transparency;
-
-	return (result);
-}
-
-/* static t_color	color_scale(t_color color, double_t scale)
-{
-	t_color result;
-
-	result.red = (t_chan)(fmin(255, color.red * scale));
-	result.green = (t_chan)(fmin(255, color.green * scale));
-	result.blue = (t_chan)(fmin(255, color.blue * scale));
-	result.transparency = color.transparency;
-
-	return (result);
-} */

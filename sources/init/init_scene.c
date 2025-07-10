@@ -22,14 +22,14 @@ t_scene		*ft_init_scene(void)
 	scene->ambient = (t_ambient *) ft_calloc(1, sizeof(t_ambient));
 	if (scene->ambient == NULL)
 		return (free(scene->camera), ft_malloc_error(scene, free), NULL);
-	scene->ambient->color = (t_color) {0, 50, 50, 50};
-	scene->ambient->ratio = 0.2;
+	scene->ambient->color = (t_color) {0, 255, 255, 255};
+	scene->ambient->ratio = 0.3;
 	scene->num_lights = 1;
 	scene->ligths = (t_ligth *) ft_calloc(1, sizeof(t_ligth));
 	if (scene->ligths == NULL)
 		return (free(scene->camera), free(scene->ambient), \
 		ft_malloc_error(scene, free), NULL);
-	scene->ligths[0].point = (t_point3) {-5, 5, 2};
+	scene->ligths[0].point = (t_point3) {0, 7, 12};
 	scene->ligths[0].ratio = 0.8;
 	scene->ligths[0].color = (t_color) {0, 255, 255, 255};
 	scene->num_objects = N_OBJ;

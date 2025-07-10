@@ -39,7 +39,7 @@ static int		ft_calc_pixel(int x, int y, t_data *data)
 	return (ft_ray_color(ray, data->scene));
 }
 
-/*
+
 static int		ft_ray_color(t_ray ray, t_scene *scene)
 {
 	t_color		final_color;
@@ -70,9 +70,9 @@ static int		ft_ray_color(t_ray ray, t_scene *scene)
 	return (ft_create_trgb(final_color.transparency, final_color.red, 
 						   final_color.green, final_color.blue));
 }
-*/
 
-static int		ft_ray_color(t_ray ray, t_scene *scene)
+
+/* static int		ft_ray_color(t_ray ray, t_scene *scene)
 {
 	t_color		color;
 	t_hit		record;
@@ -93,4 +93,4 @@ static int		ft_ray_color(t_ray ray, t_scene *scene)
 		color.blue = scene->ambient->color.blue * scene->ambient->ratio;
 	}
 	return (ft_create_trgb(0, color.red, color.green, color.blue));
-}
+} */
