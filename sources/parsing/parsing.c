@@ -9,7 +9,7 @@ static int	check_file_valid(char *file, t_data *data)
 
 	fd = open(file, O_RDONLY);
 	if (fd < 0 || !file)
-		return (ft_err_pri(PROG_NAME, file, data));
+		return (data->errnmb = EINVALF, ft_err_pri(PROG_NAME, file, data));
 	if (read(fd, str2, 1) <= 0)
 	{
 		data->errnmb = EINVAFF;
@@ -32,7 +32,7 @@ int	check_num_args(int argc, t_data *data)
 	else
 		data->errnmb = SUCCESS;
 	if (data->errnmb != SUCCESS)
-		return (ft_err_pri(PROG_NAME, NULL, data));
+		ft_print_error(PROG_NAME, NULL, data->errnmb);
 	return (data->errnmb);
 }
 

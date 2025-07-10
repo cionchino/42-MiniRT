@@ -28,7 +28,7 @@ t_data	*ft_init_data(int argc, char **argv)
 	parse_scene(argc, argv, data);
 	if(data->errnmb != SUCCESS)
 	{
-		ft_print_error(PROG_NAME, NULL, data->errnmb);
+		//ft_print_error(PROG_NAME, NULL, data->errnmb);
 		exit_status = data->errnmb;
 		ft_cleanup(data);
 		exit(exit_status);
@@ -37,8 +37,6 @@ t_data	*ft_init_data(int argc, char **argv)
 	data->scene = ft_init_scene();
 	if (data->scene == NULL)
 		return (free(data), NULL);		// Sistemare il ritorno
-	(void) argc;	// Messo per compilare con -Wall -Wextra -Werror
-	(void) argv;	// Messo per compilare con -Wall -Wextra -Werror
 	data->render = ft_init_rendering_options(data->scene);
 	if (data->render == NULL)
 		return (ft_clean_scene(data->scene, data->scene->num_objects), \
