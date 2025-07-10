@@ -1,7 +1,7 @@
 
 #include <miniRT.h>
 
-#define N_OBJ	3
+#define N_OBJ	5
 
 void		ft_clean_objects_until_now(t_object *objs, t_uint fail_i, bool w_sph);
 t_object	*ft_init_objects(void);
@@ -48,7 +48,7 @@ t_object	*ft_init_objects(void)
 	if (objects == NULL)
 		return (ft_malloc_error(NULL, NULL), NULL);
 	i = 0;
-	while (i < N_OBJ)
+	while (i < N_OBJ - 2)
 	{
 		objects[i].type = SPHERE;
 		objects[i].object = (t_obj_union *) ft_calloc(1, sizeof(t_obj_union));

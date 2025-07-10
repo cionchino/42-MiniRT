@@ -11,7 +11,6 @@
 //	PROTOTYPES OF FUNCTIONS
 # include "miniRT_functions.h"
 # include "miniRT_parsing.h"
-# include "miniRT_cleanup.h"
 
 //	ERRORS
 # include "miniRT_errors.h"

@@ -6,13 +6,27 @@
 # include "miniRT_structs.h"
 # include "miniRT_math.h"
 
+//
+//		CLEANUP
 
+//	Prototypes of functions in file cleanup.c
+void		ft_cleanup(void *p);
+void		ft_clean_scene(void *p, unsigned int i);
+void		ft_clean_mlx(void *p);
+void		ft_clean_render(void *p);
+int			ft_handle_close(t_data *data);
+
+//	Prototypes of functions in file expand_clean.c
+void 		free_camera(t_camera **camera);
+void 		free_ambient(t_ambient **ambient);
+void 		free_ligths(t_ligth **ligth);
+void 		free_objects(t_object *object, unsigned int i);
 
 //
 //		ERRORS
 
 //	Prototypes of functions in file error_management.c
-int			ft_print_error(char *func, char *s);
+int			ft_print_error(char *func, char *s, int ev);
 void		ft_malloc_error(void *p, void (*free)(void *));
 
 //
@@ -20,6 +34,7 @@ void		ft_malloc_error(void *p, void (*free)(void *));
 
 //	Prototypes of functions in file rays.c
 t_point3	ray_param_point(t_ray ray, double_t t);
+t_ray		ray_init(t_point3 origin, t_vector3 dir);
 
 //
 //		MLX
@@ -35,9 +50,18 @@ int			ft_get_red(int trgb);
 int			ft_get_green(int trgb);
 int			ft_get_blue(int trgb);
 
+//
+//		INIT
+
 //	Prototypes of functions in file init_mlx.c
 t_data		*ft_init_data(int argc, char **argv);
 t_mlx		*ft_init_mlx(void);
+
+//	Prototypes of functions in file init_render.c
+t_render	*ft_init_rendering_options(t_scene *scene);
+
+//	Prototypes of functions in file init_scene.c
+t_scene		*ft_init_scene(void);
 
 //
 //		PARSING

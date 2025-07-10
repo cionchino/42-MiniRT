@@ -45,7 +45,7 @@ int add_object(void *object, t_data *data, int typea)
 		if (data->scene->objects == NULL)
 		{
 			data->errnmb = errno;
-			return (ft_print_error(PROG_NAME, "malloc"), data->errnmb);
+			return (ft_malloc_error(NULL, NULL), data->errnmb);
 		}
 		data->scene->num_objects ++;
 		add_obj(object, data, typea, 0);
@@ -117,7 +117,7 @@ int check_file(char *file, t_data *data)
 	data->scene->num_objects = 0;
 	if(reading(file, data) != SUCCESS)
 	{
-		ft_print_error(PROG_NAME, file);
+		ft_print_error(PROG_NAME, file, data->errnmb);
 		return(data->errnmb);
 	}
 	return(SUCCESS);

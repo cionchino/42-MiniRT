@@ -4,9 +4,9 @@
 static t_color	calculate_ambient_light(t_ambient *ambient, t_color object_color);
 static t_color	calculate_diffuse_light(t_ligth *light, t_hit *hit, t_color object_color);
 static bool		is_in_shadow(t_scene *scene, t_point3 hit_point, t_point3 light_pos);
-static t_color	color_multiply(t_color c1, t_color c2);
+//static t_color	color_multiply(t_color c1, t_color c2);
 static t_color	color_add(t_color c1, t_color c2);
-static t_color	color_scale(t_color color, double_t scale);
+//static t_color	color_scale(t_color color, double_t scale);
 
 /*
 DESCRIPTION
@@ -140,7 +140,7 @@ static bool	is_in_shadow(t_scene *scene, t_point3 hit_point, t_point3 light_pos)
 DESCRIPTION
 Utility functions per operazioni sui colori
 */
-static t_color	color_multiply(t_color c1, t_color c2)
+/* static t_color	color_multiply(t_color c1, t_color c2)
 {
 	t_color result;
 
@@ -150,7 +150,7 @@ static t_color	color_multiply(t_color c1, t_color c2)
 	result.transparency = c1.transparency;
 
 	return (result);
-}
+} */
 
 static t_color	color_add(t_color c1, t_color c2)
 {
@@ -164,7 +164,7 @@ static t_color	color_add(t_color c1, t_color c2)
 	return (result);
 }
 
-static t_color	color_scale(t_color color, double_t scale)
+/* static t_color	color_scale(t_color color, double_t scale)
 {
 	t_color result;
 
@@ -174,4 +174,4 @@ static t_color	color_scale(t_color color, double_t scale)
 	result.transparency = color.transparency;
 
 	return (result);
-}
+} */

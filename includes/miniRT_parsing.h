@@ -6,9 +6,12 @@
 # include "miniRT_enums.h"
 # include "miniRT_structs.h"
 
+# define FAIL 3
 
-#define FAIL 3
 //	Prototypes of functions in file ...
+
+void	free_matrix(char **matrix);
+
 char	*ft_safe_strjoin(char *s, char *s2, int frees);
 char	*ft_add_char(char **str, char c);
 int		skip_space(char *str, int i);

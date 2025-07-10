@@ -10,6 +10,7 @@
 # define EINVALF		134		/*	Invalid file				*/
 # define EINVAFF		135		/*	Invalid Content of the file	*/
 
+# define EMACROS		192		/*	Error in macro settings		*/
 
 
 //	Error messages
@@ -17,7 +18,6 @@
 # define EEMPTYF_MSG	"Input file is empty"
 # define EINVALF_MSG	"Invalid input file"
 # define EINVAFF_MSG	"Invalid content of the file"
-
-
+# define EMACROS_MSG	"Error in macro settings"
 
 #endif

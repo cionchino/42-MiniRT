@@ -6,7 +6,7 @@
 #    By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/02/17 09:59:56 by daromoli          #+#    #+#              #
-#    Updated: 2025/07/10 11:55:16 by daromoli         ###   ########.fr        #
+#    Updated: 2025/07/10 12:32:36 by daromoli         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -18,7 +18,8 @@ NAME = miniRT
 #	Source files
 SOURCES =	sources/main.c							\
 			$(addprefix sources/cleanup/,			\
-			cleanup.c)								\
+			cleanup.c								\
+			expand_clean.c)							\
 			$(addprefix sources/errors/,			\
 			error_management.c)						\
 			$(addprefix sources/math_utils/,		\
@@ -36,7 +37,12 @@ SOURCES =	sources/main.c							\
 			hit_sphere.c							\
 			hit_plane.c								\
 			lighting.c								\
-			object_utils.c)
+			object_utils.c)							\
+			$(addprefix sources/parsing/,			\
+			ambient_light.c							\
+			camera.c control_conversion.c \
+		cylinder.c error_mess.c light.c parsing.c plane.c print_scene.c \
+		reading_file.c sphere.c utils.c)
 HEADERS =	
 
 
