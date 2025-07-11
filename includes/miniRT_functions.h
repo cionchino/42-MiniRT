@@ -43,12 +43,17 @@ t_ray		ray_init(t_point3 origin, t_vector3 dir);
 void		ft_pixel_put(t_image *img, int x, int y, int color);
 int			ft_get_pixel_color(t_image *img, int x, int y);
 
-//	Prototypes of functions in file colors_utils.c
+//	Prototypes of functions in file colors_utils1.c
 int			ft_create_trgb(int transparency, int red, int green, int blue);
 int			ft_get_transparency(int trgb);
 int			ft_get_red(int trgb);
 int			ft_get_green(int trgb);
 int			ft_get_blue(int trgb);
+
+//	Prototypes of functions in file colors_utils2.c
+t_color		color_multiply(t_color c1, t_color c2);
+t_color		color_add(t_color c1, t_color c2);
+t_color		color_scale(t_color color, double_t scale);
 
 //
 //		INIT
@@ -75,7 +80,7 @@ t_scene		*ft_init_scene(void);
 void		ft_render(t_data *data);
 
 //	Prototypes of functions in file lighting.c
-t_color		calculate_lighting(t_scene *scene, t_hit *hit, t_color object_color);
+t_color		calc_light(t_scene *scene, t_hit *hit, t_ray ray, t_color obj_color);
 
 //	Prototypes of functions in file object_utils.c
 t_color		get_object_color(t_object *object);

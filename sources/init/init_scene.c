@@ -18,18 +18,18 @@ t_scene		*ft_init_scene(void)
 		return (ft_malloc_error(scene, free), NULL);
 	scene->camera->point = (t_point3) {0, 0, 0};
 	scene->camera->dir = (t_vector3) {0, 0, 1};
-	scene->camera->fov = 90;
+	scene->camera->fov = 120;
 	scene->ambient = (t_ambient *) ft_calloc(1, sizeof(t_ambient));
 	if (scene->ambient == NULL)
 		return (free(scene->camera), ft_malloc_error(scene, free), NULL);
-	scene->ambient->color = (t_color) {0, 50, 50, 50};
-	scene->ambient->ratio = 0.2;
+	scene->ambient->color = (t_color) {0, 255, 255, 255};
+	scene->ambient->ratio = 0.3;
 	scene->num_lights = 1;
 	scene->ligths = (t_ligth *) ft_calloc(1, sizeof(t_ligth));
 	if (scene->ligths == NULL)
 		return (free(scene->camera), free(scene->ambient), \
 		ft_malloc_error(scene, free), NULL);
-	scene->ligths[0].point = (t_point3) {-5, 5, 2};
+	scene->ligths[0].point = (t_point3) {0, 10, 10};
 	scene->ligths[0].ratio = 0.8;
 	scene->ligths[0].color = (t_color) {0, 255, 255, 255};
 	scene->num_objects = N_OBJ;
@@ -83,11 +83,11 @@ t_object	*ft_init_objects(void)
 				ft_clean_objects_until_now(objects, i, TRUE), NULL);
 		i++;
 	}
-	objects[3].object->plane->point = (t_point3) {-1, -1, 4};
-	objects[3].object->plane->normal = (t_vector3) {1, 1, 0};
+	objects[3].object->plane->point = (t_point3) {-10, -5, 0};
+	objects[3].object->plane->normal = (t_vector3) {0.2, 1, 0};
 	objects[3].object->plane->color = (t_color) {0, 200, 200, 200}; // Grigio chiaro
-	objects[4].object->plane->point = (t_point3) {0, -1, 10};
-	objects[4].object->plane->normal = (t_vector3) {-1, 1, 0};
+	objects[4].object->plane->point = (t_point3) {10, -5, 0};
+	objects[4].object->plane->normal = (t_vector3) {-0.2, 1, 0};
 	objects[4].object->plane->color = (t_color) {0, 150, 150, 150}; // Grigio
 	return (objects);
 }
