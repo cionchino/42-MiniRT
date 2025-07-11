@@ -62,9 +62,9 @@ static void fill_normal(t_data *data, char **value, t_plane	*plane)
 		data->errnmb = EINVAFF;
 	if (data->errnmb == EINVAFF)
 		return (free_matrix(value));
-	plane->point.x = ft_atof(value[0]);
-	plane->point.y = ft_atof(value[1]);
-	plane->point.z = ft_atof(value[2]);
+	plane->normal.x = ft_atof(value[0]);
+	plane->normal.y = ft_atof(value[1]);
+	plane->normal.z = ft_atof(value[2]);
 	free_matrix(value);
 }
 

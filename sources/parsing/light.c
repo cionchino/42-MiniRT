@@ -87,5 +87,6 @@ t_ligth *Light(char **coordinate, t_data *data)
 		return (free_matrix(matrix), free(light), NULL);
 	free_matrix(matrix);
 	fill_ratio(data, light, coordinate[1]);
+	data->scene->num_lights = 1;
 	return (light);
 }
