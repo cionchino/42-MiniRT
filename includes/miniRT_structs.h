@@ -26,6 +26,7 @@ typedef struct s_plane		t_plane;
 typedef struct s_cylinder	t_cylinder;
 typedef struct s_color		t_color;
 typedef struct s_data		t_data;
+typedef struct s_lighting	t_lighting;
 
 //	RGB Color struct
 struct s_color
@@ -119,5 +120,18 @@ struct s_data
 	t_chan		errnmb;
 };
 
+/*
+light:	information about the light
+l_dir:	direction from the hit point to the light
+l_dist:	distance between the hit point and the light
+c_dir:	direction from the hit point to the camera
+*/
+struct s_lighting
+{
+	t_ligth		*light;
+	t_vector3	l_dir;
+	double_t	l_dist;
+	t_vector3	c_dir;
+};
 
 #endif

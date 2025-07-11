@@ -1,9 +1,19 @@
 
 #include <miniRT.h>
 
-static t_color	calculate_ambient_light(t_ambient *ambient, t_color object_color);
-static t_color	calculate_diffuse_light(t_ligth *light, t_hit *hit, t_color object_color);
-static bool		is_in_shadow(t_scene *scene, t_point3 hit_point, t_point3 light_pos);
+// Evita self-shadowing
+#define SHADOW_BIAS 0.001
+#define	KD			0.5
+#define KS			0.08
+#define N_SPECULAR	10.0
+
+//static t_color calculate_ambient_light(t_ambient *ambient, t_color object_color);
+//static t_color calculate_diffuse_light(t_ligth *light, t_hit *hit, t_color object_color);
+
+static t_color	calc_ambient_light(t_ambient *ambient, t_color obj_color);
+static t_color	calc_diffuse_light(t_lighting l, t_hit *hit, t_color obj_color);
+static t_color	calc_spec_light(t_lighting l, t_hit *h, double_t n, t_color oc);
+static bool		is_in_shadow(t_scene *scene, t_lighting l, t_hit *hit);
 
 /*
 DESCRIPTION
@@ -12,34 +22,30 @@ Implementa il modello di illuminazione di Phong con:
 - Luce ambientale diffusa
 - Luce diffusa con ombre
 */
-t_color	calculate_lighting(t_scene *scene, t_hit *hit, t_color object_color)
+t_color	calc_light(t_scene *scene, t_hit *hit, t_ray ray, t_color obj_color)
 {
-	t_color	final_color;
-	t_color	ambient_contrib;
-	t_color	diffuse_contrib;
-	t_uint	i;
+	t_color		color;
+	t_uint		i;
+	t_lighting	l;
 
-	// Inizializza il colore finale a nero
-	final_color = (t_color){0, 0, 0, 0};
-
-	// Calcola contributo luce ambientale
-	ambient_contrib = calculate_ambient_light(scene->ambient, object_color);
-	final_color = color_add(final_color, ambient_contrib);
-
-	// Calcola contributo delle luci puntuali
+	color = (t_color){0, 0, 0, 0};
+	color = color_add(color, calc_ambient_light(scene->ambient, obj_color));
 	i = 0;
 	while (i < scene->num_lights)
 	{
-		// Verifica se il punto è in ombra rispetto a questa luce
-		if (!is_in_shadow(scene, hit->point, scene->ligths[i].point))
+		l.light = &scene->ligths[i];
+		l.l_dist = v3_dist(hit->point, l.light->point);
+		l.l_dir = v3_unit_vector(v3_diff(l.light->point, hit->point));
+		if (is_in_shadow(scene, l, hit) == FALSE)
 		{
-			diffuse_contrib = calculate_diffuse_light(&scene->ligths[i], hit, object_color);
-			final_color = color_add(final_color, diffuse_contrib);
+			l.c_dir = v3_unit_vector(v3_opposite(ray.dir));
+			color = color_add(color, calc_diffuse_light(l, hit, obj_color));
+			color = color_add(color, \
+				calc_spec_light(l, hit, N_SPECULAR, obj_color));
 		}
 		i++;
 	}
-
-	return (final_color);
+	return (color);
 }
 
 /*
@@ -47,16 +53,19 @@ DESCRIPTION
 Calcola il contributo della luce ambientale.
 La luce ambientale è uniforme e arriva da tutte le direzioni.
 */
-static t_color	calculate_ambient_light(t_ambient *ambient, t_color object_color)
+static t_color	calc_ambient_light(t_ambient *ambient, t_color obj_color)
 {
-	t_color	result;
+	t_color		ambient_color;
+	double_t	ka[3];
 
-	// Moltiplica il colore dell'oggetto per il colore ambientale e l'intensità
-	result.red = (t_chan) (object_color.red * (ambient->color.red / 255.0) * ambient->ratio);
-	result.green = (t_chan) (object_color.green * (ambient->color.green / 255.0) * ambient->ratio);
-	result.blue = (t_chan) (object_color.blue * (ambient->color.blue / 255.0) * ambient->ratio);
-	result.transparency = object_color.transparency;
-	return (result);
+	ka[0] = ((double_t) ambient->color.red / 255.0);
+	ka[1] = ((double_t) ambient->color.green / 255.0);
+	ka[2] = ((double_t) ambient->color.blue / 255.0);
+	ambient_color.red = (t_chan) (obj_color.red * ka[0] * ambient->ratio);
+	ambient_color.green = (t_chan) (obj_color.green * ka[1] * ambient->ratio);
+	ambient_color.blue = (t_chan) (obj_color.blue * ka[2] * ambient->ratio);
+	ambient_color.transparency = obj_color.transparency;
+	return (ambient_color);
 }
 
 /*
@@ -64,71 +73,79 @@ DESCRIPTION
 Calcola il contributo della luce diffusa usando la legge di Lambert.
 L'intensità è proporzionale al coseno dell'angolo tra normale e direzione luce.
 */
-static t_color	calculate_diffuse_light(t_ligth *light, t_hit *hit, t_color object_color)
+static t_color	calc_diffuse_light(t_lighting l, t_hit *hit, t_color obj_color)
 {
-	t_vector3	light_dir;
-	double_t	distance;
 	double_t	attenuation;
-	double_t	dot_product;
-	double_t	diffuse_intensity;
-	t_color		result;
+	double_t	intensity;
+	double_t	dot_prod;
+	t_color		color;
 
-	// Calcola direzione dalla superficie alla luce
-	light_dir = v3_diff(light->point, hit->point);
-	distance = v3_module(light_dir);
-	light_dir = v3_unit_vector(light_dir);
+	dot_prod = v3_dot_prod(hit->normal, l.l_dir);
+	if (dot_prod < 0.0)
+		return ((t_color) {0, 0, 0, 0});
+	attenuation = 1.0 / (1.0 + 0.1 * l.l_dist + 0.01 * l.l_dist * l.l_dist);
+	intensity = l.light->ratio * attenuation * dot_prod;
+	color.red = (t_chan) (obj_color.red * \
+		(l.light->color.red / 255.0) * intensity);
+	color.green = (t_chan) (obj_color.green * \
+		(l.light->color.green / 255.0) * intensity);
+	color.blue = (t_chan) (obj_color.blue * \
+		(l.light->color.blue / 255.0) * intensity);
+	color.transparency = obj_color.transparency;
+	return (color);
+}
 
-	// Calcola attenuazione basata sulla distanza (opzionale)
-	// Per semplicità, usiamo attenuazione quadratica
-	attenuation = 1.0 / (1.0 + 0.1 * distance + 0.01 * distance * distance);
+static t_color	calc_spec_light(t_lighting l, t_hit *h, double_t n, t_color oc)
+{
+	t_vector3	refl;
+	double_t	attenuation;
+	double_t	intensity;
+	double_t	dot_prod;
+	t_color		color;
 
-	// Calcola l'intensità diffusa usando la legge di Lambert
-	dot_product = v3_dot_prod(hit->normal, light_dir);
-	if (dot_product < 0.0)
-		dot_product = 0.0; // Non illuminare il lato opposto
-
-	diffuse_intensity = dot_product * light->ratio * attenuation;
-
-	// Applica l'intensità al colore dell'oggetto
-	result.red = (t_chan)(object_color.red * (light->color.red / 255.0) * diffuse_intensity);
-	result.green = (t_chan)(object_color.green * (light->color.green / 255.0) * diffuse_intensity);
-	result.blue = (t_chan)(object_color.blue * (light->color.blue / 255.0) * diffuse_intensity);
-	result.transparency = object_color.transparency;
-
-	return (result);
+	dot_prod = v3_dot_prod(l.l_dir, h->normal);
+	if (dot_prod < 0.0)
+		return ((t_color) {0, 0, 0, 0});
+	refl = v3_diff(v3_scalar_prod(2.0 * dot_prod, h->normal), l.l_dir);
+	attenuation = 1.0 / (1.0 + 0.1 * l.l_dist + 0.01 * l.l_dist * l.l_dist);
+	intensity = l.light->ratio * attenuation * \
+		pow(v3_dot_prod(refl, l.c_dir), n);
+	color.red = (t_chan) (oc.red * \
+		(l.light->color.red / 255.0) * intensity);
+	color.green = (t_chan) (oc.green * \
+		(l.light->color.green / 255.0) * intensity);
+	color.blue = (t_chan) (oc.blue * \
+		(l.light->color.blue / 255.0) * intensity);
+	color.transparency = oc.transparency;
+	return (color);
 }
 
 /*
 DESCRIPTION
-Verifica se un punto è in ombra rispetto ad una sorgente luminosa.
-Lancia un raggio dal punto verso la luce e controlla se colpisce un oggetto.
+This function verifies if a point (hit_point) is in shadow from a light source
+(situated at light_pos). It shoots a ray from the hit_point to light_pos: if it
+hits another objects, the hit_point is in shadow.
+The ray origin is not precisely hit_point, but a point on the ray itself at a
+distance of 0.001 from hit_point in the direction of the lght. This avoids the
+self-shadowing, a phonomenon where the ray hits the same objects from which it
+started and so hit_point results in shadow even if it is not. Self-shadowing is
+due to precision issues between floating point numbers.
+If you want to see the self-shadowing with your own eyes, just set the macro
+SHADOW_BIAS at the beginning of this file to 0.
 */
-static bool	is_in_shadow(t_scene *scene, t_point3 hit_point, t_point3 light_pos)
+static bool is_in_shadow(t_scene *scene, t_lighting l, t_hit *hit)
 {
-	t_ray	shadow_ray;
-	t_hit	shadow_hit;
-	t_vector3 light_dir;
-	double_t light_distance;
-	const double_t SHADOW_BIAS = 0.001; // Evita self-shadowing
+	t_ray		shadow_ray;
+	t_hit		shadow_hit;
 
-	// Calcola direzione e distanza alla luce
-	light_dir = v3_diff(light_pos, hit_point);
-	light_distance = v3_module(light_dir);
-	light_dir = v3_unit_vector(light_dir);
-
-	// Crea shadow ray con piccolo offset per evitare self-shadowing
-	shadow_ray.origin = v3_sum(hit_point, v3_scalar_prod(SHADOW_BIAS, light_dir));
-	shadow_ray.dir = light_dir;
-
+	shadow_ray.dir = l.l_dir;
+	shadow_ray.origin = v3_sum(hit->point, \
+		v3_scalar_prod(SHADOW_BIAS, shadow_ray.dir));
 	shadow_hit.full = FALSE;
-
-	// Se colpisce qualcosa prima di raggiungere la luce, è in ombra
-	if (hit_anything(scene, shadow_ray, &shadow_hit))
+	if (hit_anything(scene, shadow_ray, &shadow_hit) == TRUE)
 	{
-		if (shadow_hit.t < light_distance - SHADOW_BIAS)
+		if (shadow_hit.t < l.l_dist - SHADOW_BIAS)
 			return (TRUE);
 	}
 	return (FALSE);
 }
-
-

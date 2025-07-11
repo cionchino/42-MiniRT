@@ -80,7 +80,7 @@ t_scene		*ft_init_scene(void);
 void		ft_render(t_data *data);
 
 //	Prototypes of functions in file lighting.c
-t_color		calculate_lighting(t_scene *scene, t_hit *hit, t_color object_color);
+t_color		calc_light(t_scene *scene, t_hit *hit, t_ray ray, t_color obj_color);
 
 //	Prototypes of functions in file object_utils.c
 t_color		get_object_color(t_object *object);
