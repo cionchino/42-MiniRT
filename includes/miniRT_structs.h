@@ -37,6 +37,16 @@ struct s_color
 	t_chan		blue;
 };
 
+//	RGB Color struct taht avoids overflowing
+//	Needed for calculations
+struct s_dcolor
+{
+	double_t	transparency;
+	double_t	red;
+	double_t	green;
+	double_t	blue;	
+};
+
 //	Camera struct
 struct s_camera
 {

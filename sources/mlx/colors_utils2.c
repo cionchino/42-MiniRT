@@ -9,9 +9,9 @@ t_color	color_multiply(t_color c1, t_color c2)
 {
 	t_color result;
 
-	result.red = (t_chan) ((c1.red * c2.red) / 255);
-	result.green = (t_chan) ((c1.green * c2.green) / 255);
-	result.blue = (t_chan) ((c1.blue * c2.blue) / 255);
+	result.red = (t_chan) (((double_t) c1.red * c2.red) / 255.0);
+	result.green = (t_chan) (((double_t) c1.green * c2.green) / 255.0);
+	result.blue = (t_chan) (((double_t) c1.blue * c2.blue) / 255.0);
 	result.transparency = c1.transparency;
 	return (result);
 }

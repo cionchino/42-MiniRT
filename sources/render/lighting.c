@@ -3,12 +3,9 @@
 
 // Evita self-shadowing
 #define SHADOW_BIAS 0.001
-#define	KD			0.5
-#define KS			0.08
+#define	KD			1.0
+#define KS			0.8
 #define N_SPECULAR	10.0
-
-//static t_color calculate_ambient_light(t_ambient *ambient, t_color object_color);
-//static t_color calculate_diffuse_light(t_ligth *light, t_hit *hit, t_color object_color);
 
 static t_color	calc_ambient_light(t_ambient *ambient, t_color obj_color);
 static t_color	calc_diffuse_light(t_lighting l, t_hit *hit, t_color obj_color);
@@ -61,9 +58,12 @@ static t_color	calc_ambient_light(t_ambient *ambient, t_color obj_color)
 	ka[0] = ((double_t) ambient->color.red / 255.0);
 	ka[1] = ((double_t) ambient->color.green / 255.0);
 	ka[2] = ((double_t) ambient->color.blue / 255.0);
-	ambient_color.red = (t_chan) (obj_color.red * ka[0] * ambient->ratio);
-	ambient_color.green = (t_chan) (obj_color.green * ka[1] * ambient->ratio);
-	ambient_color.blue = (t_chan) (obj_color.blue * ka[2] * ambient->ratio);
+	ambient_color.red = (t_chan) \
+		fmin(255.0, obj_color.red * ka[0] * ambient->ratio);
+	ambient_color.green = (t_chan) \
+		fmin(255.0, obj_color.green * ka[1] * ambient->ratio);
+	ambient_color.blue = (t_chan) \
+		fmin(255.0, obj_color.blue * ka[2] * ambient->ratio);
 	ambient_color.transparency = obj_color.transparency;
 	return (ambient_color);
 }
@@ -85,11 +85,11 @@ static t_color	calc_diffuse_light(t_lighting l, t_hit *hit, t_color obj_color)
 		return ((t_color) {0, 0, 0, 0});
 	attenuation = 1.0 / (1.0 + 0.1 * l.l_dist + 0.01 * l.l_dist * l.l_dist);
 	intensity = l.light->ratio * attenuation * dot_prod;
-	color.red = (t_chan) (obj_color.red * \
+	color.red = (t_chan) fmin(255.0, KD * obj_color.red * \
 		(l.light->color.red / 255.0) * intensity);
-	color.green = (t_chan) (obj_color.green * \
+	color.green = (t_chan) fmin(255.0, KD * obj_color.green * \
 		(l.light->color.green / 255.0) * intensity);
-	color.blue = (t_chan) (obj_color.blue * \
+	color.blue = (t_chan) fmin(255.0, KD * obj_color.blue * \
 		(l.light->color.blue / 255.0) * intensity);
 	color.transparency = obj_color.transparency;
 	return (color);
@@ -100,21 +100,24 @@ static t_color	calc_spec_light(t_lighting l, t_hit *h, double_t n, t_color oc)
 	t_vector3	refl;
 	double_t	attenuation;
 	double_t	intensity;
-	double_t	dot_prod;
+	double_t	tmp;
 	t_color		color;
 
-	dot_prod = v3_dot_prod(l.l_dir, h->normal);
-	if (dot_prod < 0.0)
+	tmp = v3_dot_prod(l.l_dir, h->normal);
+	if (tmp < 0.0)
 		return ((t_color) {0, 0, 0, 0});
-	refl = v3_diff(v3_scalar_prod(2.0 * dot_prod, h->normal), l.l_dir);
+	refl = v3_diff(v3_scalar_prod(2.0 * tmp, h->normal), l.l_dir);
 	attenuation = 1.0 / (1.0 + 0.1 * l.l_dist + 0.01 * l.l_dist * l.l_dist);
+	tmp = v3_dot_prod(refl, l.c_dir);
+	if (tmp < 0.0)
+		return ((t_color) {0, 0, 0, 0});
 	intensity = l.light->ratio * attenuation * \
-		pow(v3_dot_prod(refl, l.c_dir), n);
-	color.red = (t_chan) (oc.red * \
+		pow(tmp, n);
+	color.red = (t_chan) fmin(255.0, KS * oc.red * \
 		(l.light->color.red / 255.0) * intensity);
-	color.green = (t_chan) (oc.green * \
+	color.green = (t_chan) fmin(255.0, KS * oc.green * \
 		(l.light->color.green / 255.0) * intensity);
-	color.blue = (t_chan) (oc.blue * \
+	color.blue = (t_chan) fmin(255.0, KS * oc.blue * \
 		(l.light->color.blue / 255.0) * intensity);
 	color.transparency = oc.transparency;
 	return (color);

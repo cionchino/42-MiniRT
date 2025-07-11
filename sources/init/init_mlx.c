@@ -34,6 +34,10 @@ t_data	*ft_init_data(int argc, char **argv)
 		exit(exit_status);
 	}
 	ft_cleanup(data);
+	data = (t_data *) ft_calloc(1, sizeof(t_data));
+	if (data == NULL)
+		return (ft_malloc_error(NULL, NULL), NULL);
+	data->errnmb = SUCCESS;
 	data->scene = ft_init_scene();
 	if (data->scene == NULL)
 		return (free(data), NULL);		// Sistemare il ritorno
