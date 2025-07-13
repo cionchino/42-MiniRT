@@ -28,7 +28,8 @@ LIBFTAR = ../../Libft/libft.a
 SOURCES = main_parsing.c ambient_light.c camera.c control_conversion.c \
 		cylinder.c error_mess.c light.c parsing.c plane.c print_scene.c \
 		reading_file.c sphere.c utils.c ../cleanup/cleanup.c \
-		../cleanup/expand_clean.c ../errors/error_management.c
+		../cleanup/expand_clean.c ../errors/error_management.c \
+		draw_cylinder.c
 
 $(NAME):
 	make -C $(LIBFT)
