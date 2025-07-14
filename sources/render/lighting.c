@@ -5,7 +5,7 @@
 #define SHADOW_BIAS 0.001
 #define	KD			1.0
 #define KS			0.8
-#define N_SPECULAR	10.0
+#define N_SPECULAR	32.0
 
 static t_color	calc_ambient_light(t_ambient *ambient, t_color obj_color);
 static t_color	calc_diffuse_light(t_lighting l, t_hit *hit, t_color obj_color);
