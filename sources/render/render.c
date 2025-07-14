@@ -52,16 +52,12 @@ static int		ft_ray_color(t_ray ray, t_scene *scene)
 		color = calc_light(scene, &record, ray, get_object_color(hit_object));
 	else
 	{
-		// Colore di sfondo (azzurro cielo sfumato)
-		double_t t = 0.5 * (v3_unit_vector(ray.dir).y + 1.0);
-		t_color sky_blue = {0, (t_chan)(255 * (1.0 - t) + 100 * t), 
-							(t_chan)(255 * (1.0 - t) + 150 * t), 
-							(t_chan)(255 * (1.0 - t) + 255 * t)};
-		color = sky_blue;
+		color.red = 16;
+		color.green = 16;
+		color.blue = 16;
 	}
-	
 	return (ft_create_trgb(color.transparency, color.red, 
-						   color.green, color.blue));
+		color.green, color.blue));
 }
 
 
