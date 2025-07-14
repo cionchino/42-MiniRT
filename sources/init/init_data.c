@@ -34,8 +34,8 @@ t_data	*ft_init_data(int argc, char **argv)
 		exit(exit_status);
 	}
 	print_scene_debug(data);
-//	ft_cleanup(data);
-/* 	data->scene = ft_init_scene();
+	//ft_cleanup(data);
+	/* 	data->scene = ft_init_scene();
 	if (data->scene == NULL)
 		return (free(data), NULL);		// Sistemare il ritorno*/
 	data->render = ft_init_rendering_options(data->scene);

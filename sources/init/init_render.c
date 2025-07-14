@@ -37,6 +37,8 @@ static t_cam_sett	*ft_init_camera_settings(t_scene *scene)
 	camera->lookfrom = parsed->point;
 	camera->lookat = v3_sum(parsed->point, parsed->dir);
 	camera->vector_up = (t_vector3){0, 1, 0};
+	if (fabs(v3_dot_prod(parsed->dir, camera->vector_up)) > 0.99)
+		camera->vector_up = (t_vector3){1, 0, 0};
 	camera->w = v3_unit_vector(v3_diff(camera->lookfrom, camera->lookat));
 	camera->u = v3_unit_vector(v3_cross_prod(camera->vector_up, camera->w));
 	camera->v = v3_cross_prod(camera->w, camera->u);
