@@ -18,24 +18,26 @@ Struct data which contains all the info of the program.
 t_data	*ft_init_data(int argc, char **argv)
 {
 	t_data	*data;
-	//int exit_status;
+	int exit_status;
 
 	data = (t_data *) ft_calloc(1, sizeof(t_data));
 	if (data == NULL)
 		return (ft_malloc_error(NULL, NULL), NULL);
 	data->errnmb = SUCCESS;
-	//if(parse_scene(argc, argv, data) != SUCCESS)
-	//{
-	//	exit_status = data->errnmb;
-	//	ft_cleanup(data);
-	//	exit(exit_status);
-	//}
-	//print_scene_debug(data);
-	(void) argc;
-	(void) argv;
-	data->scene = ft_init_scene();
+	// LUIS METTI QUA IL TUO PARSING
+	parse_scene(argc, argv, data);
+	if(data->errnmb != SUCCESS)
+	{
+		//ft_print_error(PROG_NAME, NULL, data->errnmb);
+		exit_status = data->errnmb;
+		ft_cleanup(data);
+		exit(exit_status);
+	}
+	print_scene_debug(data);
+//	ft_cleanup(data);
+/* 	data->scene = ft_init_scene();
 	if (data->scene == NULL)
-		return (free(data), NULL);		// Sistemare il ritorno
+		return (free(data), NULL);		// Sistemare il ritorno*/
 	data->render = ft_init_rendering_options(data->scene);
 	if (data->render == NULL)
 		return (ft_clean_scene(data->scene, data->scene->num_objects), \

@@ -62,5 +62,6 @@ t_ambient *ambient_light(char **coordinate, t_data *data)
 		free(ambient);
 		return (NULL);
 	}
+	ambient->ratio = ft_atof(coordinate[0]);
 	return (free_matrix(color), ambient);
 }

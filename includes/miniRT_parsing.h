@@ -45,4 +45,9 @@ void print_scene_debug(t_data *data);
 /*--------------------------------*/
 int	parse_scene(int argc, char **argv, t_data *data);
 
+//--------------------------- momentaneo
+
+int draw_cilinder(t_data *data);
+
+
 #endif

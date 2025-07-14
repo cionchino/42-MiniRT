@@ -56,7 +56,7 @@ static void print_lights(t_ligth *lights)
 	}
 	i = 0;
 	// Simple iteration - adjust based on your light storage method
-	while (i < 10) // Assuming max 10 lights, adjust as needed
+	while (i < 1) // Assuming max 10 lights, adjust as needed
 	{
 		if (lights[i].ratio == 0.0) // Simple check for uninitialized light
 			break;
