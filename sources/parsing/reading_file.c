@@ -90,10 +90,14 @@ static int reading(char *name_file, t_data *data)
 	while(1)
 	{
 		line = get_next_line(fd);
-		if(line == NULL)
+		if (line == NULL)
 			break;
 		line = remove_newline(line);
-
+		if (line[0] == '\0')
+		{
+			free(line);
+			continue ;
+		}
 		if (check_format(line, data) != SUCCESS)
 		{
 			while(line != NULL)
