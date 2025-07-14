@@ -14,10 +14,7 @@ static void fill_cordinate(t_data *data, t_plane *plane, char **matrix)
 	if (i != 3)
 		data->errnmb = EINVAFF;
 	if (data->errnmb == EINVAFF)
-	{
 		return (free_matrix(matrix));
-		return;
-	}
 	plane->point.x = ft_atof(matrix[0]);
 	plane->point.y = ft_atof(matrix[1]);
 	plane->point.z = ft_atof(matrix[2]);
@@ -111,13 +108,13 @@ t_plane *Plane(char **coordinate, t_data *data)
 		return (free(plane), data->errnmb = errno, NULL);
 	fill_cordinate(data, plane, matrix);
 	if (data->errnmb != SUCCESS)
-		return (free_matrix(matrix), free(plane), NULL);
+		return (free(plane), NULL);
 	matrix = ft_split(coordinate[1], ',');
 	if (matrix == NULL)
 		return (free(plane), data->errnmb = errno, NULL);
 	fill_normal(data, matrix, plane);
 	if (data->errnmb != SUCCESS)
-		return (free_matrix(matrix), free(plane), NULL);
+		return (free(plane), NULL);
 	matrix = ft_split(coordinate[2], ',');
 	if (matrix == NULL)
 		return (free(plane), data->errnmb = errno, NULL);
