@@ -57,7 +57,6 @@ t_ambient *ambient_light(char **coordinate, t_data *data)
 	if( fill_ratio(coordinate[0]) == FALSE || \
 		fill_color(color, ambient) == FALSE)
 	{
-		printf("fill?????\n");
 		data->errnmb = EINVAFF;
 		free(ambient);
 		return (NULL);
