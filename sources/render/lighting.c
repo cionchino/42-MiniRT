@@ -19,12 +19,14 @@ Implementa il modello di illuminazione di Phong con:
 - Luce ambientale diffusa
 - Luce diffusa con ombre
 */
-t_color	calc_light(t_scene *scene, t_hit *hit, t_ray ray, t_color obj_color)
+t_color	calc_light(t_scene *scene, t_hit *hit, t_ray ray, t_object *hit_o)
 {
 	t_color		color;
 	t_uint		i;
 	t_lighting	l;
+	t_color 	obj_color;
 
+	obj_color = get_object_color(hit_o);
 	color = (t_color){0, 0, 0, 0};
 	color = color_add(color, calc_ambient_light(scene->ambient, obj_color));
 	i = 0;
@@ -37,8 +39,9 @@ t_color	calc_light(t_scene *scene, t_hit *hit, t_ray ray, t_color obj_color)
 		{
 			l.c_dir = v3_unit_vector(v3_opposite(ray.dir));
 			color = color_add(color, calc_diffuse_light(l, hit, obj_color));
-			color = color_add(color, \
-				calc_spec_light(l, hit, N_SPECULAR, obj_color));
+			if (hit_o->type != PLANE)
+				color = color_add(color, \
+					calc_spec_light(l, hit, N_SPECULAR, obj_color));
 		}
 		i++;
 	}

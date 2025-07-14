@@ -38,7 +38,10 @@ bool	hit_plane(t_point3 q, t_vector3 n, t_ray ray, t_hit *record)
 	record->full = TRUE;
 	record->t = t;
 	record->point = ray_param_point(ray, t);
-	record->normal = n;
+	if (v3_dot_prod(ray.dir, n) > 0.0)
+		record->normal = v3_opposite(n);
+	else
+		record->normal = n;
 	return (TRUE);
 }
 

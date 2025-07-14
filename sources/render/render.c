@@ -49,7 +49,7 @@ static int		ft_ray_color(t_ray ray, t_scene *scene)
 	// Trova l'oggetto più vicino colpito dal raggio
 	hit_object = find_hit_object(scene, ray, &record);
 	if (hit_object != NULL && record.full == TRUE)
-		color = calc_light(scene, &record, ray, get_object_color(hit_object));
+		color = calc_light(scene, &record, ray, hit_object);
 	else
 	{
 		color.red = 16;
