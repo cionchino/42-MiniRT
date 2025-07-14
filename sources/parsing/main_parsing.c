@@ -34,6 +34,7 @@ int main(int argc, char **argv)
 		exit(errnmb);
 	}
 	setting_mlx(&data->mlx, data);
+	print_scene_summary(data->scene);
 	draw_cilinder(data);
 	mlx_loop(data->mlx->mlx_session);
 	ft_cleanup(data);
