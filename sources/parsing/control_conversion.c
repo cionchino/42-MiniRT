@@ -68,13 +68,13 @@ int ft_is_num_sign(char *num, int skip)
 		return (FALSE);
 	while(num[i] != '\0')
 	{
-		/* if((num[i] == '-' || num[i] == '+') && i == 0)
-			i++; */
-		/* if(ft_isdigit(num[i]) == FALSE)
-			return (FALSE); */
+	if((num[i] == '-' || num[i] == '+') && i == 0)
 		i++;
-/* 		while (num[i] == '.' && skip == TRUE)
-			i++; */
+	 if(ft_isdigit(num[i]) == FALSE)
+		return (FALSE);
+	i++;
+		while (num[i] == '.' && skip == TRUE)
+		i++;
 	}
 	return (TRUE);
 }

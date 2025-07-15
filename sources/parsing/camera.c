@@ -9,13 +9,13 @@ static void fill_coordinate(t_data *data, t_camera *camera, char **matrix)
 	{
 		if(ft_is_num_sign(matrix[i], TRUE) == FALSE || \
 		ft_is_double(matrix[i]) == FALSE)
-			data->errnmb = EINVAFF;
+			data->errnmb = ECOORDI;
 		i ++;
 	}
 	if(i != 3)
-		data->errnmb = EINVAFF;
-	if(data->errnmb == EINVAFF)
-		ft_cleanup(data);
+		data->errnmb = ECOORDI;
+	if(data->errnmb == ECOORDI)
+		return (free_matrix(matrix));
 	camera->point.x = ft_atof(matrix[0]);
 	camera->point.y = ft_atof(matrix[1]);
 	camera->point.z = ft_atof(matrix[2]);
@@ -28,7 +28,7 @@ static int check_value(char **matrix, int skip)
 	double_t	z;
 	double_t	magnitude;
 
-	if(skip == EINVAFF)
+	if(skip == ENORMAL)
 		return (FALSE);
 	x = ft_atof(matrix[0]);
 	y = ft_atof(matrix[1]);
@@ -50,16 +50,16 @@ static void fill_div(t_data *data, t_camera *camera, char **matrix)
 		if(ft_is_num_sign(matrix[i], TRUE) == FALSE || \
 		ft_is_double(matrix[i]) == FALSE)
 		{
-			data->errnmb = EINVAFF;
+			data->errnmb = ENORMAL;
 			return (free_matrix(matrix));
 		}
 		i ++;
 	}
 	if (i != 3)
-		data->errnmb = EINVAFF;
+		data->errnmb = ENORMAL;
 	if (check_value(matrix, data->errnmb) == FALSE)
-		data->errnmb = EINVAFF;
-	if (data->errnmb == EINVAFF)
+		data->errnmb = ENORMAL;
+	if (data->errnmb == ENORMAL)
 		return(free_matrix(matrix));
 	camera->dir.x = ft_atof(matrix[0]);
 	camera->dir.y = ft_atof(matrix[1]);
@@ -71,13 +71,13 @@ static void fill_fov(t_data *data, t_camera *camera, char *value)
 	if (ft_is_num_sign(value, TRUE) == FALSE || \
 		ft_is_double(value) == FALSE)
 		{
-			data->errnmb = EINVAFF;
+			data->errnmb = EFOV;
 		}
-	if (data->errnmb == EINVAFF)
+	if (data->errnmb == EFOV)
 		return ;
 	camera->fov = ft_atof(value);
 	if (camera->fov < 0 || camera->fov > 180)
-		data->errnmb = EINVAFF;
+		data->errnmb = EFOV;
 }
 
 t_camera *Camera(char **coordinate, t_data *data)

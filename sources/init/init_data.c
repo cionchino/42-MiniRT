@@ -33,7 +33,7 @@ t_data	*ft_init_data(int argc, char **argv)
 		ft_cleanup(data);
 		exit(exit_status);
 	}
-	print_scene_debug(data);
+	//print_scene_debug(data);
 //	ft_cleanup(data);
 /* 	data->scene = ft_init_scene();
 	if (data->scene == NULL)

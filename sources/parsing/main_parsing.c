@@ -28,14 +28,14 @@ int main(int argc, char **argv)
 		return (printf("LUIS METTI I CONTROLLI!!!\n"), 1);
 	if(parse_scene(argc, argv, data) != SUCCESS)
 	{
-		//ft_err_pri(PROG_NAME, NULL , data);
+		ft_err_pri(PROG_NAME, NULL, data, 0);
 		errnmb = data->errnmb;
 		ft_cleanup(data);
 		exit(errnmb);
 	}
 	setting_mlx(&data->mlx, data);
 	print_scene_summary(data->scene);
-	draw_cilinder(data);
+	// draw_cilinder(data);
 	mlx_loop(data->mlx->mlx_session);
 	ft_cleanup(data);
 	return (0);

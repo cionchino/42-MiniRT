@@ -48,8 +48,7 @@ t_object	*find_hit_object(t_scene *scene, t_ray ray, t_hit *hit_record)
 			ret = hit_plane(obj->object->plane->point, \
 				obj->object->plane->normal, ray, &tmp_record);
 		else if (obj->type == CYLINDER)
-			ret = FALSE; // TODO: implementare hit_cylinder
-		
+			ret = hit_cylinder(obj->object->cylinder, ray, &tmp_record);
 		if (ret == TRUE && (hit_record->full == FALSE || tmp_record.t < hit_record->t))
 		{
 			copy_hit_record(&tmp_record, hit_record);

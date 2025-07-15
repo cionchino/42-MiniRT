@@ -7,69 +7,64 @@
 0 <= (P − C) * a <= H
 
 */
+
+/* static int is_valid_circle(t_vector3 point , t_cylinder cylinder)
+{
+    t_vector3 diff;
+    t_vector3 projection;
+    t_vector3 perpendicular;
+    double height_projection;
+    double rad;
+    
+    rad = cylinder.diameter / 2;
+    diff = v3_diff(point, cylinder.center);
+    height_projection = v3_dot_prod(diff, cylinder.axis);
+    
+    if (ft_are_double_equal(height_projection, 0.0, 0.01) || 
+        ft_are_double_equal(height_projection, cylinder.height, 0.01))
+    {
+        projection = v3_scalar_prod(v3_dot_prod(diff, cylinder.axis), cylinder.axis);
+        perpendicular = v3_diff(diff, projection);
+        if (v3_dot_prod(perpendicular, perpendicular) <= (rad * rad))
+            return (TRUE);
+    }
+    return (FALSE);
+} */
+
 static int is_valid_point(t_vector3 point , t_cylinder cylinder)
 {
 	t_vector3 	diff;
 	t_vector3 	big_diff;
 	t_vector3	lets_see;
 	double		rad;
+	double height_projection;
 
+	/* if(is_valid_circle(point, cylinder) == TRUE)
+		return (TRUE); */
 	rad = cylinder.diameter / 2;
 	diff = v3_diff(point, cylinder.center);
-
 	lets_see = v3_scalar_prod(v3_dot_prod(diff, cylinder.axis), cylinder.axis);
-	
 	big_diff = v3_diff(diff, lets_see);
-	if(ft_are_double_equal(v3_dot_prod(big_diff, big_diff), (rad * rad), 1.0) == TRUE)
+	height_projection = v3_dot_prod(diff, cylinder.axis);
+	if (height_projection < 0 || height_projection > cylinder.height)
+    	return (FALSE);
+	if(ft_are_double_equal(v3_dot_prod(big_diff, big_diff), (rad * rad), 1.0) == TRUE \
+		|| v3_dot_prod(big_diff, big_diff) < (rad * rad))
 		return (TRUE);
 	return (FALSE);
 				
 }
 
-/* static t_ray	cacca(int x, int y, t_data *data)
+bool hit_cylinder(t_cylinder *cylinder, t_ray ray,  t_hit *record)
 {
-	t_ray		ray;
-	t_point3	pixel_center;
-	t_vector3	ray_dir;
-	t_vector3	tmp;
-
-	tmp = v3_sum(v3_scalar_prod(x, data->render->viewport->pixel_delta_u), \
-		v3_scalar_prod(y, data->render->viewport->pixel_delta_v));
-	pixel_center = v3_sum(data->render->viewport->pixel_00_location, tmp);
-	ray_dir	= v3_diff(pixel_center, data->render->camera->lookfrom);
-	ray = ray_init(data->render->camera->lookfrom, ray_dir);
-	return (ray);
-} */
+	t_vector3 n;
 
 
-int draw_cilinder(t_data *data)
-{
-	int height = 720;
-	int width = 1440;
-	t_cylinder *cylinder = data->scene->objects[2].object->cylinder;
-	t_vector3 point;
-
-	point.y = 0;
-	while(point.y < height)
-	{
-		point.x = 0;
-		while(point.x < width)
-		{
-		point.z = 0;
-
-			while(point.z < 100)
-			{
-				
-				if(is_valid_point(point, *cylinder) == TRUE)
-					ft_pixel_put(&data->mlx->img, point.x, point.y, 0xFFFFFF);
-				point.z++;
-			}
-			point.x++;
-			
-		}
-		
-		point.y ++;
-	}
-	mlx_put_image_to_window(data->mlx->mlx_session, data->mlx->mlx_window, data->mlx->img.image, 0, 0);
-	return (1);
+	//n = cylinder->center;
+	n = v3_diff(cylinder->center, ray.origin);
+	if(is_valid_point(ray.dir, *cylinder) == TRUE)
+		return (record->full = TRUE, record->t = 0, \
+				record->point = ray_param_point(ray, 0), \
+				record->normal = n, TRUE);
+	return (FALSE);
 }

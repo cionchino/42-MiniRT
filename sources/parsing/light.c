@@ -4,13 +4,13 @@ static void fill_ratio(t_data *data, t_ligth *light, char *value)
 {
 	if (ft_is_num_sign(value, TRUE) == FALSE \
 	|| ft_is_double(value) == FALSE)
-		data->errnmb = EINVAFF;
-	if (data->errnmb == EINVAFF)
-		return (free(light));
+		data->errnmb = ERATIO;
+	if (data->errnmb == ERATIO)
+		return ;
 	if(ft_atof(value) > 1 || ft_atof(value) < 0)
 	{
-		data->errnmb = EINVAFF;
-		return (free(light));
+		data->errnmb = ERATIO;
+		return;
 	}
 	light->ratio = ft_atof(value);
 }
@@ -23,12 +23,12 @@ static void fill_coordinate(t_data *data, t_ligth *light, char **matrix)
 	{
 		if (ft_is_num_sign(matrix[i], TRUE) == FALSE || \
 			ft_is_double(matrix[i]) == FALSE)
-			data->errnmb = EINVAFF;
+			data->errnmb = ECOORDI;
 		i++;
 	}
 	if (i != 3)
-		data->errnmb = EINVAFF;
-	if (data->errnmb == EINVAFF)
+		data->errnmb = ECOORDI;
+	if (data->errnmb == ECOORDI)
 		return(free_matrix(matrix));
 	light->point.x = ft_atof(matrix[0]);
 	light->point.y = ft_atof(matrix[1]);
@@ -71,22 +71,24 @@ t_ligth *Light(char **coordinate, t_data *data)
 	light = malloc(sizeof(t_ligth));
 	if (light == NULL)
 	{
-		data->errnmb = EINVAFF;
+		data->errnmb = errno;
 		return (NULL);
 	}
 	matrix = ft_split(coordinate[0], ',');
 	if(matrix == NULL)
-		return (data->errnmb = EINVAFF, free(light), NULL);
+		return (data->errnmb = errno, free(light), NULL);
 	fill_coordinate(data, light, matrix);
-	if(data->errnmb == EINVAFF)
-		return (free_matrix(matrix), free(light), NULL);
+	if(data->errnmb != SUCCESS)
+		return (free(light), NULL);
 	matrix = ft_split(coordinate[2], ',');
 	if(matrix == NULL)
-		return (data->errnmb = EINVAFF, free(light), NULL);
+		return (data->errnmb = ECOLORS, free(light), NULL);
 	if (fill_color(light, matrix) == FALSE)
-		return (free_matrix(matrix), free(light), NULL);
+		return (data->errnmb = ECOLORS, free_matrix(matrix), free(light), NULL);
 	free_matrix(matrix);
 	fill_ratio(data, light, coordinate[1]);
+	if(data->errnmb != SUCCESS)
+		return (free(light), NULL);
 	data->scene->num_lights = 1;
 	return (light);
 }
