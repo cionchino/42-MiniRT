@@ -127,6 +127,7 @@ struct s_data
 	t_mlx		*mlx;
 	t_scene		*scene;
 	t_render	*render;
+	t_object	*sel_obj;
 	t_chan		errnmb;
 };
 

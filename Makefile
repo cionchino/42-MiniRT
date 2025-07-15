@@ -6,7 +6,7 @@
 #    By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/02/17 09:59:56 by daromoli          #+#    #+#              #
-#    Updated: 2025/07/15 11:42:57 by daromoli         ###   ########.fr        #
+#    Updated: 2025/07/15 13:21:38 by daromoli         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -28,7 +28,8 @@ SOURCES =	sources/main.c							\
 			colors_management.c						\
 			colors_utils1.c							\
 			colors_utils2.c							\
-			events_keyboard.c)						\
+			events_keyboard.c						\
+			events_mouse.c)							\
 			$(addprefix sources/init/,				\
 			init_data.c								\
 			init_render.c							\
@@ -179,7 +180,7 @@ $(MLX_PATH):
 
 
 #	Rules that compile the program miniRT and executes it with valgrind
-PROGRAM_ARGS = scene.rt
+PROGRAM_ARGS = cacca.rt
 
 .PHONY: valgrind
 valgrind: $(NAME)

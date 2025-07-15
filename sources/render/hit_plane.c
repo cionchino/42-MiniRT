@@ -1,6 +1,9 @@
 
 #include <miniRT.h>
 
+static void	set_record_zero(t_hit *record, t_ray ray, t_vector3 n);
+static void set_record(t_hit *record, t_ray ray, t_vector3 n, double_t t);
+
 /*
 
 
@@ -27,21 +30,42 @@ bool	hit_plane(t_point3 q, t_vector3 n, t_ray ray, t_hit *record)
 	if (ft_are_double_equal(nxdir, 0.0, EPSILON9) == TRUE)
 	{
 		if (ft_are_double_equal(v3_dot_prod(n, qo), 0.0, EPSILON9) == TRUE)
-			return (record->full = TRUE, record->t = 0, \
-				record->point = ray_param_point(ray, 0), \
-				record->normal = n, TRUE);
+			return (set_record_zero(record, ray, n), TRUE);
 		return(FALSE);
 	}
 	t = v3_dot_prod(n, qo) / nxdir;
 	if (hit_acceptable_range(t) == FALSE)
 		return (FALSE);
+	set_record(record, ray, n, t);
+	return (TRUE);
+}
+
+static void	set_record_zero(t_hit *record, t_ray ray, t_vector3 n)
+{
+	if (record == NULL)
+		return ;
+	record->full = TRUE;
+	record->t = 0;
+	record->point = ray_param_point(ray, 0);
+	record->normal = n;
+	record->front_face = TRUE;
+}
+
+static void set_record(t_hit *record, t_ray ray, t_vector3 n, double_t t)
+{
+	if (record == NULL)
+		return ;
 	record->full = TRUE;
 	record->t = t;
 	record->point = ray_param_point(ray, t);
 	if (v3_dot_prod(ray.dir, n) > 0.0)
+	{
 		record->normal = v3_opposite(n);
+		record->front_face = FALSE;
+	}
 	else
+	{
 		record->normal = n;
-	return (TRUE);
+		record->front_face = TRUE;
+	}
 }
-

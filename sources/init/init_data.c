@@ -24,6 +24,10 @@ t_data	*ft_init_data(int argc, char **argv)
 	if (data == NULL)
 		return (ft_malloc_error(NULL, NULL), NULL);
 	data->errnmb = SUCCESS;
+	data->sel_obj = NULL;
+	data->render = NULL;
+	data->scene = NULL;
+	data->mlx = NULL;
 	// LUIS METTI QUA IL TUO PARSING
 	parse_scene(argc, argv, data);
 	if(data->errnmb != SUCCESS)
@@ -40,12 +44,10 @@ t_data	*ft_init_data(int argc, char **argv)
 		return (free(data), NULL);		// Sistemare il ritorno*/
 	data->render = ft_init_rendering_options(data->scene);
 	if (data->render == NULL)
-		return (ft_clean_scene(data->scene, data->scene->num_objects), \
-			free(data), NULL);
+		return (ft_cleanup(data), NULL);
 	data->mlx = ft_init_mlx();
 	if (data->mlx == NULL)
-		return (ft_clean_scene(data->scene, data->scene->num_objects), \
-			ft_clean_render(data->render), free(data), NULL);
+		return (ft_cleanup(data), NULL);
 	ft_init_events(data);
 	return (data);
 }
@@ -142,8 +144,8 @@ static void	ft_init_events(t_data *data)
 {
 	mlx_hook(data->mlx->mlx_window, KeyPress, KeyPressMask, \
 		ft_handle_keys, data);
-	/* mlx_hook(mlx->mlx_window, ButtonPress, ButtonPressMask, \
-		ft_handle_mouse, mlx); */
+	mlx_hook(data->mlx->mlx_window, ButtonPress, ButtonPressMask, \
+		ft_handle_mouse, data);
 	mlx_hook(data->mlx->mlx_window, DestroyNotify, StructureNotifyMask, \
 		ft_handle_close, data);
 }

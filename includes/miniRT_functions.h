@@ -58,6 +58,9 @@ t_color		color_scale(t_color color, double_t scale);
 //	Prototypes of functions in file events_keyboard.c
 int			ft_handle_keys(int keysym, t_data *data);
 
+//	Prototypes of functions in file events_mouse.c
+int			ft_handle_mouse(int button, int x, int y, t_data *data);
+
 //
 //		INIT
 

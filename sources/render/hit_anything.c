@@ -3,7 +3,7 @@
 
 bool	hit_cylinder(){return FALSE;}
 
-bool	hit_anything(t_scene *scene, t_ray ray, t_hit *record)
+/* bool	hit_anything(t_scene *scene, t_ray ray, t_hit *record)
 {
 	t_uint		i;
 	t_object	obj;
@@ -11,13 +11,13 @@ bool	hit_anything(t_scene *scene, t_ray ray, t_hit *record)
 	t_uint		count;
 	bool		ret;
 
-	ret = FALSE;
 	count = 0;
 	tmp_record.full = FALSE;
 	i = 0;
 	while (i < scene->num_objects)
 	{
 		obj = scene->objects[i];
+		ret = FALSE;
 		if (obj.type == SPHERE)
 			ret = hit_sphere(obj.object->sphere->center, \
 				0.5 * obj.object->sphere->diameter, ray, &tmp_record);
@@ -32,6 +32,13 @@ bool	hit_anything(t_scene *scene, t_ray ray, t_hit *record)
 		i++;
 	}
 	if (count != 0)
+		return (TRUE);
+	return (FALSE);
+} */
+
+bool	hit_anything(t_scene *scene, t_ray ray, t_hit *record)
+{
+	if (find_hit_object(scene, ray, record) != NULL)
 		return (TRUE);
 	return (FALSE);
 }

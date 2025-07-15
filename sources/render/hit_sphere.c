@@ -2,6 +2,7 @@
 #include <miniRT.h>
 
 static void	sphere_set_normal(t_ray ray, t_hit *rec, t_point3 c, double_t r);
+static void	set_record(t_hit *record, t_ray ray, double_t root);
 
 /*
 
@@ -52,9 +53,7 @@ bool	hit_sphere(t_point3	center, double_t r, t_ray ray, t_hit *record)
 		if (hit_acceptable_range(root) == FALSE)
 			return (FALSE);
 	}
-	record->full = TRUE;
-	record->t = root;
-	record->point = ray_param_point(ray, root);
+	set_record(record, ray, root);
 	sphere_set_normal(ray, record, center, r);
 	return (TRUE);
 }
@@ -63,6 +62,8 @@ static void	sphere_set_normal(t_ray ray, t_hit *rec, t_point3 c, double_t r)
 {
 	t_vector3	outward_normal;
 
+	if (rec == NULL)
+		return ;
 	outward_normal = v3_scalar_div(v3_diff(rec->point, c), r);
 	if (v3_dot_prod(ray.dir, outward_normal) > 0.0)
 	{
@@ -74,4 +75,13 @@ static void	sphere_set_normal(t_ray ray, t_hit *rec, t_point3 c, double_t r)
 		rec->normal = outward_normal;
 		rec->front_face = TRUE;
 	}
+}
+
+static void	set_record(t_hit *record, t_ray ray, double_t root)
+{
+	if (record == NULL)
+		return ;
+	record->full = TRUE;
+	record->t = root;
+	record->point = ray_param_point(ray, root);
 }
