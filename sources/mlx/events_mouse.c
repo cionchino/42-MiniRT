@@ -14,7 +14,7 @@ static void	zoom(t_data *data, double_t zoom_factor);
 */
 int	ft_handle_mouse(int button, int x, int y, t_data *data)
 {
-	ft_printf("Pressed button\t%d\tat x=%d y=%d\n", button, x, y);
+	printf("Pressed button\t%6d\tat x=%d y=%d\n", button, x, y);
 	if (button == Button1)
 		set_selected_object(x, y, data);
 	else if (button == Button3)
