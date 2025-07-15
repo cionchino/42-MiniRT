@@ -6,7 +6,7 @@
 #    By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/11/27 13:52:44 by daromoli          #+#    #+#              #
-#    Updated: 2025/07/09 14:45:31 by daromoli         ###   ########.fr        #
+#    Updated: 2025/07/15 16:28:34 by daromoli         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -98,6 +98,7 @@ MATH_SOURCES =		$(addprefix Mathlib/,			\
 					vector3_operations1.c			\
 					vector3_operations2.c			\
 					vector3_operations3.c			\
+					vector3_operations4.c			\
 					ft_are_double_equal.c			\
 					angles.c						\
 					ft_rand.c)

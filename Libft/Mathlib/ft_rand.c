@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/09 10:00:03 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/09 11:00:39 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/15 16:27:23 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ int	ft_rand(void)
 // Versione di ft_rand che accetta l'impostazione del seed
 int	ft_rand_with_seed(unsigned long new_seed, bool set_seed)
 {
-	static unsigned long seed;
+	static unsigned long	seed;
 
 	if (seed == 0)
 		seed = 1;

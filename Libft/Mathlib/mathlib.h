@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/29 19:46:04 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/09 11:02:05 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/15 16:26:55 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@
 # endif
 
 //	Abbreviations
-typedef unsigned int	t_uint;
+typedef unsigned int		t_uint;
 //typedef unsigned char	t_uchar;
 
 //	Define small epsilons
@@ -97,6 +97,9 @@ double_t	v3_dot_prod(t_vector3 v1, t_vector3 v2);
 t_vector3	v3_cross_prod(t_vector3 v1, t_vector3 v2);
 double_t	v3_scalar_triple_prod(t_vector3 v1, t_vector3 v2, t_vector3 v3);
 t_vector3	v3_vector_triple_prod(t_vector3 v1, t_vector3 v2, t_vector3 v3);
+
+//	Functions in file vector3_operations4.c
+t_vector3	v3_rotate_around_axis(t_vector3 v, t_vector3 axis, double_t theta);
 
 //	Functions in file angles.c
 double_t	normalize_degrees(double_t degrees);
