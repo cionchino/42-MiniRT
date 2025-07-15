@@ -55,6 +55,9 @@ t_color		color_multiply(t_color c1, t_color c2);
 t_color		color_add(t_color c1, t_color c2);
 t_color		color_scale(t_color color, double_t scale);
 
+//	Prototypes of functions in file events_keyboard.c
+int			ft_handle_keys(int keysym, t_data *data);
+
 //
 //		INIT
 

@@ -140,9 +140,9 @@ https://harm-smits.github.io/42docs/libs/minilibx/events.html
 */
 static void	ft_init_events(t_data *data)
 {
-	/* mlx_hook(mlx->mlx_window, KeyPress, KeyPressMask, \
-		ft_handle_keys, mlx);
-	mlx_hook(mlx->mlx_window, ButtonPress, ButtonPressMask, \
+	mlx_hook(data->mlx->mlx_window, KeyPress, KeyPressMask, \
+		ft_handle_keys, data);
+	/* mlx_hook(mlx->mlx_window, ButtonPress, ButtonPressMask, \
 		ft_handle_mouse, mlx); */
 	mlx_hook(data->mlx->mlx_window, DestroyNotify, StructureNotifyMask, \
 		ft_handle_close, data);
