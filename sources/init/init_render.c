@@ -31,13 +31,17 @@ static t_cam_sett	*ft_init_camera_settings(t_scene *scene)
 	t_cam_sett	*camera;
 
 	parsed = scene->camera;
+	parsed->dir = v3_unit_vector(parsed->dir);
 	camera = (t_cam_sett *) ft_calloc(1, sizeof(t_cam_sett));
 	if (camera == NULL)
 		return (ft_malloc_error(NULL, NULL), NULL);
 	camera->lookfrom = parsed->point;
 	camera->lookat = v3_sum(parsed->point, parsed->dir);
-	camera->vector_up = (t_vector3){0, 1, 0};
-	if (fabs(v3_dot_prod(parsed->dir, camera->vector_up)) > 0.99)
+	if (v3_module((t_vector3) {parsed->dir.x, 0, parsed->dir.z}) > 0.1)
+		camera->vector_up = (t_vector3){0, 1, 0};
+	else if (fabs(parsed->dir.x) > fabs(parsed->dir.z))
+		camera->vector_up = (t_vector3){0, 0, 1};
+	else
 		camera->vector_up = (t_vector3){1, 0, 0};
 	camera->w = v3_unit_vector(v3_diff(camera->lookfrom, camera->lookat));
 	camera->u = v3_unit_vector(v3_cross_prod(camera->vector_up, camera->w));

@@ -1,11 +1,8 @@
 
 #include <miniRT.h>
 
-static void	camera_rotate(int keysym, t_data *data);
-static void	camera_translate(void){return ;}
-static void	object_rotate(void){return ;}
-static void	object_translate(void){return ;}
-//static void	object_translate(int keysym, t_data *data);
+static void	handle_rotations(int keysym, t_data *data);
+static void handle_translations(int keysym, t_data *data);
 
 /*
 PARAMETERS
@@ -30,21 +27,12 @@ int	ft_handle_keys(int keysym, t_data *data)
 	printf("Pressed key\t0x%04x\n", keysym);
 	if (keysym == XK_Escape)
 		ft_handle_close(data);
-	else if (data->sel_obj == NULL && (keysym == XK_Up || keysym == XK_Down || \
-				keysym == XK_Left || keysym == XK_Right))
-		camera_rotate(keysym, data);
-	else if (data->sel_obj == NULL && \
-			(keysym == XK_w || keysym == XK_a || keysym == XK_s || \
-			keysym == XK_d || keysym == XK_Shift_L || keysym == XK_space))
-		camera_translate();
-	else if (data->sel_obj != NULL && (keysym == XK_Up || keysym == XK_Down \
-			|| keysym == XK_Left || keysym == XK_Right))
-		object_rotate();
-	else if (data->sel_obj != NULL && \
-			(keysym == XK_w || keysym == XK_a || keysym == XK_s || \
-			keysym == XK_d || keysym == XK_Shift_L || keysym == XK_space))
-		object_translate();
-	
+	else if (keysym == XK_Up || keysym == XK_Down || \
+			keysym == XK_Left || keysym == XK_Right)
+		handle_rotations(keysym, data);
+	else if (keysym == XK_w || keysym == XK_a || keysym == XK_s || \
+			keysym == XK_d || keysym == XK_Shift_L || keysym == XK_space)
+		handle_translations(keysym, data);
 	else
 		return (EXIT_FAILURE);
 	return (EXIT_SUCCESS);
@@ -58,26 +46,17 @@ int	ft_handle_keys(int keysym, t_data *data)
 	if (keysym == XK_w)
 } */
 
-static void	camera_rotate(int keysym, t_data *data)
+static void	handle_rotations(int keysym, t_data *data)
 {
-	t_camera	*camera;
-	t_cam_sett	*set;
+	if (data->sel_obj == NULL)
+		camera_rotate(keysym, data);
+	//else
+	//	object_rotate(keysym, data);
+}
 
-	camera = data->scene->camera;
-	set = data->render->camera;
-	if (keysym == XK_Left)
-		camera->dir = v3_rotate_around_axis(camera->dir, set->v, M_PI / 36.0);
-	else if (keysym == XK_Right)
-		camera->dir = v3_rotate_around_axis(camera->dir, set->v, -M_PI / 36.0);
-	else if (keysym == XK_Up)
-		camera->dir = v3_rotate_around_axis(camera->dir, set->u, M_PI / 36.0);
-	else if (keysym == XK_Down)
-		camera->dir = v3_rotate_around_axis(camera->dir, set->u, -M_PI / 36.0);
-	printf("New camera Direction:\t%.2f %.2f %.2f\n", camera->dir.x, \
-		camera->dir.y, camera->dir.z);
-	ft_clean_render(data->render);
-	data->render = ft_init_rendering_options(data->scene);
-	if (data->render == NULL)
-		return (ft_cleanup(data), exit(errno));
-	ft_render(data);
+static void handle_translations(int keysym, t_data *data)
+{
+	(void) keysym;
+	(void) data;
+	return ;
 }

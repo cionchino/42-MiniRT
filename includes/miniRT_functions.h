@@ -61,6 +61,14 @@ int			ft_handle_keys(int keysym, t_data *data);
 //	Prototypes of functions in file events_mouse.c
 int			ft_handle_mouse(int button, int x, int y, t_data *data);
 
+//	Prototypes of functions in file update_render.c
+void		ft_update_rendering_options(t_render *render, t_scene *scene);
+void		ft_update_camera_settings(t_cam_sett *camera, t_scene *scene);
+void		ft_update_vp(t_cam_sett *cam, t_img_sett *img_s, t_viewport *vp);
+
+//	Prototypes of functions in file camera_rotation.c
+void		camera_rotate(int keysym, t_data *data);
+
 //
 //		INIT
 

@@ -6,7 +6,7 @@
 #    By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/02/17 09:59:56 by daromoli          #+#    #+#              #
-#    Updated: 2025/07/15 13:21:38 by daromoli         ###   ########.fr        #
+#    Updated: 2025/07/16 13:21:56 by daromoli         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -29,7 +29,9 @@ SOURCES =	sources/main.c							\
 			colors_utils1.c							\
 			colors_utils2.c							\
 			events_keyboard.c						\
-			events_mouse.c)							\
+			events_mouse.c							\
+			update_render.c							\
+			camera_rotation.c)						\
 			$(addprefix sources/init/,				\
 			init_data.c								\
 			init_render.c							\
