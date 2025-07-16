@@ -9,16 +9,16 @@
 # define EEMPTYF		58		/*	Empty file					*/
 # define EINVALF		134		/*	Invalid file				*/
 
-# define ECOLORS		135		/*	Invalid Content of the file	*/  //colore
-# define EDIAMET		136		/*	Invalid Content of the file	*/	//diametro
-# define ECENTER		137		/*	Invalid Content of the file	*/	// centro
-# define ECOORDI		138		/*	Invalid Content of the file	*/	// cordinate
-# define ENORMAL		139		/*	Invalid Content of the file	*/	//normalizzato
-# define ENOTEXI		140		/*	Invalid Content of the file	*/	//tipo inesistente
-# define ERATIO			141		/*	Invalid Content of the file	*/	//ration
-# define EFOV			142		/*	Invalid Content of the file	*/ // fov
-# define EBRIGHT		143		/*	Invalid Content of the file	*/ // brightness
-# define EINVAFF		144		/*	Invalid Content of the file	*/ // invalid file
+# define ECOLORS		135		/*	Invalid Content of the file	*/  // color
+# define EDIAMET		136		/*	Invalid Content of the file	*/	// diameter
+# define ECENTER		137		/*	Invalid Content of the file	*/	// center
+# define ECOORDI		138		/*	Invalid Content of the file	*/	// coordinates
+# define ENORMAL		139		/*	Invalid Content of the file	*/	// not normalized
+# define ENOTEXI		140		/*	Invalid Content of the file	*/	// not existing type
+# define ERATIO			141		/*	Invalid Content of the file	*/	// ratio
+# define EFOV			142		/*	Invalid Content of the file	*/  // fov
+# define EBRIGHT		143		/*	Invalid Content of the file	*/  // brightness
+# define EINVAFF		144		/*	Invalid Content of the file	*/  // invalid file
 
 
 

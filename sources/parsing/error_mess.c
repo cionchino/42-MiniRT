@@ -34,7 +34,7 @@ static char	*ft_strerror(int errnmb)
 		return (EEMPTYF_MSG);
 	else if (errnmb == EINVALF)
 		return (EINVALF_MSG);
-	else if (errnmb >= 135 || errnmb <= 144)
+	else if (errnmb >= 135 && errnmb <= 144)
 		return (EINVAFF_MSG);
 	else
 		return (strerror(errnmb));

@@ -31,7 +31,7 @@
     return (FALSE);
 } */
 
-static int is_valid_point(t_vector3 point , t_cylinder cylinder)
+/* static int is_valid_point(t_vector3 point , t_cylinder cylinder)
 {
 	t_vector3 	diff;
 	t_vector3 	big_diff;
@@ -39,8 +39,6 @@ static int is_valid_point(t_vector3 point , t_cylinder cylinder)
 	double		rad;
 	double height_projection;
 
-	/* if(is_valid_circle(point, cylinder) == TRUE)
-		return (TRUE); */
 	rad = cylinder.diameter / 2;
 	diff = v3_diff(point, cylinder.center);
 	lets_see = v3_scalar_prod(v3_dot_prod(diff, cylinder.axis), cylinder.axis);
@@ -53,18 +51,68 @@ static int is_valid_point(t_vector3 point , t_cylinder cylinder)
 		return (TRUE);
 	return (FALSE);
 				
-}
+} */
 
-bool hit_cylinder(t_cylinder *cylinder, t_ray ray,  t_hit *record)
+
+/* static bool circle_contains_point(t_vector3 point, t_vector3 center, \
+		t_vector3 normal, double radius)
+{	
+
+} */
+
+bool hit_cylinder(t_cylinder *cylinder, t_ray ray, t_hit *record)
 {
-	t_vector3 n;
+	// Step 1: Vector setup
+	t_vector3 CO = v3_diff(ray.origin, cylinder->center);
+	double radius = cylinder->diameter / 2.0;
+	
+	// Step 2: Perpendicular components
+	double DA = v3_dot_prod(ray.dir, cylinder->axis);
+	double COA = v3_dot_prod(CO, cylinder->axis);
+	
+	t_vector3 D_perp = v3_diff(ray.dir, v3_scalar_prod(DA, cylinder->axis));
+	t_vector3 CO_perp = v3_diff(CO, v3_scalar_prod(COA, cylinder->axis));
+	
+	// Step 3: Quadratic equation coefficients
+	double a = v3_dot_prod(D_perp, D_perp);
+	double b = 2.0 * v3_dot_prod(CO_perp, D_perp);
+	double c = v3_dot_prod(CO_perp, CO_perp) - radius * radius;
+	
+	// Step 4: Solve quadratic
+	double discriminant = b * b - 4 * a * c;
+	if (discriminant < 0)
+		return (FALSE);
+	
+	double sqrt_disc = sqrt(discriminant);
+	double t1 = (-b - sqrt_disc) / (2 * a);
+	double t2 = (-b + sqrt_disc) / (2 * a);
+	
+	// Step 5: Check both solutions
+	double t_values[2] = {t1, t2};
+	for (int i = 0; i < 2; i++)
+	{
+		double t = t_values[i];
+		if (t > 0.001)
+		{
+			double height_at_t = COA + t * DA;
+			if (height_at_t >= 0 && height_at_t <= cylinder->height)
+			{
+				record->full = TRUE;
+				record->t = t;
+				record->point = ray_param_point(ray, t);
+				
+				// Step 6: Calculate normal
+				t_vector3 axis_point = v3_sum(cylinder->center, 
+					v3_scalar_prod(height_at_t, cylinder->axis));
+				record->normal = v3_unit_vector(v3_diff(record->point, axis_point));
+				
+				return (TRUE);
+			}
+			/* else if(circle() == TRUE)
+			{
 
-
-	//n = cylinder->center;
-	n = v3_diff(cylinder->center, ray.origin);
-	if(is_valid_point(ray.dir, *cylinder) == TRUE)
-		return (record->full = TRUE, record->t = 0, \
-				record->point = ray_param_point(ray, 0), \
-				record->normal = n, TRUE);
+			} */
+		}
+	}
 	return (FALSE);
 }
