@@ -24,6 +24,9 @@
 //	MLX & IMAGES STUFF
 # include "miniRT_images.h"
 
+//	RENDERING STRUCTS & STUFF
+# include "miniRT_render.h"
+
 //	PROGRAM NAME
 # define PROG_NAME "miniRT"
 

@@ -1,23 +1,6 @@
 
 #include <miniRT.h>
 
-typedef struct s_cyl_wall	t_cyl_wall;
-
-struct s_cyl_wall
-{
-	t_vector3	oc;
-	double_t	dir_dot_ax;
-	double_t	oc_dot_ax;
-	t_vector3	x;
-	t_vector3	y;
-	double_t	a;
-	double_t	b;
-	double_t	c;
-	double_t	delta;
-	double_t	root;
-	double_t	height_at_t;
-};
-
 static bool calc_roots(t_cylinder *cylinder, t_ray ray, t_cyl_wall *tab);
 static bool check_height(t_cylinder *cyl, t_cyl_wall *tab);
 static void	set_record(t_ray ray, t_hit *record, t_cyl_wall tab);
@@ -52,8 +35,6 @@ bool	hit_cylinder_wall(t_cylinder *cylinder, t_ray ray, t_hit *record)
 
 	if (calc_roots(cylinder, ray, &tab) == FALSE)
 		return (FALSE);
-	//if (check_height(cylinder, &tab) == FALSE)
-	//	return (FALSE);
 	set_record(ray, record, tab);
 	set_normal(cylinder, ray, record, tab);
 	return (TRUE);
