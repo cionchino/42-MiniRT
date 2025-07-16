@@ -1,7 +1,7 @@
 
 #include <miniRT.h>
 
-bool	hit_cylinder(){return FALSE;}
+//bool	hit_cylinder(){return FALSE;}
 
 /* bool	hit_anything(t_scene *scene, t_ray ray, t_hit *record)
 {
@@ -25,7 +25,7 @@ bool	hit_cylinder(){return FALSE;}
 			ret = hit_plane(obj.object->plane->point, \
 				obj.object->plane->normal, ray, &tmp_record);
 		else if (obj.type == CYLINDER)
-			ret = hit_cylinder();	// TODO
+			ret = hit_cylinder(obj.object->cylinder, ray, &tmp_record);
 		if (ret == TRUE && (record->full == FALSE || tmp_record.t < record->t))
 			copy_hit_record(&tmp_record, record);
 		count += ret;

@@ -48,16 +48,21 @@ t_ambient *ambient_light(char **coordinate, t_data *data)
 		data->errnmb= errno;
 		return (NULL);
 	}	
+	if( fill_ratio(coordinate[0]) == FALSE )
+	{
+		data->errnmb = ERATIO;
+		return (free(ambient), NULL);
+	}
 	color = ft_split(coordinate[1], ',');
 	if(color == NULL)
 	{
-		data->errnmb= EINVAFF;
+		data->errnmb= errno;
 		return (free(ambient), NULL);
 	}
-	if( fill_ratio(coordinate[0]) == FALSE || \
-		fill_color(color, ambient) == FALSE)
+	if (fill_color(color, ambient) == FALSE)
 	{
-		data->errnmb = EINVAFF;
+		data->errnmb = ECOLORS;
+		free_matrix(color);
 		free(ambient);
 		return (NULL);
 	}

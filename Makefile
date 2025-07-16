@@ -54,7 +54,8 @@ SOURCES =	sources/main.c							\
 			plane.c									\
 			print_scene.c 							\
 			reading_file.c							\
-			sphere.c utils.c)
+			sphere.c utils.c						\
+			draw_cylinder.c	)
 HEADERS =	
 
 

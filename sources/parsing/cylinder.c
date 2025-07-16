@@ -8,12 +8,12 @@ static void fill_cordinate(t_data *data, t_cylinder *cylinder, char **matrix)
 	while (matrix[i] != NULL)
 	{
 		if (ft_is_num_sign(matrix[i], TRUE) == FALSE || ft_is_double(matrix[i]) == FALSE)
-			data->errnmb = EINVAFF;
+			data->errnmb = ECENTER;
 		i++;
 	}
 	if (i != 3)
-		data->errnmb = EINVAFF;
-	if (data->errnmb == EINVAFF)
+		data->errnmb = ECENTER;
+	if (data->errnmb == ECENTER)
 		return (free_matrix(matrix));
 	cylinder->center.x = ft_atof(matrix[0]);
 	cylinder->center.y = ft_atof(matrix[1]);
@@ -24,21 +24,21 @@ static void fill_cordinate(t_data *data, t_cylinder *cylinder, char **matrix)
 static void fill_val(t_data *data, char *value, char *va, t_cylinder *cylinder)
 {
 	if (ft_is_num_sign(value, TRUE) == FALSE || ft_is_double(value) == FALSE)
-		data->errnmb = EINVAFF;
-	if (data->errnmb == EINVAFF)
+		data->errnmb = EDIAMET;
+	if (data->errnmb == EDIAMET)
 		return (free(cylinder));
 	if (ft_atof(value) <= 0)
 	{
-		data->errnmb = EINVAFF;
+		data->errnmb = EDIAMET;
 		return (free(cylinder));
 	}
 	if (ft_is_num_sign(va, TRUE) == FALSE || ft_is_double(va) == FALSE)
-		data->errnmb = EINVAFF;
-	if (data->errnmb == EINVAFF)
+		data->errnmb = EDIAMET;
+	if (data->errnmb == EDIAMET)
 		return (free(cylinder));
 	if (ft_atof(va) <= 0)
 	{
-		data->errnmb = EINVAFF;
+		data->errnmb = EDIAMET;
 		return (free(cylinder));
 	}
 	cylinder->diameter = ft_atof(value);
@@ -53,12 +53,12 @@ static int fill_color(t_data *data, t_cylinder *cylinder, char **matrix)
 	while (matrix[i] != NULL)
 	{
 		if (ft_is_num(matrix[i], FALSE) == FALSE)
-			data->errnmb = EINVAFF;
+			data->errnmb = ECOLORS;
 		i++;
 	}
 	if (i != 3)
-		data->errnmb = EINVAFF;
-	if (data->errnmb == EINVAFF)
+		data->errnmb = ECOLORS;
+	if (data->errnmb == ECOLORS)
 		return (FALSE);
 	if (atol(matrix[0]) < 0 || atol(matrix[0]) > 255)
 		return (FALSE);
@@ -100,14 +100,14 @@ static void fill_normal(t_data *data, char **value, t_cylinder *cylinder)
 	while (value[i] != NULL)
 	{
 		if (ft_is_num_sign(value[i], TRUE) == FALSE || ft_is_double(value[i]) == FALSE)
-			data->errnmb = EINVAFF;
+			data->errnmb = ENORMAL;
 		i++;
 	}
 	if (i != 3)
-		data->errnmb = EINVAFF;
+		data->errnmb = ENORMAL;
 	if (check_value(value, data->errnmb) == FALSE)
-		data->errnmb = EINVAFF;
-	if (data->errnmb == EINVAFF)
+		data->errnmb = ENORMAL;
+	if (data->errnmb == ENORMAL)
 		return (free_matrix(value));
 	cylinder->axis.x = ft_atof(value[0]);
 	cylinder->axis.y = ft_atof(value[1]);
@@ -142,7 +142,10 @@ t_cylinder *Cylinder(char **coordinate, t_data *data)
 	if (matrix == NULL)
 		return (data->errnmb = errno, free(cylinder), NULL);
 	if (fill_color(data, cylinder, matrix) == FALSE)
+	{
+		data->errnmb = ECOLORS;
 		return (free_matrix(matrix), free(cylinder), NULL);
+	}
 	free_matrix(matrix);
 	return (cylinder);
 }

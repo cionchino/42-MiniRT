@@ -8,12 +8,12 @@ static void fill_cordinate(t_data *data, t_plane *plane, char **matrix)
 	while (matrix[i] != NULL)
 	{
 		if (ft_is_num_sign(matrix[i], TRUE) == FALSE || ft_is_double(matrix[i]) == FALSE)
-			data->errnmb = EINVAFF;
+			data->errnmb = ECOORDI;
 		i++;
 	}
 	if (i != 3)
-		data->errnmb = EINVAFF;
-	if (data->errnmb == EINVAFF)
+		data->errnmb = ECOORDI;
+	if (data->errnmb == ECOORDI)
 		return (free_matrix(matrix));
 	plane->point.x = ft_atof(matrix[0]);
 	plane->point.y = ft_atof(matrix[1]);
@@ -50,14 +50,14 @@ static void fill_normal(t_data *data, char **value, t_plane	*plane)
 	while (value[i] != NULL)
 	{
 		if (ft_is_num_sign(value[i], TRUE) == FALSE || ft_is_double(value[i]) == FALSE)
-			data->errnmb = EINVAFF;
+			data->errnmb = ENORMAL;
 		i++;
 	}
 	if (i != 3)
-		data->errnmb = EINVAFF;
+		data->errnmb = ENORMAL;
 	if (check_value(value, data->errnmb) == FALSE)
-		data->errnmb = EINVAFF;
-	if (data->errnmb == EINVAFF)
+		data->errnmb = ENORMAL;
+	if (data->errnmb == ENORMAL)
 		return (free_matrix(value));
 	plane->normal.x = ft_atof(value[0]);
 	plane->normal.y = ft_atof(value[1]);
@@ -73,12 +73,12 @@ static int fill_color(t_data *data, t_plane	*plane, char **matrix)
 	while (matrix[i] != NULL)
 	{
 		if (ft_is_num(matrix[i], FALSE) == FALSE)
-			data->errnmb = EINVAFF;
+			data->errnmb = ECOLORS;
 		i++;
 	}
 	if (i != 3)
-		data->errnmb = EINVAFF;
-	if (data->errnmb == EINVAFF)
+		data->errnmb = ECOLORS;
+	if (data->errnmb == ECOLORS)
 		return (FALSE);
 	if (atol(matrix[0]) < 0 || atol(matrix[0]) > 255)
 		return (FALSE);
@@ -99,7 +99,7 @@ t_plane *Plane(char **coordinate, t_data *data)
 	char	**matrix;
 
 	if (num_args(coordinate, 3) == FALSE)
-		return (data->errnmb = EINVAFF, NULL);
+		return (data->errnmb = ECOORDI, NULL);
 	plane = malloc(sizeof(t_plane));
 	if (plane == NULL)
 		return (data->errnmb = errno, NULL);
@@ -119,7 +119,10 @@ t_plane *Plane(char **coordinate, t_data *data)
 	if (matrix == NULL)
 		return (free(plane), data->errnmb = errno, NULL);
 	if (fill_color(data, plane, matrix) == FALSE)
+	{
+		data->errnmb = ECOLORS;
 		return (free_matrix(matrix), free(plane), NULL);
+	}
 	free_matrix(matrix);
 	return (plane);
 }

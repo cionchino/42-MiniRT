@@ -39,6 +39,8 @@ static int add_obj(void *obj, t_data *data, int type, unsigned int pos)
 int add_object(void *object, t_data *data, int typea)
 {
 	t_object *tmp;
+	if(object == NULL)
+		return (data->errnmb);
 	if (data->scene->objects == NULL)
 	{
 		data->scene->objects = malloc(sizeof(t_object));
@@ -52,6 +54,8 @@ int add_object(void *object, t_data *data, int typea)
 		return (SUCCESS);
 	}
 	tmp = create_object(data);
+	if (tmp == NULL)
+		return (data->errnmb);
 	data->scene->objects = tmp;
 	add_obj(object, data, typea, data->scene->num_objects);
 	data->scene->num_objects ++;
@@ -66,37 +70,66 @@ static int check_format(char *line, t_data *data)
 	if(matrix == NULL)
 		return (errno);
 	if(ft_strncmp(matrix[0], "A", ft_strlen(matrix[0])) == 0)
+	{
 		data->scene->ambient = ambient_light(&matrix[1], data);
+		if (data->scene->ambient == NULL)
+			return (free_matrix(matrix), data->errnmb);
+	}
 	else if (ft_strncmp(matrix[0], "C", ft_strlen(matrix[0])) == 0)
+	{
 		data->scene->camera =  Camera(&matrix[1], data);
+		if (data->scene->camera == NULL)
+			return (free_matrix(matrix), data->errnmb);
+	}
 	else if (ft_strncmp(matrix[0], "L", ft_strlen(matrix[0])) == 0)
+	{
 		data->scene->ligths = Light(&matrix[1], data);
+		if (data->scene->ligths == NULL)
+			return (free_matrix(matrix), data->errnmb);
+	}
 	else if (ft_strncmp(matrix[0], "sp", ft_strlen(matrix[0])) == 0)
-		add_object(Sphere(&matrix[1], data), data, SPHERE);
+	{
+		if (add_object(Sphere(&matrix[1], data), data, SPHERE) != SUCCESS)
+			return (free_matrix(matrix), data->errnmb);
+	}
 	else if (ft_strncmp(matrix[0], "pl", ft_strlen(matrix[0])) == 0)
-		add_object(Plane(&matrix[1], data), data, PLANE);
+	{
+		if (add_object(Plane(&matrix[1], data), data, PLANE) != SUCCESS)
+			return (free_matrix(matrix), data->errnmb);
+	}
 	else if (ft_strncmp(matrix[0], "cy", ft_strlen(matrix[0])) == 0)
-		add_object(Cylinder(&matrix[1], data), data, CYLINDER);
+	{
+		if (add_object(Cylinder(&matrix[1], data), data, CYLINDER) != SUCCESS)
+			return (free_matrix(matrix), data->errnmb);
+	}
 	else
-		data->errnmb = EINVAFF;
+		data->errnmb = ENOTEXI;
 	return (free_matrix(matrix), data->errnmb);
 }
 
-static int reading(char *name_file, t_data *data)
+static int reading(char *nf, t_data *data, int *n_li)
 {
-	int fd;
-	char *line;
-	fd = open(name_file, O_RDONLY);
+	int 	fd;
+	char 	*line;
+	int i;
+
+	i = 0;
+	fd = open(nf, O_RDONLY);
 	while(1)
 	{
 		line = get_next_line(fd);
 		if (line == NULL)
 			break;
+		(*n_li)++;
 		line = remove_newline(line);
-		if (line[0] == '\0')
+		if(line == NULL)
+			continue;
+		while (ft_isspace(line[i]) && line[i] != '\0')
+			i++;
+		if(line[i] == '\0')
 		{
 			free(line);
-			continue ;
+			continue;
 		}
 		if (check_format(line, data) != SUCCESS)
 		{
@@ -105,21 +138,23 @@ static int reading(char *name_file, t_data *data)
 				free(line);
 				line = get_next_line(fd);	
 			}
-			close(fd);
-			return (data->errnmb);
+			return (close(fd), data->errnmb);
 		}
 		free(line);
 	}
-	close(fd);
-	return (SUCCESS);
+	return close(fd), (data->errnmb);
 }
 
 int check_file(char *file, t_data *data)
 {
+	int num_line;
+
+	num_line = 0;
 	data->scene->num_objects = 0;
-	if(reading(file, data) != SUCCESS)
+	if(reading(file, data, &num_line) != SUCCESS)
 	{
-		ft_print_error(PROG_NAME, file, data->errnmb);
+		
+		ft_err_pri(PROG_NAME, file, data, num_line);
 		return(data->errnmb);
 	}
 	return(SUCCESS);

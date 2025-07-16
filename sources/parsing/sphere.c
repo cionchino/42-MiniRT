@@ -8,15 +8,16 @@ static void fill_cordinate(t_data *data, t_sphere *sphere, char **matrix)
 	while (matrix[i] != NULL)
 	{
 		if (ft_is_num_sign(matrix[i], TRUE) == FALSE || ft_is_double(matrix[i]) == FALSE)
-			data->errnmb = EINVAFF;
+		{
+			data->errnmb = ECENTER;
+		}
 		i++;
 	}
 	if (i != 3)
-		data->errnmb = EINVAFF;
-	if (data->errnmb == EINVAFF)
+		data->errnmb = ECENTER;
+	if (data->errnmb == ECENTER)
 	{
 		return (free_matrix(matrix));
-		return;
 	}
 	
 	sphere->center.x = ft_atof(matrix[0]);
@@ -28,13 +29,14 @@ static void fill_cordinate(t_data *data, t_sphere *sphere, char **matrix)
 static void fill_dia(t_data *data, char *value, t_sphere *sphere)
 {
 	if (ft_is_num_sign(value, TRUE) == FALSE || ft_is_double(value) == FALSE)
-		data->errnmb = EINVAFF;
-	if (data->errnmb == EINVAFF)
-		return (free(sphere));
+	{
+		data->errnmb = EDIAMET;
+		return;
+	}
 	if (ft_atof(value) <= 0)
 	{
-		data->errnmb = EINVAFF;
-		return (free(sphere));
+		data->errnmb = EDIAMET;
+		return;
 	}
 	sphere->diameter = ft_atof(value);
 }
@@ -47,12 +49,12 @@ static int fill_color(t_data *data, t_sphere *sphere, char **matrix)
 	while (matrix[i] != NULL)
 	{
 		if (ft_is_num(matrix[i], FALSE) == FALSE)
-			data->errnmb = EINVAFF;
+			data->errnmb = ECOLORS;
 		i++;
 	}
 	if (i != 3)
-		data->errnmb = EINVAFF;
-	if (data->errnmb == EINVAFF)
+		data->errnmb = ECOLORS;
+	if (data->errnmb == ECOLORS)
 		return (FALSE);
 	if (atol(matrix[0]) < 0 || atol(matrix[0]) > 255)
 		return (FALSE);
@@ -87,7 +89,10 @@ t_sphere *Sphere(char **coordinate, t_data *data)
 	if (matrix == NULL)
 		return (data->errnmb = errno, free(sphere), NULL);
 	if (fill_color(data, sphere, matrix) == FALSE)
+	{
+		data->errnmb = ECOLORS;
 		return (free_matrix(matrix), free(sphere), NULL);
+	}
 	free_matrix(matrix);
 	return (sphere);
 }

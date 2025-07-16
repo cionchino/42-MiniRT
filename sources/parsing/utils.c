@@ -77,7 +77,7 @@ char *remove_newline(char *str)
 
 	if (str == NULL)
 		return (NULL);
-	len = strlen(str);
+	len = ft_strlen(str);
 	if (len > 0 && str[len - 1] == '\n')
 		str[len - 1] = '\0';
 	return (str);

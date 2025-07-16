@@ -23,7 +23,7 @@ int ft_is_num(char *num, int skip);
 int ft_is_double(char *num);
 int ft_is_num_sign(char *num, int skip);
 int num_args(char **args, int num);
-int	ft_err_pri(char *func, char *s, t_data *data);
+int	ft_err_pri(char *func, char *s, t_data *data, int line);
 int check_file(char *file, t_data *data);
 
 
@@ -47,7 +47,7 @@ int	parse_scene(int argc, char **argv, t_data *data);
 
 //--------------------------- momentaneo
 
-int draw_cilinder(t_data *data);
+bool hit_cylinder(t_cylinder *cylinder, t_ray ray, t_hit *record);
 
 
 #endif
