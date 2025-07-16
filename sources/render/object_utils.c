@@ -64,7 +64,7 @@ static t_object *single_obj(t_scene *scene, t_ray ray, t_hit *record, t_uint i)
 		ret = hit_plane(obj->object->plane->point, \
 			obj->object->plane->normal, ray, &tmp_record);
 	else if (obj->type == CYLINDER)
-		ret = FALSE; // TODO: implementare hit_cylinder
+		ret = hit_cylinder(obj->object->cylinder, ray, &tmp_record);
 	if (ret == TRUE && (record->full == FALSE || tmp_record.t < record->t))
 	{
 		copy_hit_record(&tmp_record, record);

@@ -18,7 +18,7 @@ calculations we obtain the quadratic equation below:
 In this equation
 	a = dir • dir
 	b = - 2 * dir • (C - O)
-	c = (C - O) • (C - O)
+	c = (C - O) • (C - O) - r^2
 And it is solved in t using the quadratic formula
 	delta = b^2 - 4ac
 	t = [-b ± sqrt(delta)] / 2a

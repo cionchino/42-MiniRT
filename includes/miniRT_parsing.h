@@ -45,9 +45,5 @@ void print_scene_debug(t_data *data);
 /*--------------------------------*/
 int	parse_scene(int argc, char **argv, t_data *data);
 
-//--------------------------- momentaneo
-
-bool hit_cylinder(t_cylinder *cylinder, t_ray ray, t_hit *record);
-
 
 #endif

@@ -6,7 +6,7 @@
 #    By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/02/17 09:59:56 by daromoli          #+#    #+#              #
-#    Updated: 2025/07/16 14:34:13 by daromoli         ###   ########.fr        #
+#    Updated: 2025/07/16 16:22:49 by daromoli         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -42,6 +42,8 @@ SOURCES =	sources/main.c							\
 			hit_anything.c							\
 			hit_sphere.c							\
 			hit_plane.c								\
+			hit_cylinder.c							\
+			hit_cylinder_wall.c						\
 			lighting.c								\
 			object_utils.c)							\
 			$(addprefix sources/parsing/,			\
@@ -54,8 +56,7 @@ SOURCES =	sources/main.c							\
 			plane.c									\
 			print_scene.c 							\
 			reading_file.c							\
-			sphere.c utils.c						\
-			draw_cylinder.c	)
+			sphere.c utils.c)
 HEADERS =	
 
 
