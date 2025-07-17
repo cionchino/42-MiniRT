@@ -72,6 +72,9 @@ void		camera_rotate(int keysym, t_data *data);
 //	Prototypes of functions in file camera_translation.c
 void		camera_translate(int keysym, t_data *data);
 
+//	Prototypes of functions in file change_value.c
+void 		change_obj(t_data *data, int keysym);
+
 //
 //		INIT
 
@@ -119,7 +122,6 @@ bool		hit_cylinder_basis(t_cylinder *cylinder, t_ray ray, t_hit *record);
 
 //
 //		MAIN
-void change_obj(t_data *data, int keysym);
 
 //	Prototypes of functions in file main.c
 int			main(int argc, char **argv);
