@@ -120,6 +120,11 @@ static int reading(char *nf, t_data *data, int *n_li)
 		line = get_next_line(fd);
 		if (line == NULL)
 			break;
+		if (line[0] == '#')
+		{
+			free(line);
+			continue ;
+		}
 		(*n_li)++;
 		line = remove_newline(line);
 		if(line == NULL)
