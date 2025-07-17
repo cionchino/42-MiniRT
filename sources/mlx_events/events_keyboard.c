@@ -33,6 +33,9 @@ int	ft_handle_keys(int keysym, t_data *data)
 	else if (keysym == XK_w || keysym == XK_a || keysym == XK_s || \
 			keysym == XK_d || keysym == XK_Shift_L || keysym == XK_space)
 		handle_translations(keysym, data);
+	else if(keysym == XK_1 || keysym == XK_2 || \
+		keysym == XK_3 || keysym == XK_4 || keysym == 99)
+		change_obj(data, keysym);
 	else
 		return (EXIT_FAILURE);
 	return (EXIT_SUCCESS);

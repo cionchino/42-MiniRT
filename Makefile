@@ -25,6 +25,7 @@ SOURCES =	sources/main.c							\
 			$(addprefix sources/math_utils/,		\
 			rays.c)									\
 			$(addprefix sources/mlx_events/,		\
+			change_value.c							\
 			events_keyboard.c						\
 			events_mouse.c							\
 			update_render.c							\

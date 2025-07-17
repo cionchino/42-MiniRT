@@ -116,6 +116,7 @@ bool		hit_cylinder_basis(t_cylinder *cylinder, t_ray ray, t_hit *record);
 
 //
 //		MAIN
+void change_obj(t_data *data, int keysym);
 
 //	Prototypes of functions in file main.c
 int			main(int argc, char **argv);
