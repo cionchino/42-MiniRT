@@ -1,8 +1,8 @@
 
 #include <miniRT.h>
 
-static bool calc_roots(t_cylinder *cylinder, t_ray ray, t_cyl_wall *tab);
-static bool check_height(t_cylinder *cyl, t_cyl_wall *tab);
+static bool	calc_roots(t_cylinder *cylinder, t_ray ray, t_cyl_wall *tab);
+static bool	check_height(t_cylinder *cyl, t_cyl_wall *tab);
 static void	set_record(t_ray ray, t_hit *record, t_cyl_wall tab);
 static void	set_normal(t_cylinder *cyl, t_ray ray, t_hit *rec, t_cyl_wall tab);
 
@@ -40,7 +40,7 @@ bool	hit_cylinder_wall(t_cylinder *cylinder, t_ray ray, t_hit *record)
 	return (TRUE);
 }
 
-static bool calc_roots(t_cylinder *cylinder, t_ray ray, t_cyl_wall *tab)
+static bool	calc_roots(t_cylinder *cylinder, t_ray ray, t_cyl_wall *tab)
 {
 	tab->oc = v3_diff(ray.origin, cylinder->center);
 	tab->dir_dot_ax = v3_dot_prod(ray.dir, cylinder->axis);
@@ -66,7 +66,7 @@ static bool calc_roots(t_cylinder *cylinder, t_ray ray, t_cyl_wall *tab)
 	return (TRUE);
 }
 
-static bool check_height(t_cylinder *cyl, t_cyl_wall *tab)
+static bool	check_height(t_cylinder *cyl, t_cyl_wall *tab)
 {
 	tab->height_at_t = tab->oc_dot_ax + tab->root * tab->dir_dot_ax;
 	if (tab->height_at_t < (-cyl->height * 0.5) || \
@@ -74,7 +74,6 @@ static bool check_height(t_cylinder *cyl, t_cyl_wall *tab)
 		return (FALSE);
 	return (TRUE);
 }
-
 
 static void	set_record(t_ray ray, t_hit *record, t_cyl_wall tab)
 {

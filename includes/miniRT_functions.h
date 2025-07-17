@@ -110,6 +110,7 @@ bool		hit_sphere(t_point3	center, double_t r, t_ray ray, t_hit *record);
 bool		hit_plane(t_point3 q, t_vector3 n, t_ray ray, t_hit *record);
 bool		hit_cylinder(t_cylinder *cylinder, t_ray ray, t_hit *record);
 bool		hit_cylinder_wall(t_cylinder *cylinder, t_ray ray, t_hit *record);
+bool		hit_cylinder_basis(t_cylinder *cylinder, t_ray ray, t_hit *record);
 
 //	Prototypes of functions in file 
 
