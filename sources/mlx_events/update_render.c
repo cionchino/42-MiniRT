@@ -1,8 +1,6 @@
 
 #include <miniRT.h>
 
-//FILE DA RIVEDEREEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
-
 void	ft_update_rendering_options(t_render *render, t_scene *scene)
 {
 	if (render == NULL)
@@ -11,7 +9,6 @@ void	ft_update_rendering_options(t_render *render, t_scene *scene)
 	ft_update_vp(render->camera, render->img_settings, render->viewport);
 }
 
-// v3_module((t_vector3) {parsed->dir.x, 0, parsed->dir.z}) > 0.1
 void	ft_update_camera_settings(t_cam_sett *camera, t_scene *scene)
 {
 	t_camera	*parsed;
