@@ -7,6 +7,15 @@
 #define KS			0.8
 #define N_SPECULAR	32.0
 
+// Coefficient of linear attenuation for diffuse lighting
+#define CLAD		0.1
+// Coefficient of quadratic attenuation for diffuse lighting
+#define CQAD		0.0001
+// Coefficient of linear attenuation for specular lighting
+#define CLAS		0.01
+// Coefficient of quadratic attenuation for specular lighting
+#define CQAS		0.0001
+
 static t_color	calc_ambient_light(t_ambient *ambient, t_color obj_color);
 static t_color	calc_diffuse_light(t_lighting l, t_hit *hit, t_color obj_color);
 static t_color	calc_spec_light(t_lighting l, t_hit *h, double_t n, t_color oc);
@@ -86,7 +95,7 @@ static t_color	calc_diffuse_light(t_lighting l, t_hit *hit, t_color obj_color)
 	dot_prod = v3_dot_prod(hit->normal, l.l_dir);
 	if (dot_prod < 0.0)
 		return ((t_color) {0, 0, 0, 0});
-	attenuation = 1.0 / (1.0 + 0.1 * l.l_dist + 0.01 * l.l_dist * l.l_dist);
+	attenuation = 1.0 / (1.0 + CLAD * l.l_dist + CQAD * l.l_dist * l.l_dist);
 	intensity = l.light->ratio * attenuation * dot_prod;
 	color.red = (t_chan) fmin(255.0, KD * obj_color.red * \
 		(l.light->color.red / 255.0) * intensity);
@@ -110,7 +119,7 @@ static t_color	calc_spec_light(t_lighting l, t_hit *h, double_t n, t_color oc)
 	if (tmp < 0.0)
 		return ((t_color) {0, 0, 0, 0});
 	refl = v3_diff(v3_scalar_prod(2.0 * tmp, h->normal), l.l_dir);
-	attenuation = 1.0 / (1.0 + 0.1 * l.l_dist + 0.01 * l.l_dist * l.l_dist);
+	attenuation = 1.0 / (1.0 + CLAS * l.l_dist + CQAS * l.l_dist * l.l_dist);
 	tmp = v3_dot_prod(refl, l.c_dir);
 	if (tmp < 0.0)
 		return ((t_color) {0, 0, 0, 0});
