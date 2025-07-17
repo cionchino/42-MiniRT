@@ -11,6 +11,7 @@ void	ft_update_rendering_options(t_render *render, t_scene *scene)
 	ft_update_vp(render->camera, render->img_settings, render->viewport);
 }
 
+// v3_module((t_vector3) {parsed->dir.x, 0, parsed->dir.z}) > 0.1
 void	ft_update_camera_settings(t_cam_sett *camera, t_scene *scene)
 {
 	t_camera	*parsed;
@@ -19,12 +20,10 @@ void	ft_update_camera_settings(t_cam_sett *camera, t_scene *scene)
 	parsed->dir = v3_unit_vector(parsed->dir);
 	camera->lookfrom = parsed->point;
 	camera->lookat = v3_sum(parsed->point, parsed->dir);
-	if (v3_module((t_vector3) {parsed->dir.x, 0, parsed->dir.z}) > 0.1)
+	if (ft_are_double_equal(fabs(parsed->dir.y), 1.0, EPSILON9) == FALSE)
 		camera->vector_up = (t_vector3){0, 1, 0};
-	else if (fabs(parsed->dir.x) > fabs(parsed->dir.z))
-		camera->vector_up = (t_vector3){0, 0, 1};
 	else
-		camera->vector_up = (t_vector3){1, 0, 0};
+		camera->vector_up = (t_vector3){0, 0, 1};
 	camera->w = v3_unit_vector(v3_diff(camera->lookfrom, camera->lookat));
 	camera->u = v3_unit_vector(v3_cross_prod(camera->vector_up, camera->w));
 	camera->v = v3_cross_prod(camera->w, camera->u);
