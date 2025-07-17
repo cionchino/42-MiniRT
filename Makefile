@@ -6,7 +6,7 @@
 #    By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/02/17 09:59:56 by daromoli          #+#    #+#              #
-#    Updated: 2025/07/16 18:07:34 by daromoli         ###   ########.fr        #
+#    Updated: 2025/07/17 15:28:10 by daromoli         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -29,7 +29,8 @@ SOURCES =	sources/main.c							\
 			events_keyboard.c						\
 			events_mouse.c							\
 			update_render.c							\
-			camera_rotation.c)						\
+			camera_rotation.c						\
+			camera_translation.c)					\
 			$(addprefix sources/colors/,			\
 			colors_management.c						\
 			colors_utils1.c							\
@@ -50,16 +51,29 @@ SOURCES =	sources/main.c							\
 			object_utils.c)							\
 			$(addprefix sources/parsing/,			\
 			ambient_light.c							\
-			camera.c control_conversion.c		 	\
+			camera.c								\
+			control_conversion.c					\
 			cylinder.c								\
 			error_mess.c							\
 			light.c									\
 			parsing.c								\
 			plane.c									\
-			print_scene.c 							\
+			print_scene.c							\
 			reading_file.c							\
-			sphere.c utils.c)
-HEADERS =	
+			sphere.c								\
+			utils.c)
+HEADERS =	$(addprefix includes/,					\
+			miniRT_enums.h							\
+			miniRT_errors.h							\
+			miniRT_external.h						\
+			miniRT_functions.h						\
+			miniRT_images.h							\
+			miniRT_math.h							\
+			miniRT_parsing.h						\
+			miniRT_render.h							\
+			miniRT_structs.h						\
+			miniRT.h)
+			
 
 
 #	Object files

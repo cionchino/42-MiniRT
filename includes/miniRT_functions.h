@@ -69,6 +69,9 @@ void		ft_update_vp(t_cam_sett *cam, t_img_sett *img_s, t_viewport *vp);
 //	Prototypes of functions in file camera_rotation.c
 void		camera_rotate(int keysym, t_data *data);
 
+//	Prototypes of functions in file camera_translation.c
+void		camera_translate(int keysym, t_data *data);
+
 //
 //		INIT
 

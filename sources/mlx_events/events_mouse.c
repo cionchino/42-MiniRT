@@ -26,14 +26,7 @@ int	ft_handle_mouse(int button, int x, int y, t_data *data)
 	else
 		return (EXIT_FAILURE);
 	if (button == Button4 || button == Button5)
-	{
-		if (data->render != NULL)
-			ft_clean_render(data->render);
-		data->render = ft_init_rendering_options(data->scene);
-		if (data->render == NULL)
-			return (ft_cleanup(data), exit(errno), errno);
 		ft_render(data);
-	}
 	return (EXIT_SUCCESS);
 }
 
@@ -98,4 +91,7 @@ static void	zoom(t_data *data, double_t zoom_factor)
 		new_fov = 179.0;
 	data->scene->camera->fov = new_fov;
 	printf("New camera FOV: %.2f\n", new_fov);
+	data->render->camera->hfov = data->scene->camera->fov;
+	ft_update_vp(data->render->camera, data->render->img_settings, \
+		data->render->viewport);
 }
