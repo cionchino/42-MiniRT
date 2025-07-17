@@ -75,6 +75,9 @@ void		camera_translate(int keysym, t_data *data);
 //	Prototypes of functions in file change_value.c
 void 		change_obj(t_data *data, int keysym);
 
+//	Prototypes of functions in file object_rotation.c
+void	object_rotate(int keysym, t_data *data);
+
 //	Prototypes of functions in file object_translation.c
 void		object_translate(int keysym, t_data *data);
 
