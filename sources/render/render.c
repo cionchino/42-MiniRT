@@ -3,7 +3,6 @@
 
 static int	ft_ray_color(t_ray ray, t_scene *scene);
 static int	ft_calc_pixel(int x, int y, t_data *data);
-static void	null_farthest(t_object **o, t_ligth **l, t_hit l_rec, t_hit o_rec);
 
 void	ft_render(t_data *data)
 {
@@ -25,7 +24,7 @@ void	ft_render(t_data *data)
 		data->mlx->img.image, 0, 0);
 }
 
-static int		ft_calc_pixel(int x, int y, t_data *data)
+static int	ft_calc_pixel(int x, int y, t_data *data)
 {
 	t_ray		ray;
 	t_point3	pixel_center;
@@ -35,14 +34,14 @@ static int		ft_calc_pixel(int x, int y, t_data *data)
 	tmp = v3_sum(v3_scalar_prod(x, data->render->viewport->pixel_delta_u), \
 		v3_scalar_prod(y, data->render->viewport->pixel_delta_v));
 	pixel_center = v3_sum(data->render->viewport->pixel_00_location, tmp);
-	ray_dir	= v3_diff(pixel_center, data->render->camera->lookfrom);
+	ray_dir = v3_diff(pixel_center, data->render->camera->lookfrom);
 	ray = ray_init(data->render->camera->lookfrom, ray_dir);
 	return (ft_ray_color(ray, data->scene));
 }
 
 /*
 */
-static int		ft_ray_color(t_ray ray, t_scene *scene)
+static int	ft_ray_color(t_ray ray, t_scene *scene)
 {
 	t_color		color;
 	t_hit		o_record;
@@ -64,11 +63,11 @@ static int		ft_ray_color(t_ray ray, t_scene *scene)
 		color.green = 16;
 		color.blue = 16;
 	}
-	return (ft_create_trgb(color.transparency, color.red, 
+	return (ft_create_trgb(color.transparency, color.red, \
 		color.green, color.blue));
 }
 
-static void	null_farthest(t_object **o, t_ligth **l, t_hit l_rec, t_hit o_rec)
+void	null_farthest(t_object **o, t_ligth **l, t_hit l_rec, t_hit o_rec)
 {
 	if (o_rec.t < l_rec.t)
 		*l = NULL;

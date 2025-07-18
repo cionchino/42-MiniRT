@@ -25,6 +25,8 @@ t_data	*ft_init_data(int argc, char **argv)
 		return (ft_malloc_error(NULL, NULL), NULL);
 	data->errnmb = SUCCESS;
 	data->sel_obj = NULL;
+	data->sel_light = NULL;
+	data->sel_amb = FALSE;
 	data->render = NULL;
 	data->scene = NULL;
 	data->mlx = NULL;

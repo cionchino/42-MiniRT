@@ -6,7 +6,7 @@
 #    By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/02/17 09:59:56 by daromoli          #+#    #+#              #
-#    Updated: 2025/07/18 11:22:53 by daromoli         ###   ########.fr        #
+#    Updated: 2025/07/18 12:09:08 by daromoli         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -28,6 +28,7 @@ SOURCES =	sources/main.c							\
 			change_obj_properties.c					\
 			events_keyboard.c						\
 			events_mouse.c							\
+			select_objs_lights.c					\
 			update_render.c							\
 			camera_rotation.c						\
 			camera_translation.c					\

@@ -129,6 +129,8 @@ struct s_data
 	t_scene		*scene;
 	t_render	*render;
 	t_object	*sel_obj;
+	t_ligth		*sel_light;
+	bool		sel_amb;
 	t_chan		errnmb;
 };
 
