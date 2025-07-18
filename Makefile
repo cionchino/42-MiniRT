@@ -38,6 +38,7 @@ SOURCES =	sources/main.c							\
 			colors_utils1.c							\
 			colors_utils2.c)						\
 			$(addprefix sources/init/,				\
+			copy_scene_obj.c						\
 			copy_scene.c							\
 			init_data.c								\
 			init_render.c							\
