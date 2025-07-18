@@ -1,24 +1,26 @@
 #include <miniRT.h>
 
-typedef enum e_palette
-{
-	DEFAULT,
-	RED,
-	BLUE,
-	GREEN,
-	YELLOW,
-	PURPLE,
-	ORANGE,
-	PINK,
-	TEAL,
-	STOP,
-}				t_palette;
-
-static t_color	get_color_from_object(t_object *obj, bool *deh);
 static t_color	return_palette(t_object *obj);
+static void 	cyl(int keysim, t_object *cyl);
+static void 	pla(int keysim, t_object *pla);
+static void 	sph(int keysim, t_object *sph);
 
-
-
+void change_obj(t_data *data, int keysym)
+{
+	if(data->sel_obj == NULL)
+	{
+		printf("object not selected\n");
+		return;
+	}
+	if(data->sel_obj->type == CYLINDER)
+		cyl(keysym, data->sel_obj);
+	else if(data->sel_obj->type == PLANE)
+		pla(keysym, data->sel_obj);
+	else if(data->sel_obj->type == SPHERE)
+		sph(keysym, data->sel_obj);
+	ft_render(data);
+	
+}
 
 static void cyl(int keysim, t_object *cyl)
 {
@@ -60,23 +62,6 @@ static void sph(int keysim, t_object *sph)
 		sph->object->sphere->color = return_palette(sph);
 }
 
-void change_obj(t_data *data, int keysym)
-{
-	if(data->sel_obj == NULL)
-	{
-		printf("object not selected\n");
-		return;
-	}
-	if(data->sel_obj->type == CYLINDER)
-		cyl(keysym, data->sel_obj);
-	else if(data->sel_obj->type == PLANE)
-		pla(keysym, data->sel_obj);
-	else if(data->sel_obj->type == SPHERE)
-		sph(keysym, data->sel_obj);
-	ft_render(data);
-	
-}
-
 static t_color	return_palette(t_object *obj)
 {
 	static bool			is_default_full;
@@ -104,20 +89,4 @@ static t_color	return_palette(t_object *obj)
 	else if (num == TEAL)
 		return ((t_color) {0, 0, 128, 128});
 	return default_color;
-}
-
-static t_color	get_color_from_object(t_object *obj, bool *deh)
-{
-	t_obj_type	type;
-
-	type = obj->type;
-	if (deh != NULL)
-		*deh = TRUE;
-	if(type == CYLINDER)
-		return (obj->object->cylinder->color);
-	else if(type == PLANE)
-		return (obj->object->plane->color);
-	else if(type == SPHERE)
-		return (obj->object->sphere->color);
-	return ((t_color) {0, 0, 0, 0});
 }
