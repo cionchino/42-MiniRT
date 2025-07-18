@@ -6,7 +6,7 @@
 #    By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/02/17 09:59:56 by daromoli          #+#    #+#              #
-#    Updated: 2025/07/17 17:49:02 by daromoli         ###   ########.fr        #
+#    Updated: 2025/07/18 10:47:22 by daromoli         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -25,7 +25,7 @@ SOURCES =	sources/main.c							\
 			$(addprefix sources/math_utils/,		\
 			rays.c)									\
 			$(addprefix sources/mlx_events/,		\
-			change_value.c							\
+			change_obj_properties.c					\
 			events_keyboard.c						\
 			events_mouse.c							\
 			update_render.c							\

@@ -37,3 +37,31 @@ t_color	color_scale(t_color color, double_t scale)
 	result.transparency = color.transparency;
 	return (result);
 }
+
+/*
+PARAMETERS
+obj:	Pointer to the object.
+deh:	Boolean pointer that is needed by the function that changes the color
+		of the objects.
+
+DESCRIPTION
+This function gets the color attruibute from an object.
+
+RETURN VALUE
+The color of the object. Black if there is any problem.
+*/
+t_color	get_color_from_object(t_object *obj, bool *deh)
+{
+	t_obj_type	type;
+
+	type = obj->type;
+	if (deh != NULL)
+		*deh = TRUE;
+	if(type == CYLINDER)
+		return (obj->object->cylinder->color);
+	else if(type == PLANE)
+		return (obj->object->plane->color);
+	else if(type == SPHERE)
+		return (obj->object->sphere->color);
+	return ((t_color) {0, 0, 0, 0});
+}
