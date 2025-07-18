@@ -90,5 +90,6 @@ t_ligth *Light(char **coordinate, t_data *data)
 	if(data->errnmb != SUCCESS)
 		return (free(light), NULL);
 	data->scene->num_lights = 1;
+	light->def_color = light->color;
 	return (light);
 }

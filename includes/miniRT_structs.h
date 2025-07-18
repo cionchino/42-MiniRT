@@ -61,6 +61,7 @@ struct s_ambient
 {
 	double_t	ratio;
 	t_color		color;
+	t_color		def_color;
 };
 
 //	Ligth struct
@@ -69,6 +70,7 @@ struct s_ligth
 	t_point3	point;
 	double_t	ratio;
 	t_color		color;
+	t_color		def_color;
 };
 
 //	Sphere struct

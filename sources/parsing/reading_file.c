@@ -25,11 +25,23 @@ static int add_obj(void *obj, t_data *data, int type, unsigned int pos)
 {	
 	data->scene->objects[pos].object = malloc(sizeof(t_obj_union));
 	if(type == SPHERE)
+	{
 		data->scene->objects[pos].object->sphere = obj;
+  		data->scene->objects[pos].def_color = \
+			data->scene->objects[pos].object->sphere->color;
+	}
 	else if(type == CYLINDER)
+	{
 		data->scene->objects[pos].object->cylinder = obj;
+	 	data->scene->objects[pos].def_color = \
+			data->scene->objects[pos].object->cylinder->color;
+	}
 	else if(type == PLANE)
+	{
 		data->scene->objects[pos].object->plane = obj;
+		data->scene->objects[pos].def_color = \
+			data->scene->objects[pos].object->plane->color;
+	}
 	else
 		return (FALSE);
 	data->scene->objects[pos].type = type;
