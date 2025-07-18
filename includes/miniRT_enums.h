@@ -12,8 +12,8 @@ enum e_obj_type
 };
 
 //		Objects' color palette
-typedef enum e_palette	t_palette;
-enum e_palette
+typedef enum e_o_palette	t_o_palette;
+enum e_o_palette
 {
 	DEFAULT,
 	RED,

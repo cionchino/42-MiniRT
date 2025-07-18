@@ -66,7 +66,7 @@ static t_color	return_palette(t_object *obj)
 {
 	static bool			is_default_full;
 	static t_color		default_color;
-	static t_palette	num;
+	static t_o_palette	num;
 
 	if (is_default_full == FALSE)
 		default_color = get_color_from_object(obj, &is_default_full);
