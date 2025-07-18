@@ -6,7 +6,7 @@
 #    By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/02/17 09:59:56 by daromoli          #+#    #+#              #
-#    Updated: 2025/07/18 12:43:06 by daromoli         ###   ########.fr        #
+#    Updated: 2025/07/18 15:00:37 by daromoli         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -26,6 +26,7 @@ SOURCES =	sources/main.c							\
 			rays.c)									\
 			$(addprefix sources/mlx_events/,		\
 			change_obj_properties.c					\
+			change_light_properties.c				\
 			events_keyboard.c						\
 			events_mouse.c							\
 			select_objs_lights.c					\
@@ -36,6 +37,7 @@ SOURCES =	sources/main.c							\
 			object_translation.c)					\
 			$(addprefix sources/colors/,			\
 			colors_management.c						\
+			colors_palettes.c						\
 			colors_utils1.c							\
 			colors_utils2.c)						\
 			$(addprefix sources/init/,				\

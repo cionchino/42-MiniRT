@@ -3,6 +3,7 @@
 
 static void	handle_rotations(int keysym, t_data *data);
 static void handle_translations(int keysym, t_data *data);
+static void	handle_change_properties(int keysym, t_data *data);
 
 /*
 PARAMETERS
@@ -35,7 +36,9 @@ int	ft_handle_keys(int keysym, t_data *data)
 		handle_translations(keysym, data);
 	else if(keysym == XK_1 || keysym == XK_2 || \
 			keysym == XK_3 || keysym == XK_4 || keysym == XK_c)
-		change_obj(data, keysym);
+		handle_change_properties(keysym, data);
+	else if (keysym == XK_l)
+		set_ambient_selected(data);
 	else
 		return (EXIT_FAILURE);
 	return (EXIT_SUCCESS);
@@ -53,8 +56,21 @@ static void handle_translations(int keysym, t_data *data)
 {
 	if (data->sel_obj == NULL && data->sel_light == NULL)
 		camera_translate(keysym, data);
-	else if (data->sel_obj != NULL && data->sel_light == NULL)
+	else if (data->sel_obj != NULL)
 		object_translate(keysym, data);
 	else
 		light_translate(keysym, data);
+}
+
+static void	handle_change_properties(int keysym, t_data *data)
+{
+	if (data->sel_obj == NULL && data->sel_light == NULL && \
+			data->sel_amb == FALSE)
+		ft_printf("Nothing selected\n");
+	else if (data->sel_obj != NULL)
+		object_change(keysym, data);
+	else if (data->sel_light != NULL)
+		light_change(keysym, data);
+	else if (data->sel_amb == TRUE)
+		ambient_change(keysym, data);
 }

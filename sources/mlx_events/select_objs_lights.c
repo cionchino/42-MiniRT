@@ -11,6 +11,7 @@ void	set_selected(int x, int y, t_data *data)
 	t_hit		o_rec;
 	t_hit		l_rec;
 
+	data->sel_amb = FALSE;
 	tmp = v3_sum(v3_scalar_prod(x, data->render->viewport->pixel_delta_u), \
 		v3_scalar_prod(y, data->render->viewport->pixel_delta_v));
 	ray_dir	= v3_diff(v3_sum(data->render->viewport->pixel_00_location, tmp), \
@@ -62,4 +63,12 @@ void	unset_selected(t_data *data)
 	data->sel_obj = NULL;
 	data->sel_light = NULL;
 	data->sel_amb = FALSE;
+}
+
+void	set_ambient_selected(t_data *data)
+{
+	data->sel_amb = TRUE;
+	data->sel_obj = NULL;
+	data->sel_light = NULL;
+	ft_printf("Ambient light selected\n");
 }
