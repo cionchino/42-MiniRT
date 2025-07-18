@@ -99,7 +99,7 @@ t_plane *Plane(char **coordinate, t_data *data)
 	char	**matrix;
 
 	if (num_args(coordinate, 3) == FALSE)
-		return (data->errnmb = ECOORDI, NULL);
+		return (data->errnmb = EINVAFF, NULL);
 	plane = malloc(sizeof(t_plane));
 	if (plane == NULL)
 		return (data->errnmb = errno, NULL);

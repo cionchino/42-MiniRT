@@ -41,26 +41,18 @@ int	ft_handle_keys(int keysym, t_data *data)
 	return (EXIT_SUCCESS);
 }
 
-/* static void	object_translate(int keysym, t_data *data)
-{
-	t_vector3	camera_dir;
-
-
-	if (keysym == XK_w)
-} */
-
 static void	handle_rotations(int keysym, t_data *data)
 {
 	if (data->sel_obj == NULL)
 		camera_rotate(keysym, data);
-	//else
-	//	object_rotate(keysym, data);
+	else
+		object_rotate(keysym, data);
 }
 
 static void handle_translations(int keysym, t_data *data)
 {
 	if (data->sel_obj == NULL)
 		camera_translate(keysym, data);
-	//else
-	//	object_rotate(keysym, data);
+	else
+		object_translate(keysym, data);
 }

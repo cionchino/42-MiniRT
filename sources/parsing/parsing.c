@@ -10,18 +10,18 @@ static int	check_file_valid(char *file, t_data *data)
 	fd = open(file, O_RDONLY);
 	if (fd < 0 || !file)
 		return (data->errnmb = EINVALF, ft_err_pri(PROG_NAME, file, data, 0));
+	str = ft_strrchr(file, '.');
+	if (!str)
+		return (data->errnmb = EINVALF, ft_err_pri(PROG_NAME, file, data, 0));
+	else if (str[1] != 'r' || str[2] != 't' || str[3] != '\0')
+		return (data->errnmb = EINVALF, ft_err_pri(PROG_NAME, file, data, 0));
 	if (read(fd, str2, 1) <= 0)
 	{
 		data->errnmb = EEMPTYF;
 		return (close(fd), ft_err_pri(PROG_NAME, file, data, 0));
 	}
 	close(fd);
-	str = ft_strrchr(file, '.');
-	if (!str)
-		return (data->errnmb = EINVALF, ft_err_pri(PROG_NAME, file, data, 0));
-	if (str[0] == '.' && str[1] == 'r' && str[2] == 't' && str[3] == '\0')
-		return (SUCCESS);	
-	return (data->errnmb = EINVALF, ft_err_pri(PROG_NAME, file, data, 0));
+	return (SUCCESS);
 }
 
 int	check_num_args(int argc, t_data *data)

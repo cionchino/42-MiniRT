@@ -2,26 +2,26 @@
 
 static char *type_of_error(int ev)
 {
-	if (ev == 135)
+	if (ev == ECOLORS)
 		return ("Invalid color value");
-	else if (ev == 136)
+	else if (ev == EDIAMET)
 		return ("Invalid diameter value");
-	else if (ev == 137)
+	else if (ev == ECENTER)
 		return ("Invalid center coordinates");
-	else if (ev == 138)
+	else if (ev == ECOORDI)
 		return ("Invalid coordinates");
-	else if (ev == 139)
+	else if (ev == ENORMAL)
 		return ("Not normalized vector");
-	else if (ev == 140)
+	else if (ev == ENOTEXI)
 		return ("Non-existent type");
-	else if (ev == 141)
+	else if (ev == ERATIO)
 		return ("Invalid ratio value");
-	else if (ev == 142)
+	else if (ev == EFOV)
 		return ("Invalid field of view (FOV) value");
-	else if (ev == 143)
+	else if (ev == EBRIGHT)
 		return ("Invalid brightness value");
-	else if (ev == 144)
-		return ("to many/few arguments or general invalid file content");
+	else if (ev == EINVAFF)
+		return (EINVAFF_MSG);
 	else
 		return ("Unknown error");
 }
@@ -35,7 +35,7 @@ static char	*ft_strerror(int errnmb)
 	else if (errnmb == EINVALF)
 		return (EINVALF_MSG);
 	else if (errnmb >= 135 && errnmb <= 144)
-		return (EINVAFF_MSG);
+		return (GENERIC_MSG);
 	else
 		return (strerror(errnmb));
 }
@@ -50,8 +50,8 @@ int	ft_err_pri(char *func, char *s, t_data *data, int line)
 		ft_dprintf(STDERR_FILENO, "%s: %s\n", func, ft_strerror(ev));
 	else if (ev > 134 && ev < 145)
 	{
-		ft_dprintf(STDERR_FILENO, "%s: on line %d: %s\n",\
-		func, line, type_of_error(ev));
+		ft_dprintf(STDERR_FILENO, "%s: %s on line %d: %s\n",\
+		func, s, line, type_of_error(ev));
 		ev = 144;
 	}
 	else

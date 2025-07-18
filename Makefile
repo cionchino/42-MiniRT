@@ -6,7 +6,7 @@
 #    By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/02/17 09:59:56 by daromoli          #+#    #+#              #
-#    Updated: 2025/07/17 15:28:10 by daromoli         ###   ########.fr        #
+#    Updated: 2025/07/17 17:49:02 by daromoli         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -30,7 +30,9 @@ SOURCES =	sources/main.c							\
 			events_mouse.c							\
 			update_render.c							\
 			camera_rotation.c						\
-			camera_translation.c)					\
+			camera_translation.c					\
+			object_rotation.c						\
+			object_translation.c)					\
 			$(addprefix sources/colors/,			\
 			colors_management.c						\
 			colors_utils1.c							\
