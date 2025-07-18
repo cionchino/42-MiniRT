@@ -141,6 +141,7 @@ bool		hit_cylinder_basis(t_cylinder *cylinder, t_ray ray, t_hit *record);
 
 //
 //		MAIN
+t_scene *ft_copy_scene(t_scene *scene);
 
 //	Prototypes of functions in file main.c
 int			main(int argc, char **argv);

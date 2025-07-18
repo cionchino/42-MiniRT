@@ -38,6 +38,7 @@ t_data	*ft_init_data(int argc, char **argv)
 		ft_cleanup(data);
 		exit(exit_status);
 	}
+	data->scene_bck = ft_copy_scene(data->scene);
 	data->render = ft_init_rendering_options(data->scene);
 	if (data->render == NULL)
 		return (ft_cleanup(data), NULL);

@@ -64,12 +64,8 @@ static void sph(int keysim, t_object *sph)
 
 static t_color	return_palette(t_object *obj)
 {
-	static bool			is_default_full;
-	static t_color		default_color;
 	static t_o_palette	num;
 
-	if (is_default_full == FALSE)
-		default_color = get_color_from_object(obj, &is_default_full);
 	if ((++num) == STOP)
 		num = 0;
 	else if (num == RED)
@@ -88,5 +84,5 @@ static t_color	return_palette(t_object *obj)
 		return ((t_color) {0, 255, 182, 193});
 	else if (num == TEAL)
 		return ((t_color) {0, 0, 128, 128});
-	return default_color;
+	return (obj->def_color);
 }
