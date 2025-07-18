@@ -6,7 +6,7 @@
 #    By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/02/17 09:59:56 by daromoli          #+#    #+#              #
-#    Updated: 2025/07/18 10:47:22 by daromoli         ###   ########.fr        #
+#    Updated: 2025/07/18 11:22:53 by daromoli         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -50,7 +50,8 @@ SOURCES =	sources/main.c							\
 			hit_cylinder_wall.c						\
 			hit_cylinder_basis.c					\
 			lighting.c								\
-			object_utils.c)							\
+			object_utils.c							\
+			light_utils.c)							\
 			$(addprefix sources/parsing/,			\
 			ambient_light.c							\
 			camera.c								\

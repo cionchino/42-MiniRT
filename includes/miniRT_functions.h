@@ -113,6 +113,9 @@ t_color		calc_light(t_scene *scene, t_hit *hit, t_ray ray, t_object *hit_o);
 t_color		get_object_color(t_object *object);
 t_object	*find_hit_object(t_scene *scene, t_ray ray, t_hit *hit_record);
 
+//	Prototypes of functions in file light_utils.c
+t_ligth		*find_hit_light(t_scene *scene, t_ray ray, t_hit *record);
+
 //	Prototypes of functions in file hit_anything.c
 bool		hit_anything(t_scene *scene, t_ray ray, t_hit *record);
 void		copy_hit_record(t_hit *origin, t_hit *dest);
