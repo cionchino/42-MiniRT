@@ -72,26 +72,6 @@ static int fill_color(t_data *data, t_cylinder *cylinder, char **matrix)
 	return (TRUE);
 }
 
-static int check_value(char **matrix, int skip)
-{
-	double_t	x;
-	double_t	y;
-	double_t	z;
-	double_t	magnitude;
-
-	if(skip != SUCCESS)
-		return (FALSE);
-	x = ft_atof(matrix[0]);
-	y = ft_atof(matrix[1]);
-	z = ft_atof(matrix[2]);
-	
-	magnitude = sqrt(x * x + y * y + z * z);
-	
-	if (magnitude >= 0.99 && magnitude <= 1.01)
-		return (TRUE);
-	return (FALSE);
-}
-
 static void fill_normal(t_data *data, char **value, t_cylinder *cylinder)
 {
 	int i;
@@ -105,7 +85,7 @@ static void fill_normal(t_data *data, char **value, t_cylinder *cylinder)
 	}
 	if (i != 3)
 		data->errnmb = ENORMAL;
-	if (check_value(value, data->errnmb) == FALSE)
+	if (check_value_norm_to_one(value, data->errnmb) == FALSE)
 		data->errnmb = ENORMAL;
 	if (data->errnmb == ENORMAL)
 		return (free_matrix(value));
@@ -118,34 +98,30 @@ static void fill_normal(t_data *data, char **value, t_cylinder *cylinder)
 t_cylinder *Cylinder(char **coordinate, t_data *data)
 {
 	t_cylinder *cylinder;
-	char **matrix;
+	char **m;
 
 	if(num_args(coordinate, 5) == FALSE)
 		return (data->errnmb = EINVAFF, NULL);
 	cylinder = malloc(sizeof(t_cylinder));
 	if (cylinder == NULL)
 		return (data->errnmb = errno, NULL);
-	matrix = ft_split(coordinate[0], ',');
-	if (matrix == NULL)
+	m = ft_split(coordinate[0], ',');
+	if (m == NULL)
 		return (data->errnmb = errno, free(cylinder), NULL);
-	fill_cordinate(data, cylinder, matrix);
+	fill_cordinate(data, cylinder, m);
 	fill_val(data, coordinate[2], coordinate[3], cylinder);
 	if (data->errnmb != SUCCESS)
 		return (free(cylinder), NULL);
-	matrix = ft_split(coordinate[1], ',');
-	if (matrix == NULL)
+	m = ft_split(coordinate[1], ',');
+	if (m == NULL)
 		return (data->errnmb = errno, free(cylinder), NULL);
-	fill_normal(data, matrix, cylinder);
+	fill_normal(data, m, cylinder);
 	if (data->errnmb != SUCCESS)
 		return (free(cylinder), NULL);
-	matrix = ft_split(coordinate[4], ',');
-	if (matrix == NULL)
+	m = ft_split(coordinate[4], ',');
+	if (m == NULL)
 		return (data->errnmb = errno, free(cylinder), NULL);
-	if (fill_color(data, cylinder, matrix) == FALSE)
-	{
-		data->errnmb = ECOLORS;
-		return (free_matrix(matrix), free(cylinder), NULL);
-	}
-	free_matrix(matrix);
-	return (cylinder);
+	if (fill_color(data, cylinder, m) == FALSE)
+		return (data->errnmb = ECOLORS, free_matrix(m), free(cylinder), NULL);
+	return (free_matrix(m), cylinder);
 }

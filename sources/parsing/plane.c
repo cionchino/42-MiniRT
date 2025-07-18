@@ -22,7 +22,7 @@ static void fill_cordinate(t_data *data, t_plane *plane, char **matrix)
 }
 
 
-static int check_value(char **matrix, int skip)
+int check_value_norm_to_one(char **matrix, int skip)
 {
 	double_t	x;
 	double_t	y;
@@ -55,7 +55,7 @@ static void fill_normal(t_data *data, char **value, t_plane	*plane)
 	}
 	if (i != 3)
 		data->errnmb = ENORMAL;
-	if (check_value(value, data->errnmb) == FALSE)
+	if (check_value_norm_to_one(value, data->errnmb) == FALSE)
 		data->errnmb = ENORMAL;
 	if (data->errnmb == ENORMAL)
 		return (free_matrix(value));
@@ -96,33 +96,29 @@ static int fill_color(t_data *data, t_plane	*plane, char **matrix)
 t_plane *Plane(char **coordinate, t_data *data)
 {
 	t_plane	*plane;
-	char	**matrix;
+	char	**matr;
 
 	if (num_args(coordinate, 3) == FALSE)
 		return (data->errnmb = EINVAFF, NULL);
 	plane = malloc(sizeof(t_plane));
 	if (plane == NULL)
 		return (data->errnmb = errno, NULL);
-	matrix = ft_split(coordinate[0], ',');
-	if (matrix == NULL)
+	matr = ft_split(coordinate[0], ',');
+	if (matr == NULL)
 		return (free(plane), data->errnmb = errno, NULL);
-	fill_cordinate(data, plane, matrix);
+	fill_cordinate(data, plane, matr);
 	if (data->errnmb != SUCCESS)
 		return (free(plane), NULL);
-	matrix = ft_split(coordinate[1], ',');
-	if (matrix == NULL)
+	matr = ft_split(coordinate[1], ',');
+	if (matr == NULL)
 		return (free(plane), data->errnmb = errno, NULL);
-	fill_normal(data, matrix, plane);
+	fill_normal(data, matr, plane);
 	if (data->errnmb != SUCCESS)
 		return (free(plane), NULL);
-	matrix = ft_split(coordinate[2], ',');
-	if (matrix == NULL)
+	matr = ft_split(coordinate[2], ',');
+	if (matr == NULL)
 		return (free(plane), data->errnmb = errno, NULL);
-	if (fill_color(data, plane, matrix) == FALSE)
-	{
-		data->errnmb = ECOLORS;
-		return (free_matrix(matrix), free(plane), NULL);
-	}
-	free_matrix(matrix);
-	return (plane);
+	if (fill_color(data, plane, matr) == FALSE)
+		return (data->errnmb = ECOLORS, free_matrix(matr), free(plane), NULL);
+	return (free_matrix(matr), plane);
 }

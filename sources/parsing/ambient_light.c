@@ -44,21 +44,12 @@ t_ambient *ambient_light(char **coordinate, t_data *data)
 		return (data->errnmb = EINVAFF, NULL);
 	ambient = malloc(sizeof(t_ambient));
 	if(ambient == NULL)
-	{
-		data->errnmb= errno;
-		return (NULL);
-	}	
+		return (data->errnmb= errno, NULL);	
 	if( fill_ratio(coordinate[0]) == FALSE )
-	{
-		data->errnmb = ERATIO;
-		return (free(ambient), NULL);
-	}
+		return (data->errnmb = ERATIO, free(ambient), NULL);
 	color = ft_split(coordinate[1], ',');
 	if(color == NULL)
-	{
-		data->errnmb= errno;
-		return (free(ambient), NULL);
-	}
+		return (data->errnmb= errno, free(ambient), NULL);
 	if (fill_color(color, ambient) == FALSE)
 	{
 		data->errnmb = ECOLORS;
