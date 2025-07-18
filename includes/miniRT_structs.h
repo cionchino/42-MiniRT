@@ -110,6 +110,7 @@ struct s_object
 {
 	t_obj_type	type;
 	t_obj_union	*object;
+	t_color		def_color;
 };
 
 //	Scene struct
@@ -127,6 +128,7 @@ struct s_data
 {
 	t_mlx		*mlx;
 	t_scene		*scene;
+	t_scene		*scene_bck;
 	t_render	*render;
 	t_object	*sel_obj;
 	t_chan		errnmb;
