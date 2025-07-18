@@ -25,6 +25,7 @@ int ft_is_num_sign(char *num, int skip);
 int num_args(char **args, int num);
 int	ft_err_pri(char *func, char *s, t_data *data, int line);
 int check_file(char *file, t_data *data);
+int check_value_norm_to_one(char **matrix, int skip);
 
 
 /*--------------------------------*/

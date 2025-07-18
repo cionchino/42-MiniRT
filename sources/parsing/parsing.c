@@ -56,6 +56,7 @@ int	parse_scene(int argc, char **argv, t_data *data)
 		|| data->scene->camera == NULL)
 		{
 			data->errnmb = EINVAFF;
+			ft_err_pri(PROG_NAME, NULL, data, 0);
 			return(data->errnmb);
 		}
 	return(SUCCESS);

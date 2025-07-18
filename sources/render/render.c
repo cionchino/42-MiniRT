@@ -1,8 +1,8 @@
 
 #include <miniRT.h>
 
-static int		ft_ray_color(t_ray ray, t_scene *scene);
-static int		ft_calc_pixel(int x, int y, t_data *data);
+static int	ft_ray_color(t_ray ray, t_scene *scene);
+static int	ft_calc_pixel(int x, int y, t_data *data);
 
 void	ft_render(t_data *data)
 {
@@ -24,7 +24,7 @@ void	ft_render(t_data *data)
 		data->mlx->img.image, 0, 0);
 }
 
-static int		ft_calc_pixel(int x, int y, t_data *data)
+static int	ft_calc_pixel(int x, int y, t_data *data)
 {
 	t_ray		ray;
 	t_point3	pixel_center;
@@ -34,52 +34,43 @@ static int		ft_calc_pixel(int x, int y, t_data *data)
 	tmp = v3_sum(v3_scalar_prod(x, data->render->viewport->pixel_delta_u), \
 		v3_scalar_prod(y, data->render->viewport->pixel_delta_v));
 	pixel_center = v3_sum(data->render->viewport->pixel_00_location, tmp);
-	ray_dir	= v3_diff(pixel_center, data->render->camera->lookfrom);
+	ray_dir = v3_diff(pixel_center, data->render->camera->lookfrom);
 	ray = ray_init(data->render->camera->lookfrom, ray_dir);
 	return (ft_ray_color(ray, data->scene));
 }
 
-
-static int		ft_ray_color(t_ray ray, t_scene *scene)
+/*
+*/
+static int	ft_ray_color(t_ray ray, t_scene *scene)
 {
 	t_color		color;
-	t_hit		record;
+	t_hit		o_record;
+	t_hit		l_record;
 	t_object	*hit_object;
+	t_ligth		*hit_light;
 
-	// Trova l'oggetto più vicino colpito dal raggio
-	hit_object = find_hit_object(scene, ray, &record);
-	if (hit_object != NULL && record.full == TRUE)
-		color = calc_light(scene, &record, ray, hit_object);
+	hit_object = find_hit_object(scene, ray, &o_record);
+	hit_light = find_hit_light(scene, ray, &l_record);
+	if (hit_object != NULL && hit_light != NULL)
+		null_farthest(&hit_object, &hit_light, l_record, o_record);
+	if (hit_object != NULL && o_record.full == TRUE)
+		color = calc_light(scene, &o_record, ray, hit_object);
+	else if (hit_light != NULL && l_record.full == TRUE)
+		color = hit_light->color;
 	else
 	{
 		color.red = 16;
 		color.green = 16;
 		color.blue = 16;
 	}
-	return (ft_create_trgb(color.transparency, color.red, 
+	return (ft_create_trgb(color.transparency, color.red, \
 		color.green, color.blue));
 }
 
-
-/* static int		ft_ray_color(t_ray ray, t_scene *scene)
+void	null_farthest(t_object **o, t_ligth **l, t_hit l_rec, t_hit o_rec)
 {
-	t_color		color;
-	t_hit		record;
-
-	record.full = FALSE;
-	// DA CAMBIARE PER FARE L'EFFETTIVO RAY TRACING
-	color.transparency = 0;
-	if (hit_anything(scene, ray, &record) == TRUE)
-	{
-		color.red = (t_chan) (127.5 * (record.normal.x + 1.0));
-		color.green = (t_chan) (127.5 * (record.normal.y + 1.0));
-		color.blue = (t_chan) (127.5 * (record.normal.z + 1.0));
-	}
+	if (o_rec.t < l_rec.t)
+		*l = NULL;
 	else
-	{
-		color.red = scene->ambient->color.red * scene->ambient->ratio;
-		color.green = scene->ambient->color.green * scene->ambient->ratio;
-		color.blue = scene->ambient->color.blue * scene->ambient->ratio;
-	}
-	return (ft_create_trgb(0, color.red, color.green, color.blue));
-} */
+		*o = NULL;
+}

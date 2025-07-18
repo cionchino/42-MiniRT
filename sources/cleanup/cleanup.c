@@ -20,7 +20,8 @@ void	ft_cleanup(void *p)
 	data = (t_data *) p;
 	ft_clean_mlx(data->mlx);
 	ft_clean_scene(data->scene, data->scene->num_objects);
-	ft_clean_scene(data->scene_bck, data->scene_bck->num_objects);
+	if(data->scene_bck != NULL)
+		ft_clean_scene(data->scene_bck, data->scene_bck->num_objects);
 	ft_clean_render(data->render);
 	free(data);
 }

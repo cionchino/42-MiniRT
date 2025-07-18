@@ -25,6 +25,8 @@ t_data	*ft_init_data(int argc, char **argv)
 		return (ft_malloc_error(NULL, NULL), NULL);
 	data->errnmb = SUCCESS;
 	data->sel_obj = NULL;
+	data->sel_light = NULL;
+	data->sel_amb = FALSE;
 	data->render = NULL;
 	data->scene = NULL;
 	data->mlx = NULL;
@@ -37,8 +39,6 @@ t_data	*ft_init_data(int argc, char **argv)
 		exit(exit_status);
 	}
 	data->scene_bck = ft_copy_scene(data->scene);
-	if(data->scene_bck == NULL)
-		return (ft_cleanup(data), NULL);
 	data->render = ft_init_rendering_options(data->scene);
 	if (data->render == NULL)
 		return (ft_cleanup(data), NULL);

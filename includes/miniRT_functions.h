@@ -37,7 +37,7 @@ t_point3	ray_param_point(t_ray ray, double_t t);
 t_ray		ray_init(t_point3 origin, t_vector3 dir);
 
 //
-//		MLX
+//		COLORS
 
 //	Prototypes of functions in file colors_management.c
 void		ft_pixel_put(t_image *img, int x, int y, int color);
@@ -54,13 +54,25 @@ int			ft_get_blue(int trgb);
 t_color		color_multiply(t_color c1, t_color c2);
 t_color		color_add(t_color c1, t_color c2);
 t_color		color_scale(t_color color, double_t scale);
-t_color		get_color_from_object(t_object *obj, bool *deh);
+
+//	Prototypes of functions in file colors_palettes.c
+t_color		return_palette_object(t_object *obj);
+t_color		return_palette_light(t_ligth *light);
+t_color		return_palette_ambient(t_ambient *amb);
+
+//
+//		MLX
 
 //	Prototypes of functions in file events_keyboard.c
 int			ft_handle_keys(int keysym, t_data *data);
 
 //	Prototypes of functions in file events_mouse.c
 int			ft_handle_mouse(int button, int x, int y, t_data *data);
+
+//	Prototypes of functions in file select_objs_lights.c
+void		set_selected(int x, int y, t_data *data);
+void		unset_selected(t_data *data);
+void		set_ambient_selected(t_data *data);
 
 //	Prototypes of functions in file update_render.c
 void		ft_update_rendering_options(t_render *render, t_scene *scene);
@@ -73,14 +85,19 @@ void		camera_rotate(int keysym, t_data *data);
 //	Prototypes of functions in file camera_translation.c
 void		camera_translate(int keysym, t_data *data);
 
-//	Prototypes of functions in file change_value.c
-void 		change_obj(t_data *data, int keysym);
+//	Prototypes of functions in file change_obj_properties.c
+void 		object_change(int keysym, t_data *data);
+
+//	Prototypes of functions in file change_light_properties.c
+void		light_change(int keysym, t_data *data);
+void		ambient_change(int keysym, t_data *data);
 
 //	Prototypes of functions in file object_rotation.c
-void	object_rotate(int keysym, t_data *data);
+void		object_rotate(int keysym, t_data *data);
 
 //	Prototypes of functions in file object_translation.c
 void		object_translate(int keysym, t_data *data);
+void		light_translate(int keysym, t_data *data);
 
 //
 //		INIT
@@ -105,6 +122,7 @@ t_scene		*ft_init_scene(void);
 
 //	Prototypes of functions in file render.c
 void		ft_render(t_data *data);
+void		null_farthest(t_object **o, t_ligth **l, t_hit l_rec, t_hit o_rec);
 
 //	Prototypes of functions in file lighting.c
 t_color		calc_light(t_scene *scene, t_hit *hit, t_ray ray, t_object *hit_o);
@@ -112,6 +130,9 @@ t_color		calc_light(t_scene *scene, t_hit *hit, t_ray ray, t_object *hit_o);
 //	Prototypes of functions in file object_utils.c
 t_color		get_object_color(t_object *object);
 t_object	*find_hit_object(t_scene *scene, t_ray ray, t_hit *hit_record);
+
+//	Prototypes of functions in file light_utils.c
+t_ligth		*find_hit_light(t_scene *scene, t_ray ray, t_hit *record);
 
 //	Prototypes of functions in file hit_anything.c
 bool		hit_anything(t_scene *scene, t_ray ray, t_hit *record);

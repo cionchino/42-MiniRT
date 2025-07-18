@@ -76,3 +76,29 @@ static void	cylinder_translate(int keysym, t_cam_sett *set, t_cylinder *cy)
 	printf("New cylinder Coordinates:\n\t%-6.4f %-6.4f %-6.4f\n", \
 		cy->center.x, cy->center.y, cy->center.z);
 }
+
+void	light_translate(int keysym, t_data *data)
+{
+	t_ligth		*light;
+	t_cam_sett	*set;
+
+	set = data->render->camera;
+	light = data->sel_light;
+	if (light == NULL)
+		return ;
+	if (keysym == XK_w)
+		light->point = v3_sum(light->point, v3_opposite(set->w));
+	else if (keysym == XK_a)
+		light->point = v3_sum(light->point, v3_opposite(set->u));
+	else if (keysym == XK_s)
+		light->point = v3_sum(light->point, set->w);
+	else if (keysym == XK_d)
+		light->point = v3_sum(light->point, set->u);
+	else if (keysym == XK_Shift_L)
+		light->point = v3_sum(light->point, v3_opposite(set->v));
+	else if (keysym == XK_space)
+		light->point = v3_sum(light->point, set->v);
+	printf("New light Coordinates:\n\t%-6.4f %-6.4f %-6.4f\n", \
+		light->point.x, light->point.y, light->point.z);
+	ft_render(data);
+}

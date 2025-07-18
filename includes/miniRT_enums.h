@@ -12,19 +12,39 @@ enum e_obj_type
 };
 
 //		Objects' color palette
-typedef enum e_palette	t_palette;
-enum e_palette
+typedef enum e_o_palette	t_o_palette;
+enum e_o_palette
 {
-	DEFAULT,
-	RED,
-	BLUE,
-	GREEN,
-	YELLOW,
-	PURPLE,
-	ORANGE,
-	PINK,
-	TEAL,
-	STOP,
+	O_DEFAULT,
+	O_RED,
+	O_BLUE,
+	O_GREEN,
+	O_YELLOW,
+	O_PURPLE,
+	O_ORANGE,
+	O_PINK,
+	O_TEAL,
+	O_CYAN,
+	O_MAGENTA,
+	O_STOP,
+};
+
+//		Objects' color palette
+typedef enum e_l_palette	t_l_palette;
+enum e_l_palette
+{
+	L_DEFAULT,
+	L_RED,
+	L_BLUE,
+	L_GREEN,
+	L_WHITE,
+	L_WARM_WHITE,
+	L_COOL_WHITE,
+	L_PURPLE,
+	L_ORANGE,
+	L_CYAN,
+	L_MAGENTA,
+	L_STOP,
 };
 
 #endif
