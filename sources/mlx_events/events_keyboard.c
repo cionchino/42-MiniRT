@@ -51,8 +51,10 @@ static void	handle_rotations(int keysym, t_data *data)
 
 static void handle_translations(int keysym, t_data *data)
 {
-	if (data->sel_obj == NULL)
+	if (data->sel_obj == NULL && data->sel_light == NULL)
 		camera_translate(keysym, data);
-	else
+	else if (data->sel_obj != NULL && data->sel_light == NULL)
 		object_translate(keysym, data);
+	else
+		light_translate(keysym, data);
 }

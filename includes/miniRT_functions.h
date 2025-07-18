@@ -37,7 +37,7 @@ t_point3	ray_param_point(t_ray ray, double_t t);
 t_ray		ray_init(t_point3 origin, t_vector3 dir);
 
 //
-//		MLX
+//		COLORS
 
 //	Prototypes of functions in file colors_management.c
 void		ft_pixel_put(t_image *img, int x, int y, int color);
@@ -55,6 +55,9 @@ t_color		color_multiply(t_color c1, t_color c2);
 t_color		color_add(t_color c1, t_color c2);
 t_color		color_scale(t_color color, double_t scale);
 t_color		get_color_from_object(t_object *obj, bool *deh);
+
+//
+//		MLX
 
 //	Prototypes of functions in file events_keyboard.c
 int			ft_handle_keys(int keysym, t_data *data);
@@ -81,10 +84,11 @@ void		camera_translate(int keysym, t_data *data);
 void 		change_obj(t_data *data, int keysym);
 
 //	Prototypes of functions in file object_rotation.c
-void	object_rotate(int keysym, t_data *data);
+void		object_rotate(int keysym, t_data *data);
 
 //	Prototypes of functions in file object_translation.c
 void		object_translate(int keysym, t_data *data);
+void		light_translate(int keysym, t_data *data);
 
 //
 //		INIT
