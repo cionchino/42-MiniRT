@@ -18,6 +18,7 @@ void free_ambient(t_ambient **ambient)
 
 void free_ligths(t_ligth **ligths)
 {
+
 	if (*ligths == NULL)
 		return ;
 	free(*ligths);

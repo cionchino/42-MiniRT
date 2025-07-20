@@ -2,13 +2,20 @@
 
 static void copy_light(t_scene original, t_scene *copy)
 {
-	copy->ligths = malloc(sizeof(t_ligth));
+	unsigned int i;
+
+	i = 0;
+	copy->ligths = malloc(sizeof(t_ligth) * original.num_lights);
 	if (copy->ligths == NULL)
 		return;
-	copy->ligths->color = original.ligths->color;
-	copy->ligths->def_color = original.ligths->def_color;
-	copy->ligths->point = original.ligths->point;
-	copy->ligths->ratio = original.ligths->ratio;
+	while (i < original.num_lights)
+	{
+		copy->ligths[i].color = original.ligths[i].color;
+		copy->ligths[i].def_color = original.ligths[i].def_color;
+		copy->ligths[i].point = original.ligths[i].point;
+		copy->ligths[i].ratio = original.ligths[i].ratio;
+		i ++;
+	}
 	copy->num_lights = original.num_lights;
 }
 static void copy_ambient_light(t_scene original, t_scene *copy)
