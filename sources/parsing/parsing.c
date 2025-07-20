@@ -41,6 +41,7 @@ int	parse_scene(int argc, char **argv, t_data *data)
 		data->errnmb = errno;
 		return (ft_print_error(PROG_NAME, "malloc", data->errnmb));
 	}
+	data->scene->num_lights = 0;
 	data->scene->ambient = NULL;
 	data->scene->ligths = NULL;
 	data->scene->camera = NULL;
@@ -56,8 +57,7 @@ int	parse_scene(int argc, char **argv, t_data *data)
 		|| data->scene->camera == NULL)
 		{
 			data->errnmb = EINVAFF;
-			ft_err_pri(PROG_NAME, NULL, data, 0);
-			return(data->errnmb);
+			return(ft_err_pri(PROG_NAME, NULL, data, 0));
 		}
 	return(SUCCESS);
 }

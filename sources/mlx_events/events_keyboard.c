@@ -77,10 +77,12 @@ static void	handle_change_properties(int keysym, t_data *data)
 		light_change(keysym, data);
 	else if (data->sel_amb == TRUE)
 		ambient_change(keysym, data);
+//	ft_update_rendering_options(data->render, data->scene);
 }
 
 static void	handle_scene_reset(t_data *data)
 {
+	unset_selected(data);
 	ft_clean_scene(data->scene, data->scene->num_objects);
 	data->scene = ft_copy_scene(data->scene_bck);
 	if (data->scene == NULL)

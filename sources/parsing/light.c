@@ -66,7 +66,7 @@ t_ligth *Light(char **coordinate, t_data *data)
 	t_ligth *light;
 	char **matrix;
 
-	if (num_args(coordinate, 3) == FALSE || data->scene->ligths != NULL)
+	if (num_args(coordinate, 3) == FALSE)
 		return (data->errnmb = EINVAFF, NULL);
 	light = malloc(sizeof(t_ligth));
 	if (light == NULL)
@@ -89,7 +89,6 @@ t_ligth *Light(char **coordinate, t_data *data)
 	fill_ratio(data, light, coordinate[1]);
 	if(data->errnmb != SUCCESS)
 		return (free(light), NULL);
-	data->scene->num_lights = 1;
 	light->def_color = light->color;
 	return (light);
 }

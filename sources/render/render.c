@@ -59,6 +59,7 @@ static int	ft_ray_color(t_ray ray, t_scene *scene)
 		color = hit_light->color;
 	else
 	{
+		color.transparency = 0;
 		color.red = 16;
 		color.green = 16;
 		color.blue = 16;

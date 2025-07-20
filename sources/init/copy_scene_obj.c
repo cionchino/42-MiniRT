@@ -64,6 +64,8 @@ static void* copy_plane(t_scene *ori, t_scene *copy, int pos)
 
 static int add_obj(t_scene *ori, t_scene *copy, int pos)
 {	
+	if (ori->objects[pos].object == NULL)
+		return (2);
 	if(ori->objects[pos].type == SPHERE)
 	{
 		copy_sphere(ori, copy, pos);
@@ -90,15 +92,13 @@ void copy_obj(t_scene original, t_scene *copy)
 	unsigned int i;
 
 	i = 0;
-	copy->objects= malloc(sizeof(t_object)* original.num_objects);
+	copy->objects= malloc(sizeof(t_object ) * original.num_objects);
 	if(copy->objects == NULL)
 		return;
 	while(i < original.num_objects)
 	{
 		if( add_obj(&original, copy, i) == 4)
 			return;
-		copy->objects[i].def_color = original.objects[i].def_color;
-		copy->objects[i].type = original.objects[i].type;
 		i++;
 	}
 	copy->num_objects = i;
