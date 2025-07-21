@@ -39,6 +39,7 @@ static int check_value(char **matrix, int skip)
 		return (TRUE);
 	return (FALSE);
 }
+
 static void fill_div(t_data *data, t_camera *camera, char **matrix)
 {
 	int i;
@@ -66,6 +67,7 @@ static void fill_div(t_data *data, t_camera *camera, char **matrix)
 	camera->dir.z = ft_atof(matrix[2]);
 	free_matrix(matrix);
 }
+
 static void fill_fov(t_data *data, t_camera *camera, char *value)
 {
 	if (ft_is_num_sign(value, TRUE) == FALSE || \

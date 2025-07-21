@@ -2,6 +2,8 @@
 #include <miniRT.h>
 
 static void	handle_rotations(int keysym, t_data *data);
+static void	handle_translations(int keysym, t_data *data);
+static void	handle_scene_reset(t_data *data);
 static void handle_translations(int keysym, t_data *data);
 static void	handle_change_properties(int keysym, t_data *data);
 
@@ -29,11 +31,13 @@ int	ft_handle_keys(int keysym, t_data *data)
 	if (keysym == XK_Escape)
 		ft_handle_close(data);
 	else if (keysym == XK_Up || keysym == XK_Down || \
-			keysym == XK_Left || keysym == XK_Right)
+				keysym == XK_Left || keysym == XK_Right)
 		handle_rotations(keysym, data);
 	else if (keysym == XK_w || keysym == XK_a || keysym == XK_s || \
-			keysym == XK_d || keysym == XK_Shift_L || keysym == XK_space)
+				keysym == XK_d || keysym == XK_Shift_L || keysym == XK_space)
 		handle_translations(keysym, data);
+	else if (keysym == XK_BackSpace)
+		handle_scene_reset(data);
 	else if(keysym == XK_1 || keysym == XK_2 || \
 			keysym == XK_3 || keysym == XK_4 || keysym == XK_c)
 		handle_change_properties(keysym, data);
@@ -52,7 +56,7 @@ static void	handle_rotations(int keysym, t_data *data)
 		object_rotate(keysym, data);
 }
 
-static void handle_translations(int keysym, t_data *data)
+static void	handle_translations(int keysym, t_data *data)
 {
 	if (data->sel_obj == NULL && data->sel_light == NULL)
 		camera_translate(keysym, data);
@@ -73,4 +77,16 @@ static void	handle_change_properties(int keysym, t_data *data)
 		light_change(keysym, data);
 	else if (data->sel_amb == TRUE)
 		ambient_change(keysym, data);
+//	ft_update_rendering_options(data->render, data->scene);
+}
+
+static void	handle_scene_reset(t_data *data)
+{
+	unset_selected(data);
+	ft_clean_scene(data->scene, data->scene->num_objects);
+	data->scene = ft_copy_scene(data->scene_bck);
+	if (data->scene == NULL)
+		return (ft_cleanup(data), exit(errno));
+	ft_update_rendering_options(data->render, data->scene);
+	ft_render(data);
 }

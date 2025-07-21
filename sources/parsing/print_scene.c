@@ -44,9 +44,9 @@ static void print_ambient(t_ambient *ambient)
 	printf("\n");
 }
 
-static void print_lights(t_ligth *lights)
+static void print_lights(t_ligth *lights, unsigned int num_lights)
 {
-	int i;
+	unsigned int i;
 
 	printf("\n=== LIGHTS ===\n");
 	if (lights == NULL)
@@ -54,13 +54,12 @@ static void print_lights(t_ligth *lights)
 		printf("  No lights defined\n");
 		return;
 	}
+	
+	printf("  Total lights: %u\n", num_lights);
 	i = 0;
-	// Simple iteration - adjust based on your light storage method
-	while (i < 1) // Assuming max 10 lights, adjust as needed
+	while (i < num_lights)
 	{
-		if (lights[i].ratio == 0.0) // Simple check for uninitialized light
-			break;
-		printf("  Light %d:\n", i + 1);
+		printf("  Light %u:\n", i + 1);
 		printf("    Position: ");
 		print_point3(lights[i].point);
 		printf("\n    Brightness ratio: %.2f\n", lights[i].ratio);
@@ -69,7 +68,7 @@ static void print_lights(t_ligth *lights)
 		printf("\n");
 		i++;
 	}
-	if (i == 0)
+	if (num_lights == 0)
 		printf("  No lights found\n");
 }
 
@@ -125,7 +124,7 @@ static void print_objects(t_object *objects, unsigned int num_objects)
 		printf("\n  Object %u - ", i + 1);
 		if (objects[i].object == NULL)
 		{
-			printf("ERROR: Object data is NULL\n");
+			printf("ERROR: Object union pointer is NULL\n");
 			i++;
 			continue;
 		}
@@ -133,17 +132,26 @@ static void print_objects(t_object *objects, unsigned int num_objects)
 		if (objects[i].type == SPHERE)
 		{
 			printf("SPHERE:\n");
-			print_sphere(objects[i].object->sphere);
+			if (objects[i].object->sphere == NULL)
+				printf("    ERROR: Sphere pointer is NULL\n");
+			else
+				print_sphere(objects[i].object->sphere);
 		}
 		else if (objects[i].type == PLANE)
 		{
 			printf("PLANE:\n");
-			print_plane(objects[i].object->plane);
+			if (objects[i].object->plane == NULL)
+				printf("    ERROR: Plane pointer is NULL\n");
+			else
+				print_plane(objects[i].object->plane);
 		}
 		else if (objects[i].type == CYLINDER)
 		{
 			printf("CYLINDER:\n");
-			print_cylinder(objects[i].object->cylinder);
+			if (objects[i].object->cylinder == NULL)
+				printf("    ERROR: Cylinder pointer is NULL\n");
+			else
+				print_cylinder(objects[i].object->cylinder);
 		}
 		else
 		{
@@ -168,7 +176,7 @@ void print_scene_summary(t_scene *scene)
 	
 	print_camera(scene->camera);
 	print_ambient(scene->ambient);
-	print_lights(scene->ligths);
+	print_lights(scene->ligths, scene->num_lights);
 	print_objects(scene->objects, scene->num_objects);
 	
 	printf("\n=====================================\n");
@@ -197,6 +205,11 @@ void print_scene_debug(t_data *data)
 	if (data->scene != NULL)
 	{
 		printf("Number of objects: %u\n", data->scene->num_objects);
+		printf("Number of lights: %u\n", data->scene->num_lights);
+		printf("Lights pointer: %p\n", (void*)data->scene->ligths);
+		printf("Objects pointer: %p\n", (void*)data->scene->objects);
+		printf("Camera pointer: %p\n", (void*)data->scene->camera);
+		printf("Ambient pointer: %p\n", (void*)data->scene->ambient);
 		print_scene_summary(data->scene);
 	}
 	else
