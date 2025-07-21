@@ -6,7 +6,7 @@
 #    By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/02/17 09:59:56 by daromoli          #+#    #+#              #
-#    Updated: 2025/07/18 15:00:37 by daromoli         ###   ########.fr        #
+#    Updated: 2025/07/21 14:15:51 by daromoli         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -22,8 +22,6 @@ SOURCES =	sources/main.c							\
 			expand_clean.c)							\
 			$(addprefix sources/errors/,			\
 			error_management.c)						\
-			$(addprefix sources/math_utils/,		\
-			rays.c)									\
 			$(addprefix sources/mlx_events/,		\
 			change_obj_properties.c					\
 			change_light_properties.c				\
@@ -48,6 +46,7 @@ SOURCES =	sources/main.c							\
 			init_scene.c)							\
 			$(addprefix sources/render/,			\
 			render.c								\
+			rays.c									\
 			hit_anything.c							\
 			hit_sphere.c							\
 			hit_plane.c								\

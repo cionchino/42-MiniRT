@@ -1,10 +1,21 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   hit_cylinder.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/21 14:16:40 by daromoli          #+#    #+#             */
+/*   Updated: 2025/07/21 14:17:28 by daromoli         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include <miniRT.h>
 
 /*
 
 */
-bool hit_cylinder(t_cylinder *cylinder, t_ray ray, t_hit *record)
+bool	hit_cylinder(t_cylinder *cylinder, t_ray ray, t_hit *record)
 {
 	t_hit	wall_rec;
 	t_hit	base_rec;

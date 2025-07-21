@@ -1,3 +1,14 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   object_utils.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/21 14:17:04 by daromoli          #+#    #+#             */
+/*   Updated: 2025/07/21 14:19:23 by daromoli         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include <miniRT.h>
 
@@ -15,7 +26,7 @@ t_color	get_object_color(t_object *object)
 	else if (object->type == PLANE)
 		return (object->object->plane->color);
 	else if (object->type == CYLINDER)
-		return (object->object->cylinder->color); 
+		return (object->object->cylinder->color);
 	return ((t_color){0, 255, 255, 255});
 }
 
@@ -46,7 +57,7 @@ t_object	*find_hit_object(t_scene *scene, t_ray ray, t_hit *record)
 	return (closest_object);
 }
 
-static t_object *single_obj(t_scene *scene, t_ray ray, t_hit *record, t_uint i)
+static t_object	*single_obj(t_scene *scene, t_ray ray, t_hit *record, t_uint i)
 {
 	t_object	*hit_object;
 	t_hit		tmp_record;
