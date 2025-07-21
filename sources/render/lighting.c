@@ -155,7 +155,7 @@ static bool is_in_shadow(t_scene *scene, t_lighting l, t_hit *hit)
 
 	shadow_ray.dir = l.l_dir;
 	shadow_ray.origin = v3_sum(hit->point, \
-		v3_scalar_prod(SHADOW_BIAS, shadow_ray.dir));
+		v3_scalar_prod(SHADOW_BIAS, hit->normal));
 	shadow_hit.full = FALSE;
 	if (hit_anything(scene, shadow_ray, &shadow_hit) == TRUE)
 	{
