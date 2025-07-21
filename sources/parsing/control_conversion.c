@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 16:05:40 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/21 16:05:40 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/21 16:52:42 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ int	ft_is_double(char *num)
 		return (3214);
 	while (num[i])
 	{
-		if (ft_isdigit(num[i]) == '.')
+		if (num[i] == '.')
 			num_point++;
 		if (num_point > 1)
 			return (FALSE);

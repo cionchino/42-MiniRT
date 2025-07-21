@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 16:06:16 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/21 16:06:17 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/21 16:57:04 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ t_ligth	*add_light(t_ligth *light, t_data *data)
 
 	i = 0;
 	if (light == NULL)
-		return (NULL);
+		return (free_ligths(&data->scene->ligths), NULL);
 	if (data->scene->ligths == NULL)
 		return (data->scene->num_lights++, light);
 	tmp = malloc(sizeof(t_ligth) * ((data->scene->num_lights) + 1));
@@ -47,6 +47,6 @@ t_ligth	*add_light(t_ligth *light, t_data *data)
 	}
 	copy_va(tmp, light, i, FALSE);
 	free(light);
-	free(data->scene->ligths);
+	free_ligths(&data->scene->ligths);
 	return (tmp);
 }

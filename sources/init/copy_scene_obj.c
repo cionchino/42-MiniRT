@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 14:26:36 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/21 15:18:22 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/21 16:27:40 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ static int	copy_cylinder(t_scene *ori, t_scene *copy, int pos)
 		return (ft_malloc_error(NULL, NULL), FAIL);
 	copy->objects[pos].object->cylinder = malloc(sizeof(t_cylinder));
 	if (copy->objects[pos].object->cylinder == NULL)
-		return (ft_malloc_error(NULL, NULL), FAIL);
+		return (ft_malloc_error(copy->objects[pos].object, free), FAIL);
 	copy->objects[pos].object->cylinder->center = \
 		ori->objects[pos].object->cylinder->center;
 	copy->objects[pos].object->cylinder->axis = \
@@ -42,7 +42,7 @@ static int	copy_sphere(t_scene *ori, t_scene *copy, int pos)
 		return (ft_malloc_error(NULL, NULL), FAIL);
 	copy->objects[pos].object->sphere = malloc(sizeof(t_sphere));
 	if (copy->objects[pos].object->sphere == NULL)
-		return (ft_malloc_error(NULL, NULL), FAIL);
+		return (ft_malloc_error(copy->objects[pos].object, free), FAIL);
 	copy->objects[pos].object->sphere->center = \
 		ori->objects[pos].object->sphere->center;
 	copy->objects[pos].object->sphere->diameter = \
@@ -61,7 +61,7 @@ static int	copy_plane(t_scene *ori, t_scene *copy, int pos)
 		return (ft_malloc_error(NULL, NULL), FAIL);
 	copy->objects[pos].object->plane = malloc(sizeof(t_plane));
 	if (copy->objects[pos].object->plane == NULL)
-		return (ft_malloc_error(NULL, NULL), FAIL);
+		return (ft_malloc_error(copy->objects[pos].object, free), FAIL);
 	copy->objects[pos].object->plane->point = \
 		ori->objects[pos].object->plane->point;
 	copy->objects[pos].object->plane->normal = \

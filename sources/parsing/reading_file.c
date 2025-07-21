@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 16:06:20 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/21 16:06:21 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/21 16:38:09 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,23 +18,23 @@ static int	check_format_app(char **matrix, t_data *data)
 	{
 		data->scene->ligths = add_light(light(&matrix[1], data), data);
 		if (data->scene->ligths == NULL)
-			return (free_matrix(matrix), data->errnmb);
+			return (data->errnmb);
 	}
 	else if (ft_strncmp(matrix[0], "sp", ft_strlen(matrix[0])) == 0)
 	{
 		if (add_object(sphere(&matrix[1], data), data, SPHERE) != SUCCESS)
-			return (free_matrix(matrix), data->errnmb);
+			return (data->errnmb);
 	}
 	else if (ft_strncmp(matrix[0], "pl", ft_strlen(matrix[0])) == 0)
 	{
 		if (add_object(plane(&matrix[1], data, NULL), data, PLANE) != SUCCESS)
-			return (free_matrix(matrix), data->errnmb);
+			return (data->errnmb);
 	}
 	else if (ft_strncmp(matrix[0], "cy", ft_strlen(matrix[0])) == 0)
 	{
 		if (add_object(cylinder(&matrix[1], data, \
 			NULL, NULL), data, CYLINDER) != SUCCESS)
-			return (free_matrix(matrix), data->errnmb);
+			return (data->errnmb);
 	}
 	else
 		data->errnmb = ENOTEXI;
@@ -44,21 +44,26 @@ static int	check_format_app(char **matrix, t_data *data)
 static int	check_format(char *line, t_data *data)
 {
 	char	**matrix;
+	void	*tmp;
 
 	matrix = ft_split_alt(line, " \t\r\v\f");
 	if (matrix == NULL)
 		return (errno);
 	if (ft_strncmp(matrix[0], "A", ft_strlen(matrix[0])) == 0)
 	{
-		data->scene->ambient = ambient_light(&matrix[1], data);
-		if (data->scene->ambient == NULL)
-			return (free_matrix(matrix), data->errnmb);
+		tmp = (void *) ambient_light(&matrix[1], data);
+		if (tmp == NULL)
+			return (free_ambient(&data->scene->ambient), \
+				free_matrix(matrix), data->errnmb);
+		data->scene->ambient = (t_ambient *) tmp;
 	}
 	else if (ft_strncmp(matrix[0], "C", ft_strlen(matrix[0])) == 0)
 	{
-		data->scene->camera = camera(&matrix[1], data);
-		if (data->scene->camera == NULL)
-			return (free_matrix(matrix), data->errnmb);
+		tmp = (void *) camera(&matrix[1], data);
+		if (tmp == NULL)
+			return (free_camera(&data->scene->camera), \
+				free_matrix(matrix), data->errnmb);
+		data->scene->camera = (t_camera *) tmp;
 	}
 	else
 		check_format_app(matrix, data);

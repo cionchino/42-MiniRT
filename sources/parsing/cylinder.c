@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 16:05:46 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/21 16:05:47 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/21 16:44:06 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,20 +39,20 @@ static void	fill_val(t_data *data, char *value, char *va, t_cylinder *cylinder)
 	if (ft_is_num_sign(value, TRUE) == FALSE || ft_is_double(value) == FALSE)
 		data->errnmb = EDIAMET;
 	if (data->errnmb == EDIAMET)
-		return (free(cylinder));
+		return ;
 	if (ft_atof(value) <= 0)
 	{
 		data->errnmb = EDIAMET;
-		return (free(cylinder));
+		return ;
 	}
 	if (ft_is_num_sign(va, TRUE) == FALSE || ft_is_double(va) == FALSE)
 		data->errnmb = EDIAMET;
 	if (data->errnmb == EDIAMET)
-		return (free(cylinder));
+		return ;
 	if (ft_atof(va) <= 0)
 	{
 		data->errnmb = EDIAMET;
-		return (free(cylinder));
+		return ;
 	}
 	cylinder->diameter = ft_atof(value);
 	cylinder->height = ft_atof(va);

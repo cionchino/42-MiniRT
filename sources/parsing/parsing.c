@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 16:06:01 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/21 16:06:01 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/21 16:11:01 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,8 +37,10 @@ static int	check_file_valid(char *file, t_data *data)
 
 int	check_num_args(int argc, t_data *data)
 {
-	if (argc != 2)
+	if (argc < 2)
 		data->errnmb = E2SMALL;
+	else if (argc > 2)
+		data->errnmb = E2BIG;
 	if (data->errnmb != SUCCESS)
 		ft_print_error(PROG_NAME, NULL, data->errnmb);
 	return (data->errnmb);
