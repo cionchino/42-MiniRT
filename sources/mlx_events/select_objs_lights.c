@@ -1,3 +1,14 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   select_objs_lights.c                               :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/21 14:05:54 by daromoli          #+#    #+#             */
+/*   Updated: 2025/07/21 14:14:20 by daromoli         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include <miniRT.h>
 
@@ -14,13 +25,13 @@ void	set_selected(int x, int y, t_data *data)
 	data->sel_amb = FALSE;
 	tmp = v3_sum(v3_scalar_prod(x, data->render->viewport->pixel_delta_u), \
 		v3_scalar_prod(y, data->render->viewport->pixel_delta_v));
-	ray_dir	= v3_diff(v3_sum(data->render->viewport->pixel_00_location, tmp), \
+	ray_dir = v3_diff(v3_sum(data->render->viewport->pixel_00_location, tmp), \
 		data->render->camera->lookfrom);
 	ray = ray_init(data->render->camera->lookfrom, ray_dir);
 	data->sel_obj = find_hit_object(data->scene, ray, &o_rec);
 	data->sel_light = find_hit_light(data->scene, ray, &l_rec);
 	if (data->sel_obj != NULL && data->sel_light != NULL)
-		null_farthest(&data->sel_obj, &data->sel_light, l_rec, o_rec);	
+		null_farthest(&data->sel_obj, &data->sel_light, l_rec, o_rec);
 	if (data->sel_obj != NULL && o_rec.full == TRUE)
 		print_selected_object(data);
 	else if (data->sel_light != NULL && l_rec.full == TRUE)

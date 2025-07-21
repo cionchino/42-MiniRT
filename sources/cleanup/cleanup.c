@@ -1,3 +1,14 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   cleanup.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/21 14:00:13 by daromoli          #+#    #+#             */
+/*   Updated: 2025/07/21 15:34:24 by daromoli         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include <miniRT.h>
 
@@ -20,7 +31,7 @@ void	ft_cleanup(void *p)
 	data = (t_data *) p;
 	ft_clean_mlx(data->mlx);
 	ft_clean_scene(data->scene, data->scene->num_objects);
-	if(data->scene_bck != NULL)
+	if (data->scene_bck != NULL)
 		ft_clean_scene(data->scene_bck, data->scene_bck->num_objects);
 	ft_clean_render(data->render);
 	free(data);
@@ -94,6 +105,7 @@ ADD DESCRIPTION
 void	ft_clean_render(void *p)
 {
 	t_render	*render;
+
 	if (p == NULL)
 		return ;
 	render = (t_render *) p;

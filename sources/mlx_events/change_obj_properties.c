@@ -1,24 +1,36 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   change_obj_properties.c                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/21 14:05:36 by daromoli          #+#    #+#             */
+/*   Updated: 2025/07/21 14:12:06 by daromoli         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include <miniRT.h>
 
-static void 	cyl(int keysym, t_object *cyl);
-static void 	pla(int keysym, t_object *pla);
-static void 	sph(int keysym, t_object *sph);
-static void		print_info(int keysym, t_obj_type t, double_t v, t_color c);
+static void	cyl(int keysym, t_object *cyl);
+static void	pla(int keysym, t_object *pla);
+static void	sph(int keysym, t_object *sph);
+static void	print_info(int keysym, t_obj_type t, double_t v, t_color c);
 
-void object_change(int keysym, t_data *data)
+void	object_change(int keysym, t_data *data)
 {
-	if(data->sel_obj == NULL)
-		return;
-	if(data->sel_obj->type == CYLINDER)
+	if (data->sel_obj == NULL)
+		return ;
+	if (data->sel_obj->type == CYLINDER)
 		cyl(keysym, data->sel_obj);
-	else if(data->sel_obj->type == PLANE)
+	else if (data->sel_obj->type == PLANE)
 		pla(keysym, data->sel_obj);
-	else if(data->sel_obj->type == SPHERE)
+	else if (data->sel_obj->type == SPHERE)
 		sph(keysym, data->sel_obj);
 	ft_render(data);
 }
 
-static void cyl(int keysym, t_object *cyl)
+static void	cyl(int keysym, t_object *cyl)
 {
 	if (keysym == XK_1)
 		cyl->object->cylinder->diameter += 1.0;
@@ -46,14 +58,14 @@ static void cyl(int keysym, t_object *cyl)
 			cyl->object->cylinder->color);
 }
 
-static void pla(int keysym, t_object *pla)
+static void	pla(int keysym, t_object *pla)
 {
 	if (keysym == XK_c)
 		pla->object->plane->color = return_palette_object(pla);
 	print_info(keysym, PLANE, 0, pla->object->plane->color);
 }
 
-static void sph(int keysym, t_object *sph)
+static void	sph(int keysym, t_object *sph)
 {
 	if (keysym == XK_1)
 		sph->object->sphere->diameter += 1.0;

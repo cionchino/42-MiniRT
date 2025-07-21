@@ -1,8 +1,19 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   hit_plane.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/21 14:16:44 by daromoli          #+#    #+#             */
+/*   Updated: 2025/07/21 14:17:50 by daromoli         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include <miniRT.h>
 
 static void	set_record_zero(t_hit *record, t_ray ray, t_vector3 n);
-static void set_record(t_hit *record, t_ray ray, t_vector3 n, double_t t);
+static void	set_record(t_hit *record, t_ray ray, t_vector3 n, double_t t);
 
 /*
 
@@ -31,7 +42,7 @@ bool	hit_plane(t_point3 q, t_vector3 n, t_ray ray, t_hit *record)
 	{
 		if (ft_are_double_equal(v3_dot_prod(n, qo), 0.0, EPSILON9) == TRUE)
 			return (set_record_zero(record, ray, n), TRUE);
-		return(FALSE);
+		return (FALSE);
 	}
 	t = v3_dot_prod(n, qo) / nxdir;
 	if (hit_acceptable_range(t) == FALSE)
@@ -51,7 +62,7 @@ static void	set_record_zero(t_hit *record, t_ray ray, t_vector3 n)
 	record->front_face = TRUE;
 }
 
-static void set_record(t_hit *record, t_ray ray, t_vector3 n, double_t t)
+static void	set_record(t_hit *record, t_ray ray, t_vector3 n, double_t t)
 {
 	if (record == NULL)
 		return ;

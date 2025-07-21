@@ -1,9 +1,20 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   lighting.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/21 14:16:58 by daromoli          #+#    #+#             */
+/*   Updated: 2025/07/21 14:18:52 by daromoli         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include <miniRT.h>
 
 // Evita self-shadowing
 #define SHADOW_BIAS 0.001
-#define	KD			1.0
+#define KD			1.0
 #define KS			0.8
 #define N_SPECULAR	32.0
 
@@ -33,7 +44,7 @@ t_color	calc_light(t_scene *scene, t_hit *hit, t_ray ray, t_object *hit_o)
 	t_color		color;
 	t_uint		i;
 	t_lighting	l;
-	t_color 	obj_color;
+	t_color		obj_color;
 
 	obj_color = get_object_color(hit_o);
 	color = (t_color){0, 0, 0, 0};
@@ -94,7 +105,7 @@ static t_color	calc_diffuse_light(t_lighting l, t_hit *hit, t_color obj_color)
 
 	dot_prod = v3_dot_prod(hit->normal, l.l_dir);
 	if (dot_prod < 0.0)
-		return ((t_color) {0, 0, 0, 0});
+		return ((t_color){0, 0, 0, 0});
 	attenuation = 1.0 / (1.0 + CLAD * l.l_dist + CQAD * l.l_dist * l.l_dist);
 	intensity = l.light->ratio * attenuation * dot_prod;
 	color.red = (t_chan) fmin(255.0, KD * obj_color.red * \
@@ -117,12 +128,12 @@ static t_color	calc_spec_light(t_lighting l, t_hit *h, double_t n, t_color oc)
 
 	tmp = v3_dot_prod(l.l_dir, h->normal);
 	if (tmp < 0.0)
-		return ((t_color) {0, 0, 0, 0});
+		return ((t_color){0, 0, 0, 0});
 	refl = v3_diff(v3_scalar_prod(2.0 * tmp, h->normal), l.l_dir);
 	attenuation = 1.0 / (1.0 + CLAS * l.l_dist + CQAS * l.l_dist * l.l_dist);
 	tmp = v3_dot_prod(refl, l.c_dir);
 	if (tmp < 0.0)
-		return ((t_color) {0, 0, 0, 0});
+		return ((t_color){0, 0, 0, 0});
 	intensity = l.light->ratio * attenuation * \
 		pow(tmp, n);
 	color.red = (t_chan) fmin(255.0, KS * oc.red * \
@@ -148,7 +159,7 @@ due to precision issues between floating point numbers.
 If you want to see the self-shadowing with your own eyes, just set the macro
 SHADOW_BIAS at the beginning of this file to 0.
 */
-static bool is_in_shadow(t_scene *scene, t_lighting l, t_hit *hit)
+static bool	is_in_shadow(t_scene *scene, t_lighting l, t_hit *hit)
 {
 	t_ray		shadow_ray;
 	t_hit		shadow_hit;

@@ -1,6 +1,18 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   expand_clean.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/21 14:00:28 by daromoli          #+#    #+#             */
+/*   Updated: 2025/07/21 14:01:44 by daromoli         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include <miniRT.h>
 
-void free_camera(t_camera **camera)
+void	free_camera(t_camera **camera)
 {
 	if (*camera == NULL)
 		return ;
@@ -8,7 +20,7 @@ void free_camera(t_camera **camera)
 	*camera = NULL;
 }
 
-void free_ambient(t_ambient **ambient)
+void	free_ambient(t_ambient **ambient)
 {
 	if (*ambient == NULL)
 		return ;
@@ -16,29 +28,28 @@ void free_ambient(t_ambient **ambient)
 	*ambient = NULL;
 }
 
-void free_ligths(t_ligth **ligths)
+void	free_ligths(t_ligth **ligths)
 {
-
 	if (*ligths == NULL)
 		return ;
 	free(*ligths);
 	*ligths = NULL;
 }
 
-void free_objects(t_object *object, unsigned int num)
+void	free_objects(t_object *object, unsigned int num)
 {
-	unsigned int i;
+	unsigned int	i;
 
 	if (object == NULL)
-		return;
+		return ;
 	i = 0;
-	while(i < num)
+	while (i < num)
 	{
-		if(object[i].type == SPHERE)
+		if (object[i].type == SPHERE)
 			free(object[i].object->sphere);
-		if(object[i].type == CYLINDER)
+		if (object[i].type == CYLINDER)
 			free(object[i].object->cylinder);
-		if(object[i].type == PLANE)
+		if (object[i].type == PLANE)
 			free(object[i].object->plane);
 		free(object[i].object);
 		i++;

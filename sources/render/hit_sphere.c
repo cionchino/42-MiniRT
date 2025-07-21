@@ -1,3 +1,14 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   hit_sphere.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/21 14:16:50 by daromoli          #+#    #+#             */
+/*   Updated: 2025/07/21 14:18:08 by daromoli         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include <miniRT.h>
 
@@ -44,7 +55,7 @@ bool	hit_sphere(t_point3	center, double_t r, t_ray ray, t_hit *record)
 	a = v3_module2(ray.dir);
 	h = v3_dot_prod(ray.dir, oc);
 	delta = (h * h) - (a * (v3_module2(oc) - (r * r)));
-	if (delta < 0)	
+	if (delta < 0)
 		return (FALSE);
 	root = (h - sqrt(delta)) / a;
 	if (hit_acceptable_range(root) == FALSE)

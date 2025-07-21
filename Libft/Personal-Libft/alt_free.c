@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/02 15:29:40 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/02 15:34:23 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/21 13:56:49 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ None.
 void	free_char_matrix2(void *p)
 {
 	size_t	i;
-	char 	**matrix;
+	char	**matrix;
 
 	if (p == NULL)
 		return ;
@@ -52,7 +52,7 @@ void	free_char_matrix3(void *p)
 {
 	size_t	i;
 	size_t	j;
-	char 	***matrix;
+	char	***matrix;
 
 	if (p == NULL)
 		return ;

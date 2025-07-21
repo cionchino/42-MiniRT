@@ -1,3 +1,14 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   camera_rotation.c                                  :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/21 14:05:25 by daromoli          #+#    #+#             */
+/*   Updated: 2025/07/21 14:13:19 by daromoli         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include <miniRT.h>
 
@@ -68,11 +79,11 @@ static void	ft_update_not_360(t_data *data, int keysym)
 	if (keysym == XK_Down && cam->dir.y > -0.99)
 		cam->dir = v3_rotate_around_axis(cam->dir, set->u, -M_PI / 36.0);
 	else if (keysym == XK_Down)
-		cam->dir = (t_vector3) {0, -1, 0};
+		cam->dir = (t_vector3){0, -1, 0};
 	else if (keysym == XK_Up && cam->dir.y < 0.99)
 		cam->dir = v3_rotate_around_axis(cam->dir, set->u, M_PI / 36.0);
 	else if (keysym == XK_Up)
-		cam->dir = (t_vector3) {0, 1, 0};
+		cam->dir = (t_vector3){0, 1, 0};
 	ft_update_camera_rotation(data, keysym);
 }
 
@@ -85,10 +96,10 @@ static void	ft_update_normal_rot(t_data *data, int keysym)
 	set = data->render->camera;
 	if (keysym == XK_Left)
 		cam->dir = v3_rotate_around_axis(cam->dir, \
-			(t_vector3) {0, 1, 0}, M_PI / 36.0);
+			(t_vector3){0, 1, 0}, M_PI / 36.0);
 	else if (keysym == XK_Right)
 		cam->dir = v3_rotate_around_axis(cam->dir, \
-			(t_vector3) {0, 1, 0}, -M_PI / 36.0);
+			(t_vector3){0, 1, 0}, -M_PI / 36.0);
 	else if (keysym == XK_Up)
 		cam->dir = v3_rotate_around_axis(cam->dir, set->u, M_PI / 36.0);
 	else if (keysym == XK_Down)

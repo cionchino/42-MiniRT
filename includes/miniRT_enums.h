@@ -1,9 +1,20 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   miniRT_enums.h                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/21 13:49:40 by daromoli          #+#    #+#             */
+/*   Updated: 2025/07/21 13:51:36 by daromoli         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #ifndef MINIRT_ENUMS_H
 # define MINIRT_ENUMS_H
 
 //		Objects types
-typedef enum e_obj_type	t_obj_type;
+typedef enum e_obj_type		t_obj_type;
 enum e_obj_type
 {
 	SPHERE,
