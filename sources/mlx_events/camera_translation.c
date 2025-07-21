@@ -1,7 +1,18 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   camera_translation.c                               :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/21 14:05:29 by daromoli          #+#    #+#             */
+/*   Updated: 2025/07/21 14:13:32 by daromoli         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include <miniRT.h>
 
-static void ft_update_camera_translation(t_data *data);
+static void	ft_update_camera_translation(t_data *data);
 
 void	camera_translate(int keysym, t_data *data)
 {
@@ -28,7 +39,7 @@ void	camera_translate(int keysym, t_data *data)
 	ft_render(data);
 }
 
-static void ft_update_camera_translation(t_data *data)
+static void	ft_update_camera_translation(t_data *data)
 {
 	t_camera	*parsed;
 	t_cam_sett	*camera;

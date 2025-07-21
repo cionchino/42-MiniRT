@@ -1,10 +1,21 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   events_keyboard.c                                  :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/21 14:05:39 by daromoli          #+#    #+#             */
+/*   Updated: 2025/07/21 14:13:47 by daromoli         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include <miniRT.h>
 
 static void	handle_rotations(int keysym, t_data *data);
 static void	handle_translations(int keysym, t_data *data);
 static void	handle_scene_reset(t_data *data);
-static void handle_translations(int keysym, t_data *data);
+static void	handle_translations(int keysym, t_data *data);
 static void	handle_change_properties(int keysym, t_data *data);
 
 /*
@@ -38,7 +49,7 @@ int	ft_handle_keys(int keysym, t_data *data)
 		handle_translations(keysym, data);
 	else if (keysym == XK_BackSpace)
 		handle_scene_reset(data);
-	else if(keysym == XK_1 || keysym == XK_2 || \
+	else if (keysym == XK_1 || keysym == XK_2 || \
 			keysym == XK_3 || keysym == XK_4 || keysym == XK_c)
 		handle_change_properties(keysym, data);
 	else if (keysym == XK_l)
@@ -77,7 +88,6 @@ static void	handle_change_properties(int keysym, t_data *data)
 		light_change(keysym, data);
 	else if (data->sel_amb == TRUE)
 		ambient_change(keysym, data);
-//	ft_update_rendering_options(data->render, data->scene);
 }
 
 static void	handle_scene_reset(t_data *data)
