@@ -46,12 +46,12 @@ static void	fill_val(t_data *data, char *value, char *va, t_cylinder *cylinder)
 		return ;
 	}
 	if (ft_is_num_sign(va, TRUE) == FALSE || ft_is_double(va) == FALSE)
-		data->errnmb = EDIAMET;
-	if (data->errnmb == EDIAMET)
+		data->errnmb = EHIGHT;
+	if (data->errnmb == EHIGHT)
 		return ;
 	if (ft_atof(va) <= 0)
 	{
-		data->errnmb = EDIAMET;
+		data->errnmb = EHIGHT;
 		return ;
 	}
 	cylinder->diameter = ft_atof(value);

@@ -30,6 +30,8 @@
 # define EFOV			142		/*	Invalid FOV					*/
 # define EBRIGHT		143		/*	Invalid brightness			*/
 # define EINVAFF		144		/*	Invalid content of the file	*/
+# define EHIGHT			145		/*	Invalid hight				*/
+
 
 # define EMACROS		192		/*	Error in macro settings		*/
 

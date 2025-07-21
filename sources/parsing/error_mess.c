@@ -32,6 +32,8 @@ static char	*type_of_error(int ev)
 		return ("Invalid field of view (FOV) value");
 	else if (ev == EBRIGHT)
 		return ("Invalid brightness value");
+	else if (ev == EHIGHT)
+		return ("Invalid height value");
 	else if (ev == EINVAFF)
 		return (EINVAFF_MSG);
 	else
@@ -46,7 +48,7 @@ static char	*ft_strerror(int errnmb)
 		return (EEMPTYF_MSG);
 	else if (errnmb == EINVALF)
 		return (EINVALF_MSG);
-	else if (errnmb >= 135 && errnmb <= 144)
+	else if (errnmb >= 135 && errnmb <= 145)
 		return (GENERIC_MSG);
 	else
 		return (strerror(errnmb));
@@ -60,7 +62,7 @@ int	ft_err_pri(char *func, char *s, t_data *data, int line)
 	ft_dprintf(STDERR_FILENO, "Error\n");
 	if (s == NULL)
 		ft_dprintf(STDERR_FILENO, "%s: %s\n", func, ft_strerror(ev));
-	else if (ev > 134 && ev < 145)
+	else if (ev > 134 && ev < 146)
 	{
 		ft_dprintf(STDERR_FILENO, "%s: %s on line %d: %s\n", func, s, line, \
 		type_of_error(ev));
