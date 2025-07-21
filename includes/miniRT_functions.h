@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   miniRT_functions.h                                 :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/21 13:50:04 by daromoli          #+#    #+#             */
+/*   Updated: 2025/07/21 13:53:56 by daromoli         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef MINIRT_FUNCTIONS_H
 # define MINIRT_FUNCTIONS_H
 
@@ -17,10 +29,10 @@ void		ft_clean_render(void *p);
 int			ft_handle_close(t_data *data);
 
 //	Prototypes of functions in file expand_clean.c
-void 		free_camera(t_camera **camera);
-void 		free_ambient(t_ambient **ambient);
-void 		free_ligths(t_ligth **ligth);
-void 		free_objects(t_object *object, unsigned int i);
+void		free_camera(t_camera **camera);
+void		free_ambient(t_ambient **ambient);
+void		free_ligths(t_ligth **ligth);
+void		free_objects(t_object *object, unsigned int i);
 
 //
 //		ERRORS
@@ -86,7 +98,7 @@ void		camera_rotate(int keysym, t_data *data);
 void		camera_translate(int keysym, t_data *data);
 
 //	Prototypes of functions in file change_obj_properties.c
-void 		object_change(int keysym, t_data *data);
+void		object_change(int keysym, t_data *data);
 
 //	Prototypes of functions in file change_light_properties.c
 void		light_change(int keysym, t_data *data);
@@ -111,6 +123,12 @@ t_render	*ft_init_rendering_options(t_scene *scene);
 
 //	Prototypes of functions in file init_scene.c
 t_scene		*ft_init_scene(void);
+
+//	Prototypes of functions in file copy_scene.c
+t_scene		*ft_copy_scene(t_scene *scene);
+
+//	Prototypes of functions in file init_scene_obj.c
+void		copy_obj(t_scene original, t_scene *copy);
 
 //
 //		PARSING
@@ -150,9 +168,6 @@ bool		hit_cylinder_basis(t_cylinder *cylinder, t_ray ray, t_hit *record);
 
 //
 //		MAIN
-t_scene *ft_copy_scene(t_scene *scene);
-void copy_obj(t_scene original, t_scene *copy);
-
 
 //	Prototypes of functions in file main.c
 int			main(int argc, char **argv);
