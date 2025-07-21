@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 16:05:50 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/21 18:11:44 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/21 18:23:53 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ static char	*type_of_error(int ev)
 	else if (ev == ECOORDI)
 		return ("Invalid coordinates");
 	else if (ev == ENORMAL)
-		return ("Not normalized vector");
+		return ("Invalid or not normalized vector");
 	else if (ev == ENOTEXI)
 		return ("Non-existent type");
 	else if (ev == ERATIO)
