@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 16:05:46 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/21 17:59:38 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/21 22:10:28 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,7 +112,7 @@ static void	fill_normal(t_data *data, char **value, t_cylinder *cylinder)
 t_cylinder	*cylinder(char **coordinate, t_data *data, char	**m, t_cylinder	*cy)
 {
 	if (num_args(coordinate, 5) == FALSE)
-		return (data->errnmb = EINVAFF, NULL);
+		return (data->errnmb = ENUMARG, NULL);
 	cy = malloc(sizeof(t_cylinder));
 	if (cy == NULL)
 		return (data->errnmb = errno, NULL);

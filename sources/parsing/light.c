@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 16:05:55 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/21 18:18:43 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/21 22:22:47 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,7 @@ t_light	*light(char **coordinate, t_data *data)
 	char	**matrix;
 
 	if (num_args(coordinate, 3) == FALSE)
-		return (data->errnmb = EINVAFF, NULL);
+		return (data->errnmb = ENUMARG, NULL);
 	light = malloc(sizeof(t_light));
 	if (light == NULL)
 		return (data->errnmb = errno, NULL);

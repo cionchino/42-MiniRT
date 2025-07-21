@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 16:05:34 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/21 16:05:34 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/21 21:59:57 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,8 +98,10 @@ t_camera	*camera(char **coordinate, t_data *data)
 	t_camera	*camera;
 	char		**matrix;
 
-	if (num_args(coordinate, 3) == FALSE || data->scene->camera != NULL)
-		return (data->errnmb = EINVAFF, NULL);
+	if (num_args(coordinate, 3) == FALSE)
+		return (data->errnmb = ENUMARG, NULL);
+	else if (data->scene->camera != NULL)
+		return (data->errnmb = EALRCAM, NULL);
 	camera = malloc(sizeof(t_camera));
 	if (camera == NULL)
 		return (data->errnmb = errno, NULL);

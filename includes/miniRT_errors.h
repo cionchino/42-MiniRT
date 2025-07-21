@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 13:49:52 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/21 18:02:56 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/21 22:22:25 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,9 @@
 # define EBRIGHT		143		/*	Invalid brightness					*/
 # define EINVAFF		144		/*	Invalid content of the file			*/
 # define EHEIGHT		145		/*	Invalid height						*/
+# define ENUMARG		146		/*	Incorrect number of arguments		*/
+# define EALRAMB		147		/*	Ambient light already present		*/
+# define EALRCAM		148		/*	Camera already present				*/
 
 # define EMACROS		192		/*	Error in macro settings				*/
 # define ENOAMB			193		/*	No ambient light in the input file	*/
@@ -41,8 +44,11 @@
 # define E2SMALL_MSG	"Argument list too short"
 # define EEMPTYF_MSG	"Input file is empty"
 # define EINVALF_MSG	"Invalid input file"
-# define EINVAFF_MSG	"Too many or not enough arguments / \
-General invalid line content"
+# define EINVAFF_MSG	"Invalid content of the file"
+
+# define ENUMARG_MSG	"Incorrect number of arguments"
+# define EALRAMB_MSG	"Ambient light already present"
+# define EALRCAM_MSG	"Camera already present"
 # define GENERIC_MSG	"Invalid content of the file"
 # define EMACROS_MSG	"Error in macro settings"
 

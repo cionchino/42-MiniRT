@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 16:05:50 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/21 18:23:53 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/21 21:58:53 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,8 +36,9 @@ static char	*type_of_error(int ev)
 		return ("Invalid height value");
 	else if (ev == EINVAFF)
 		return (EINVAFF_MSG);
-	else
-		return ("Unknown error");
+	else if (ev == ENUMARG)
+		return (ENUMARG_MSG);
+	return (GENERIC_MSG);
 }
 
 static char	*ft_strerror(int errnmb)
@@ -54,8 +55,12 @@ static char	*ft_strerror(int errnmb)
 		return (ENOCAM_MSG);
 	else if (errnmb == ENOLIT)
 		return (ENOLIT_MSG);
-	else if (errnmb >= 135 && errnmb <= 145)
-		return (GENERIC_MSG);
+	else if (errnmb >= 135 && errnmb <= 146)
+		return (type_of_error(errnmb));
+	else if (errnmb == EALRAMB)
+		return (EALRAMB_MSG);
+	else if (errnmb == EALRCAM)
+		return (EALRCAM_MSG);
 	else
 		return (strerror(errnmb));
 }
@@ -68,11 +73,11 @@ int	ft_err_pri(char *func, char *s, t_data *data, int line)
 	ft_dprintf(STDERR_FILENO, "Error\n");
 	if (s == NULL)
 		ft_dprintf(STDERR_FILENO, "%s: %s\n", func, ft_strerror(ev));
-	else if (ev > 134 && ev < 146)
+	else if (ev >= 135 && ev <= 148)
 	{
 		ft_dprintf(STDERR_FILENO, "%s: %s on line %d: %s\n", func, s, line, \
-		type_of_error(ev));
-		ev = 144;
+			ft_strerror(ev));
+		ev = EINVAFF;
 	}
 	else
 		ft_dprintf(STDERR_FILENO, "%s: %s: %s\n", func, s, ft_strerror(ev));

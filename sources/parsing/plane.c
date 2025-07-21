@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 16:06:05 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/21 16:06:06 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/21 22:11:01 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,7 +108,7 @@ t_plane	*plane(char **coordinate, t_data *data, char **matr)
 	t_plane	*plane;
 
 	if (num_args(coordinate, 3) == FALSE)
-		return (data->errnmb = EINVAFF, NULL);
+		return (data->errnmb = ENUMARG, NULL);
 	plane = malloc(sizeof(t_plane));
 	if (plane == NULL)
 		return (data->errnmb = errno, NULL);

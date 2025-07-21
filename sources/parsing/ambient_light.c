@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 16:05:22 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/21 16:05:23 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/21 21:53:21 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,8 +51,10 @@ t_ambient	*ambient_light(char **coordinate, t_data *data)
 	t_ambient	*ambient;
 	char		**color;
 
-	if (num_args(coordinate, 2) == FALSE || data->scene->ambient != NULL)
-		return (data->errnmb = EINVAFF, NULL);
+	if (num_args(coordinate, 2) == FALSE)
+		return (data->errnmb = ENUMARG, NULL);
+	else if (data->scene->ambient != NULL)
+		return (data->errnmb = EALRAMB, NULL);
 	ambient = malloc(sizeof(t_ambient));
 	if (ambient == NULL)
 		return (data->errnmb = errno, NULL);

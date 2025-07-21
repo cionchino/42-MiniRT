@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 16:06:26 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/21 16:06:26 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/21 22:11:15 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,7 +86,7 @@ t_sphere	*sphere(char **coordinate, t_data *data)
 	char		**matrix;
 
 	if (num_args(coordinate, 3) == FALSE)
-		return (data->errnmb = EINVAFF, NULL);
+		return (data->errnmb = ENUMARG, NULL);
 	sphere = malloc(sizeof(t_sphere));
 	if (sphere == NULL)
 		return (data->errnmb = errno, NULL);
