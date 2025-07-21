@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 16:05:46 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/21 16:44:06 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/21 17:59:38 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,12 +46,12 @@ static void	fill_val(t_data *data, char *value, char *va, t_cylinder *cylinder)
 		return ;
 	}
 	if (ft_is_num_sign(va, TRUE) == FALSE || ft_is_double(va) == FALSE)
-		data->errnmb = EHIGHT;
-	if (data->errnmb == EHIGHT)
+		data->errnmb = EHEIGHT;
+	if (data->errnmb == EHEIGHT)
 		return ;
 	if (ft_atof(va) <= 0)
 	{
-		data->errnmb = EHIGHT;
+		data->errnmb = EHEIGHT;
 		return ;
 	}
 	cylinder->diameter = ft_atof(value);

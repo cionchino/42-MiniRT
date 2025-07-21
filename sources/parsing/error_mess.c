@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 16:05:50 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/21 16:05:51 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/21 18:11:44 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ static char	*type_of_error(int ev)
 		return ("Invalid field of view (FOV) value");
 	else if (ev == EBRIGHT)
 		return ("Invalid brightness value");
-	else if (ev == EHIGHT)
+	else if (ev == EHEIGHT)
 		return ("Invalid height value");
 	else if (ev == EINVAFF)
 		return (EINVAFF_MSG);
@@ -48,6 +48,12 @@ static char	*ft_strerror(int errnmb)
 		return (EEMPTYF_MSG);
 	else if (errnmb == EINVALF)
 		return (EINVALF_MSG);
+	else if (errnmb == ENOAMB)
+		return (ENOAMB_MSG);
+	else if (errnmb == ENOCAM)
+		return (ENOCAM_MSG);
+	else if (errnmb == ENOLIT)
+		return (ENOLIT_MSG);
 	else if (errnmb >= 135 && errnmb <= 145)
 		return (GENERIC_MSG);
 	else
