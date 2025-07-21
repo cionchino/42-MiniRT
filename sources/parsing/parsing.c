@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 16:06:01 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/21 18:12:49 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/21 18:18:43 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ int	parse_scene(int argc, char **argv, t_data *data)
 		return (data->errnmb);
 	if (data->scene->ambient == NULL)
 		return (data->errnmb = ENOAMB, ft_err_pri(PROG_NAME, argv[1], data, 0));
-	else if (data->scene->ligths == NULL)
+	else if (data->scene->lights == NULL)
 		return (data->errnmb = ENOLIT, ft_err_pri(PROG_NAME, argv[1], data, 0));
 	else if (data->scene->camera == NULL)
 		return (data->errnmb = ENOCAM, ft_err_pri(PROG_NAME, argv[1], data, 0));
@@ -75,7 +75,7 @@ static void	set_all_nill(t_scene *scene)
 		return ;
 	scene->num_lights = 0;
 	scene->ambient = NULL;
-	scene->ligths = NULL;
+	scene->lights = NULL;
 	scene->camera = NULL;
 	scene->objects = NULL;
 	scene->num_objects = 0;

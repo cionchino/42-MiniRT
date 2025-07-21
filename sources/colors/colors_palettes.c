@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 14:02:35 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/21 14:03:19 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/21 18:18:43 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ t_color	return_palette_object(t_object *obj)
 	return (obj->def_color);
 }
 
-t_color	return_palette_light(t_ligth *light)
+t_color	return_palette_light(t_light *light)
 {
 	static t_l_palette	num;
 

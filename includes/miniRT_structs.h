@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 13:50:26 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/21 13:50:26 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/21 18:18:44 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ typedef unsigned char		t_chan;
 typedef struct s_scene		t_scene;
 typedef struct s_camera		t_camera;
 typedef struct s_ambient	t_ambient;
-typedef struct s_ligth		t_ligth;
+typedef struct s_light		t_light;
 typedef union u_obj_union	t_obj_union;
 typedef struct s_object		t_object;
 typedef struct s_sphere		t_sphere;
@@ -67,7 +67,7 @@ struct s_camera
 	double_t	fov;
 };
 
-//	Ambient ligth struct
+//	Ambient light struct
 struct s_ambient
 {
 	double_t	ratio;
@@ -75,8 +75,8 @@ struct s_ambient
 	t_color		def_color;
 };
 
-//	Ligth struct
-struct s_ligth
+//	light struct
+struct s_light
 {
 	t_point3	point;
 	double_t	ratio;
@@ -131,7 +131,7 @@ struct s_scene
 {
 	t_camera	*camera;
 	t_ambient	*ambient;
-	t_ligth		*ligths;
+	t_light		*lights;
 	t_uint		num_lights;
 	t_object	*objects;
 	t_uint		num_objects;
@@ -144,7 +144,7 @@ struct s_data
 	t_scene		*scene_bck;
 	t_render	*render;
 	t_object	*sel_obj;
-	t_ligth		*sel_light;
+	t_light		*sel_light;
 	bool		sel_amb;
 	t_chan		errnmb;
 };
@@ -157,7 +157,7 @@ c_dir:	direction from the hit point to the camera
 */
 struct s_lighting
 {
-	t_ligth		*light;
+	t_light		*light;
 	t_vector3	l_dir;
 	double_t	l_dist;
 	t_vector3	c_dir;

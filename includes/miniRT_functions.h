@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 13:50:04 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/21 15:05:36 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/21 18:18:44 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ int			ft_handle_close(t_data *data);
 //	Prototypes of functions in file expand_clean.c
 void		free_camera(t_camera **camera);
 void		free_ambient(t_ambient **ambient);
-void		free_ligths(t_ligth **ligth);
+void		free_lights(t_light **light);
 void		free_objects(t_object *object, unsigned int i);
 
 //
@@ -69,7 +69,7 @@ t_color		color_scale(t_color color, double_t scale);
 
 //	Prototypes of functions in file colors_palettes.c
 t_color		return_palette_object(t_object *obj);
-t_color		return_palette_light(t_ligth *light);
+t_color		return_palette_light(t_light *light);
 t_color		return_palette_ambient(t_ambient *amb);
 
 //
@@ -140,7 +140,7 @@ int			copy_objs(t_scene original, t_scene *copy);
 
 //	Prototypes of functions in file render.c
 void		ft_render(t_data *data);
-void		null_farthest(t_object **o, t_ligth **l, t_hit l_rec, t_hit o_rec);
+void		null_farthest(t_object **o, t_light **l, t_hit l_rec, t_hit o_rec);
 
 //	Prototypes of functions in file lighting.c
 t_color		calc_light(t_scene *scene, t_hit *hit, t_ray ray, t_object *hit_o);
@@ -150,7 +150,7 @@ t_color		get_object_color(t_object *object);
 t_object	*find_hit_object(t_scene *scene, t_ray ray, t_hit *hit_record);
 
 //	Prototypes of functions in file light_utils.c
-t_ligth		*find_hit_light(t_scene *scene, t_ray ray, t_hit *record);
+t_light		*find_hit_light(t_scene *scene, t_ray ray, t_hit *record);
 
 //	Prototypes of functions in file hit_anything.c
 bool		hit_anything(t_scene *scene, t_ray ray, t_hit *record);

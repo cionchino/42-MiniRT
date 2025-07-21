@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 14:05:33 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/21 14:11:23 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/21 18:18:44 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ static void	print_info(int keysym, char *s, double_t ratio, t_color color);
 
 void	light_change(int keysym, t_data *data)
 {
-	t_ligth	*light;
+	t_light	*light;
 
 	light = data->sel_light;
 	if (light == NULL)

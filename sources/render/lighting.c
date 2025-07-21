@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 14:16:58 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/21 14:18:52 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/21 18:18:43 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ t_color	calc_light(t_scene *scene, t_hit *hit, t_ray ray, t_object *hit_o)
 	i = 0;
 	while (i < scene->num_lights)
 	{
-		l.light = &scene->ligths[i];
+		l.light = &scene->lights[i];
 		l.l_dist = v3_dist(hit->point, l.light->point);
 		l.l_dir = v3_unit_vector(v3_diff(l.light->point, hit->point));
 		if (is_in_shadow(scene, l, hit) == FALSE)

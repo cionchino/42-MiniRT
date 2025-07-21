@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 14:05:50 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/21 14:05:50 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/21 18:18:44 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,7 +90,7 @@ static void	cylinder_translate(int keysym, t_cam_sett *set, t_cylinder *cy)
 
 void	light_translate(int keysym, t_data *data)
 {
-	t_ligth		*light;
+	t_light		*light;
 	t_cam_sett	*set;
 
 	set = data->render->camera;

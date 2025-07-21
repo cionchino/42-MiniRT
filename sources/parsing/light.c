@@ -6,13 +6,13 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 16:05:55 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/21 16:05:55 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/21 18:18:43 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <miniRT.h>
 
-static void	fill_ratio(t_data *data, t_ligth *light, char *value)
+static void	fill_ratio(t_data *data, t_light *light, char *value)
 {
 	if (ft_is_num_sign(value, TRUE) == FALSE || ft_is_double(value) == FALSE)
 		data->errnmb = ERATIO;
@@ -26,7 +26,7 @@ static void	fill_ratio(t_data *data, t_ligth *light, char *value)
 	light->ratio = ft_atof(value);
 }
 
-static void	fill_coordinate(t_data *data, t_ligth *light, char **matrix)
+static void	fill_coordinate(t_data *data, t_light *light, char **matrix)
 {
 	int	i;
 
@@ -48,7 +48,7 @@ static void	fill_coordinate(t_data *data, t_ligth *light, char **matrix)
 	free_matrix(matrix);
 }
 
-static int	fill_color(t_ligth *light, char **matrix)
+static int	fill_color(t_light *light, char **matrix)
 {
 	int	i;
 
@@ -73,14 +73,14 @@ static int	fill_color(t_ligth *light, char **matrix)
 	return (TRUE);
 }
 
-t_ligth	*light(char **coordinate, t_data *data)
+t_light	*light(char **coordinate, t_data *data)
 {
-	t_ligth	*light;
+	t_light	*light;
 	char	**matrix;
 
 	if (num_args(coordinate, 3) == FALSE)
 		return (data->errnmb = EINVAFF, NULL);
-	light = malloc(sizeof(t_ligth));
+	light = malloc(sizeof(t_light));
 	if (light == NULL)
 		return (data->errnmb = errno, NULL);
 	matrix = ft_split(coordinate[0], ',');

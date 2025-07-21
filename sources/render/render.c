@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 14:17:16 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/21 14:17:16 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/21 18:18:43 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ static int	ft_ray_color(t_ray ray, t_scene *scene)
 	t_hit		o_record;
 	t_hit		l_record;
 	t_object	*hit_object;
-	t_ligth		*hit_light;
+	t_light		*hit_light;
 
 	hit_object = find_hit_object(scene, ray, &o_record);
 	hit_light = find_hit_light(scene, ray, &l_record);
@@ -79,7 +79,7 @@ static int	ft_ray_color(t_ray ray, t_scene *scene)
 		color.green, color.blue));
 }
 
-void	null_farthest(t_object **o, t_ligth **l, t_hit l_rec, t_hit o_rec)
+void	null_farthest(t_object **o, t_light **l, t_hit l_rec, t_hit o_rec)
 {
 	if (o_rec.t < l_rec.t)
 		*l = NULL;

@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 14:00:13 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/21 15:34:24 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/21 18:18:43 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ void	ft_clean_scene(void *p, unsigned int i)
 	(void) scene;
 	free_camera(&scene->camera);
 	free_ambient(&scene->ambient);
-	free_ligths(&scene->ligths);
+	free_lights(&scene->lights);
 	free_objects(scene->objects, i);
 	free(scene);
 }

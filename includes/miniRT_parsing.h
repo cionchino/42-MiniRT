@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 13:50:16 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/21 16:05:06 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/21 18:18:44 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ int			check_value_norm_to_one(char **matrix, int skip);
 
 t_ambient	*ambient_light(char **coordinate, t_data *data);
 t_camera	*camera(char **coordinate, t_data *data);
-t_ligth		*light(char **coordinate, t_data *data);
+t_light		*light(char **coordinate, t_data *data);
 t_sphere	*sphere(char **coordinate, t_data *data);
 t_plane		*plane(char **coordinate, t_data *data, char **matr);
 t_cylinder	*cylinder(char **coords, t_data *data, char **m, t_cylinder *cy);
@@ -50,11 +50,11 @@ t_cylinder	*cylinder(char **coords, t_data *data, char **m, t_cylinder *cy);
 /*--------------------------------*/
 
 int			parse_scene(int argc, char **argv, t_data *data);
-t_ligth		*add_light(t_ligth *light, t_data *data);
+t_light		*add_light(t_light *light, t_data *data);
 int			add_object(void *object, t_data *data, int typea);
 t_ambient	*ambient_light(char **coordinate, t_data *data);
 t_camera	*Camera(char **coordinate, t_data *data);
-t_ligth		*Light(char **coordinate, t_data *data);
+t_light		*Light(char **coordinate, t_data *data);
 t_sphere	*Sphere(char **coordinate, t_data *data);
 t_plane		*Plane(char **coordinate, t_data *data);
 t_cylinder	*Cylinder(char **coordinate, t_data *data);

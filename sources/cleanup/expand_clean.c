@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 14:00:28 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/21 14:01:44 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/21 18:18:44 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,12 +28,12 @@ void	free_ambient(t_ambient **ambient)
 	*ambient = NULL;
 }
 
-void	free_ligths(t_ligth **ligths)
+void	free_lights(t_light **lights)
 {
-	if (*ligths == NULL)
+	if (*lights == NULL)
 		return ;
-	free(*ligths);
-	*ligths = NULL;
+	free(*lights);
+	*lights = NULL;
 }
 
 void	free_objects(t_object *object, unsigned int num)

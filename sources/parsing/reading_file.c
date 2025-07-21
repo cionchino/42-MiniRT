@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 16:06:20 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/21 16:38:09 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/21 18:18:43 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,8 @@ static int	check_format_app(char **matrix, t_data *data)
 {
 	if (ft_strncmp(matrix[0], "L", ft_strlen(matrix[0])) == 0)
 	{
-		data->scene->ligths = add_light(light(&matrix[1], data), data);
-		if (data->scene->ligths == NULL)
+		data->scene->lights = add_light(light(&matrix[1], data), data);
+		if (data->scene->lights == NULL)
 			return (data->errnmb);
 	}
 	else if (ft_strncmp(matrix[0], "sp", ft_strlen(matrix[0])) == 0)

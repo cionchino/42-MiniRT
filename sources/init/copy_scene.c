@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 14:26:40 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/21 15:09:38 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/21 18:18:43 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,15 +17,15 @@ static int	copy_light(t_scene original, t_scene *copy)
 	unsigned int	i;
 
 	i = 0;
-	copy->ligths = (t_ligth *) malloc(sizeof(t_ligth) * original.num_lights);
-	if (copy->ligths == NULL)
+	copy->lights = (t_light *) malloc(sizeof(t_light) * original.num_lights);
+	if (copy->lights == NULL)
 		return (ft_malloc_error(NULL, NULL), FAIL);
 	while (i < original.num_lights)
 	{
-		copy->ligths[i].color = original.ligths[i].color;
-		copy->ligths[i].def_color = original.ligths[i].def_color;
-		copy->ligths[i].point = original.ligths[i].point;
-		copy->ligths[i].ratio = original.ligths[i].ratio;
+		copy->lights[i].color = original.lights[i].color;
+		copy->lights[i].def_color = original.lights[i].def_color;
+		copy->lights[i].point = original.lights[i].point;
+		copy->lights[i].ratio = original.lights[i].ratio;
 		i++;
 	}
 	copy->num_lights = original.num_lights;
@@ -58,7 +58,7 @@ static void	set_all_nill(t_scene *copy)
 {
 	copy->ambient = NULL;
 	copy->camera = NULL;
-	copy->ligths = NULL;
+	copy->lights = NULL;
 	copy->num_lights = 0;
 	copy->objects = NULL;
 	copy->num_objects = 0;
