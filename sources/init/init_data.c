@@ -1,7 +1,19 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   init_data.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/21 14:26:44 by daromoli          #+#    #+#             */
+/*   Updated: 2025/07/21 14:47:40 by daromoli         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include <miniRT.h>
 
 static void	ft_init_events(t_data *data);
+static void	ft_init_data_to_null(t_data *data);
 
 /*
 PARAMETERS
@@ -18,38 +30,31 @@ Struct data which contains all the info of the program.
 t_data	*ft_init_data(int argc, char **argv)
 {
 	t_data	*data;
-	int exit_status;
+	int		exit_status;
 
 	data = (t_data *) ft_calloc(1, sizeof(t_data));
 	if (data == NULL)
 		return (ft_malloc_error(NULL, NULL), NULL);
-	data->errnmb = SUCCESS;
-	data->sel_obj = NULL;
-	data->sel_light = NULL;
-	data->sel_amb = FALSE;
-	data->render = NULL;
-	data->scene = NULL;
-	data->mlx = NULL;
-	// LUIS METTI QUA IL TUO PARSING
+	ft_init_data_to_null(data);
 	parse_scene(argc, argv, data);
-	if(data->errnmb != SUCCESS)
-	{
-		exit_status = data->errnmb;
-		ft_cleanup(data);
-		exit(exit_status);
-	}
-	print_scene_summary(data->scene);
+	if (data->errnmb != SUCCESS)
+		return (exit_status = data->errnmb, ft_cleanup(data), \
+			exit(exit_status), NULL);
 	data->scene_bck = ft_copy_scene(data->scene);
+	if (data->scene_bck == NULL)
+		return (exit_status = data->errnmb, ft_cleanup(data), \
+			exit(exit_status), NULL);
 	data->render = ft_init_rendering_options(data->scene);
 	if (data->render == NULL)
-		return (ft_cleanup(data), NULL);
+		return (exit_status = data->errnmb, ft_cleanup(data), \
+			exit(exit_status), NULL);
 	data->mlx = ft_init_mlx();
 	if (data->mlx == NULL)
-		return (ft_cleanup(data), NULL);
+		return (exit_status = data->errnmb, ft_cleanup(data), \
+			exit(exit_status), NULL);
 	ft_init_events(data);
 	return (data);
 }
-
 
 /*
 PARAMETERS
@@ -146,4 +151,18 @@ static void	ft_init_events(t_data *data)
 		ft_handle_mouse, data);
 	mlx_hook(data->mlx->mlx_window, DestroyNotify, StructureNotifyMask, \
 		ft_handle_close, data);
+}
+
+static void	ft_init_data_to_null(t_data *data)
+{
+	if (data == NULL)
+		return ;
+	data->mlx = NULL;
+	data->scene = NULL;
+	data->scene_bck = NULL;
+	data->render = NULL;
+	data->sel_obj = NULL;
+	data->sel_light = NULL;
+	data->sel_amb = FALSE;
+	data->errnmb = SUCCESS;
 }

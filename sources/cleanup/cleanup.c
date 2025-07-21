@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 14:00:13 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/21 14:00:52 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/21 14:54:49 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,8 +31,7 @@ void	ft_cleanup(void *p)
 	data = (t_data *) p;
 	ft_clean_mlx(data->mlx);
 	ft_clean_scene(data->scene, data->scene->num_objects);
-	if (data->scene_bck != NULL)
-		ft_clean_scene(data->scene_bck, data->scene_bck->num_objects);
+	ft_clean_scene(data->scene_bck, data->scene_bck->num_objects);
 	ft_clean_render(data->render);
 	free(data);
 }

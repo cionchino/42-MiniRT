@@ -6,7 +6,7 @@
 #    By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/02/17 09:59:56 by daromoli          #+#    #+#              #
-#    Updated: 2025/07/21 14:15:51 by daromoli         ###   ########.fr        #
+#    Updated: 2025/07/21 14:27:49 by daromoli         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -42,8 +42,7 @@ SOURCES =	sources/main.c							\
 			copy_scene.c							\
 			copy_scene_obj.c						\
 			init_data.c								\
-			init_render.c							\
-			init_scene.c)							\
+			init_render.c)							\
 			$(addprefix sources/render/,			\
 			render.c								\
 			rays.c									\

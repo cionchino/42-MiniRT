@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 13:50:04 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/21 13:53:56 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/21 15:05:36 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -128,7 +128,7 @@ t_scene		*ft_init_scene(void);
 t_scene		*ft_copy_scene(t_scene *scene);
 
 //	Prototypes of functions in file init_scene_obj.c
-void		copy_obj(t_scene original, t_scene *copy);
+int			copy_objs(t_scene original, t_scene *copy);
 
 //
 //		PARSING
