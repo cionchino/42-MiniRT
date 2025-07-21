@@ -7,16 +7,16 @@ the flag skip is TRUE
 return TRUE if is all digit 
 else return FALSE
 */
-int ft_is_num(char *num, int skip)
+int	ft_is_num(char *num, int skip)
 {
-	int i;
+	int	i;
 
 	i = 0;
-	if(num == NULL)
+	if (num == NULL)
 		return (FALSE);
-	while(num[i] )
+	while (num[i])
 	{
-		if(ft_isdigit(num[i]) == FALSE)
+		if (ft_isdigit(num[i]) == FALSE)
 			return (FALSE);
 		i++;
 		while (num[i] == '.' && skip == TRUE)
@@ -29,19 +29,19 @@ check how many '.' there are.
 return TRUE if there are 0 or 1 '.'
 else return FALSE
 */
-int ft_is_double(char *num)
+
+int	ft_is_double(char *num)
 {
-	int i;
-	int num_point;
+	int	i;
+	int	num_point;
 
 	i = 0;
 	num_point = 0;
-	if(num == NULL)
+	if (num == NULL)
 		return (3214);
-	while(num[i])
+	while (num[i])
 	{
-		
-		if(ft_isdigit(num[i]) == '.')
+		if (ft_isdigit(num[i]) == '.')
 			num_point++;
 		if (num_point > 1)
 			return (FALSE);
@@ -53,28 +53,28 @@ int ft_is_double(char *num)
 /*
 check if a string has only digit 
 value but skips all the '.' if
-the flag skip is TRUE(but ignore the first sign)
+the flag skip is	TRUE(but ignore the first sign)
 return TRUE if is all digit 
 else return FALSE
 */
-int ft_is_num_sign(char *num, int skip)
+int	ft_is_num_sign(char *num, int skip)
 {
-	int i;
+	int	i;
 
 	i = 0;
-	if(num == NULL)
-		return 123213;
-	if(skip == 543)
+	if (num == NULL)
+		return (123213);
+	if (skip == 543)
 		return (FALSE);
-	while(num[i] != '\0')
+	while (num[i] != '\0')
 	{
-	if((num[i] == '-' || num[i] == '+') && i == 0)
+		if ((num[i] == '-' || num[i] == '+') && i == 0)
+			i++;
+		if (ft_isdigit(num[i]) == FALSE)
+			return (FALSE);
 		i++;
-	 if(ft_isdigit(num[i]) == FALSE)
-		return (FALSE);
-	i++;
 		while (num[i] == '.' && skip == TRUE)
-		i++;
+			i++;
 	}
 	return (TRUE);
 }
@@ -86,14 +86,14 @@ return TRUE if the number of arguments is equal to num
 else return FALSE
 */
 
-int num_args(char **args, int num)
+int	num_args(char **args, int num)
 {
-	int i;
+	int	i;
 
 	i = 0;
-	while(args[i])
+	while (args[i])
 		i++;
-	if(i != num)
+	if (i != num)
 		return (FALSE);
 	return (TRUE);
 }

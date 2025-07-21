@@ -1,13 +1,14 @@
 #include <miniRT.h>
 
-static void fill_cordinate(t_data *data, t_plane *plane, char **matrix)
+static void	fill_cordinate(t_data *data, t_plane *plane, char **matrix)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (matrix[i] != NULL)
 	{
-		if (ft_is_num_sign(matrix[i], TRUE) == FALSE || ft_is_double(matrix[i]) == FALSE)
+		if (ft_is_num_sign(matrix[i], TRUE) == FALSE
+			|| ft_is_double(matrix[i]) == FALSE)
 			data->errnmb = ECOORDI;
 		i++;
 	}
@@ -21,35 +22,33 @@ static void fill_cordinate(t_data *data, t_plane *plane, char **matrix)
 	free_matrix(matrix);
 }
 
-
-int check_value_norm_to_one(char **matrix, int skip)
+int	check_value_norm_to_one(char **matrix, int skip)
 {
 	double_t	x;
 	double_t	y;
 	double_t	z;
 	double_t	magnitude;
 
-	if(skip != SUCCESS)
+	if (skip != SUCCESS)
 		return (FALSE);
 	x = ft_atof(matrix[0]);
 	y = ft_atof(matrix[1]);
 	z = ft_atof(matrix[2]);
-	
 	magnitude = sqrt(x * x + y * y + z * z);
-	
 	if (magnitude >= 0.99 && magnitude <= 1.01)
 		return (TRUE);
 	return (FALSE);
 }
 
-static void fill_normal(t_data *data, char **value, t_plane	*plane)
+static void	fill_normal(t_data *data, char **value, t_plane *plane)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (value[i] != NULL)
 	{
-		if (ft_is_num_sign(value[i], TRUE) == FALSE || ft_is_double(value[i]) == FALSE)
+		if (ft_is_num_sign(value[i], TRUE) == FALSE
+			|| ft_is_double(value[i]) == FALSE)
 			data->errnmb = ENORMAL;
 		i++;
 	}
@@ -65,9 +64,9 @@ static void fill_normal(t_data *data, char **value, t_plane	*plane)
 	free_matrix(value);
 }
 
-static int fill_color(t_data *data, t_plane	*plane, char **matrix)
+static int	fill_color(t_data *data, t_plane *plane, char **matrix)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (matrix[i] != NULL)
@@ -92,11 +91,9 @@ static int fill_color(t_data *data, t_plane	*plane, char **matrix)
 	return (TRUE);
 }
 
-
-t_plane *Plane(char **coordinate, t_data *data)
+t_plane	*plane(char **coordinate, t_data *data, char **matr)
 {
 	t_plane	*plane;
-	char	**matr;
 
 	if (num_args(coordinate, 3) == FALSE)
 		return (data->errnmb = EINVAFF, NULL);

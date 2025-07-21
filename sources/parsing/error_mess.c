@@ -1,6 +1,6 @@
 #include <miniRT.h>
 
-static char *type_of_error(int ev)
+static char	*type_of_error(int ev)
 {
 	if (ev == ECOLORS)
 		return ("Invalid color value");
@@ -50,8 +50,8 @@ int	ft_err_pri(char *func, char *s, t_data *data, int line)
 		ft_dprintf(STDERR_FILENO, "%s: %s\n", func, ft_strerror(ev));
 	else if (ev > 134 && ev < 145)
 	{
-		ft_dprintf(STDERR_FILENO, "%s: %s on line %d: %s\n",\
-		func, s, line, type_of_error(ev));
+		ft_dprintf(STDERR_FILENO, "%s: %s on line %d: %s\n", func, s, line, \
+		type_of_error(ev));
 		ev = 144;
 	}
 	else

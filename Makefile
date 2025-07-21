@@ -59,6 +59,7 @@ SOURCES =	sources/main.c							\
 			light_utils.c)							\
 			$(addprefix sources/parsing/,			\
 			ambient_light.c							\
+			add_obj.c								\
 			camera.c								\
 			control_conversion.c					\
 			cylinder.c								\
@@ -66,7 +67,7 @@ SOURCES =	sources/main.c							\
 			light.c									\
 			parsing.c								\
 			plane.c									\
-			print_scene.c							\
+			read_file_sec.c							\
 			reading_file.c							\
 			sphere.c								\
 			utils.c)

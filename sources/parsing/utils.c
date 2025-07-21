@@ -44,18 +44,19 @@ PARAMETERS
 matrix: double pointer to char array (char**)
 
 DESCRIPTION
-This function frees a matrix (array of strings) allocated with functions like ft_split.
+This function frees a matrix (array of strings) 
+allocated with functions like ft_split.
 
 RETURN VALUE
 None.
 */
 
-void free_matrix(char **matrix)
+void	free_matrix(char **matrix)
 {
-	int i;
+	int	i;
 
 	if (matrix == NULL)
-		return;
+		return ;
 	i = 0;
 	while (matrix[i] != NULL)
 	{
@@ -71,9 +72,9 @@ Removes newline character (\n) from the end of a string
 Modifies the string in place
 return pointer to the modified string
 */
-char *remove_newline(char *str)
+char	*remove_newline(char *str)
 {
-	int len;
+	int	len;
 
 	if (str == NULL)
 		return (NULL);

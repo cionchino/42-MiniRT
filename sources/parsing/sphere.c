@@ -1,13 +1,14 @@
 #include <miniRT.h>
 
-static void fill_cordinate(t_data *data, t_sphere *sphere, char **matrix)
+static void	fill_cordinate(t_data *data, t_sphere *sphere, char **matrix)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (matrix[i] != NULL)
 	{
-		if (ft_is_num_sign(matrix[i], TRUE) == FALSE || ft_is_double(matrix[i]) == FALSE)
+		if (ft_is_num_sign(matrix[i], TRUE) == FALSE
+			|| ft_is_double(matrix[i]) == FALSE)
 		{
 			data->errnmb = ECENTER;
 		}
@@ -19,31 +20,30 @@ static void fill_cordinate(t_data *data, t_sphere *sphere, char **matrix)
 	{
 		return (free_matrix(matrix));
 	}
-	
 	sphere->center.x = ft_atof(matrix[0]);
 	sphere->center.y = ft_atof(matrix[1]);
 	sphere->center.z = ft_atof(matrix[2]);
 	free_matrix(matrix);
 }
 
-static void fill_dia(t_data *data, char *value, t_sphere *sphere)
+static void	fill_dia(t_data *data, char *value, t_sphere *sphere)
 {
 	if (ft_is_num_sign(value, TRUE) == FALSE || ft_is_double(value) == FALSE)
 	{
 		data->errnmb = EDIAMET;
-		return;
+		return ;
 	}
 	if (ft_atof(value) <= 0)
 	{
 		data->errnmb = EDIAMET;
-		return;
+		return ;
 	}
 	sphere->diameter = ft_atof(value);
 }
 
-static int fill_color(t_data *data, t_sphere *sphere, char **matrix)
+static int	fill_color(t_data *data, t_sphere *sphere, char **matrix)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (matrix[i] != NULL)
@@ -68,12 +68,12 @@ static int fill_color(t_data *data, t_sphere *sphere, char **matrix)
 	return (TRUE);
 }
 
-t_sphere *Sphere(char **coordinate, t_data *data)
+t_sphere	*sphere(char **coordinate, t_data *data)
 {
-	t_sphere *sphere;
-	char **matrix;
+	t_sphere	*sphere;
+	char		**matrix;
 
-	if(num_args(coordinate, 3) == FALSE)
+	if (num_args(coordinate, 3) == FALSE)
 		return (data->errnmb = EINVAFF, NULL);
 	sphere = malloc(sizeof(t_sphere));
 	if (sphere == NULL)

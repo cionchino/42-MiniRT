@@ -1,13 +1,14 @@
 #include <miniRT.h>
 
-static void fill_cordinate(t_data *data, t_cylinder *cylinder, char **matrix)
+static void	fill_cordinate(t_data *data, t_cylinder *cylinder, char **matrix)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (matrix[i] != NULL)
 	{
-		if (ft_is_num_sign(matrix[i], TRUE) == FALSE || ft_is_double(matrix[i]) == FALSE)
+		if (ft_is_num_sign(matrix[i], TRUE) == FALSE
+			|| ft_is_double(matrix[i]) == FALSE)
 			data->errnmb = ECENTER;
 		i++;
 	}
@@ -21,7 +22,7 @@ static void fill_cordinate(t_data *data, t_cylinder *cylinder, char **matrix)
 	free_matrix(matrix);
 }
 
-static void fill_val(t_data *data, char *value, char *va, t_cylinder *cylinder)
+static void	fill_val(t_data *data, char *value, char *va, t_cylinder *cylinder)
 {
 	if (ft_is_num_sign(value, TRUE) == FALSE || ft_is_double(value) == FALSE)
 		data->errnmb = EDIAMET;
@@ -45,9 +46,9 @@ static void fill_val(t_data *data, char *value, char *va, t_cylinder *cylinder)
 	cylinder->height = ft_atof(va);
 }
 
-static int fill_color(t_data *data, t_cylinder *cylinder, char **matrix)
+static int	fill_color(t_data *data, t_cylinder *cylinder, char **matrix)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (matrix[i] != NULL)
@@ -72,14 +73,15 @@ static int fill_color(t_data *data, t_cylinder *cylinder, char **matrix)
 	return (TRUE);
 }
 
-static void fill_normal(t_data *data, char **value, t_cylinder *cylinder)
+static void	fill_normal(t_data *data, char **value, t_cylinder *cylinder)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (value[i] != NULL)
 	{
-		if (ft_is_num_sign(value[i], TRUE) == FALSE || ft_is_double(value[i]) == FALSE)
+		if (ft_is_num_sign(value[i], TRUE) == FALSE
+			|| ft_is_double(value[i]) == FALSE)
 			data->errnmb = ENORMAL;
 		i++;
 	}
@@ -95,33 +97,30 @@ static void fill_normal(t_data *data, char **value, t_cylinder *cylinder)
 	free_matrix(value);
 }
 
-t_cylinder *Cylinder(char **coordinate, t_data *data)
+t_cylinder	*cylinder(char **coordinate, t_data *data, char	**m, t_cylinder	*cy)
 {
-	t_cylinder *cylinder;
-	char **m;
-
-	if(num_args(coordinate, 5) == FALSE)
+	if (num_args(coordinate, 5) == FALSE)
 		return (data->errnmb = EINVAFF, NULL);
-	cylinder = malloc(sizeof(t_cylinder));
-	if (cylinder == NULL)
+	cy = malloc(sizeof(t_cylinder));
+	if (cy == NULL)
 		return (data->errnmb = errno, NULL);
 	m = ft_split(coordinate[0], ',');
 	if (m == NULL)
-		return (data->errnmb = errno, free(cylinder), NULL);
-	fill_cordinate(data, cylinder, m);
-	fill_val(data, coordinate[2], coordinate[3], cylinder);
+		return (data->errnmb = errno, free(cy), NULL);
+	fill_cordinate(data, cy, m);
+	fill_val(data, coordinate[2], coordinate[3], cy);
 	if (data->errnmb != SUCCESS)
-		return (free(cylinder), NULL);
+		return (free(cy), NULL);
 	m = ft_split(coordinate[1], ',');
 	if (m == NULL)
-		return (data->errnmb = errno, free(cylinder), NULL);
-	fill_normal(data, m, cylinder);
+		return (data->errnmb = errno, free(cy), NULL);
+	fill_normal(data, m, cy);
 	if (data->errnmb != SUCCESS)
-		return (free(cylinder), NULL);
+		return (free(cy), NULL);
 	m = ft_split(coordinate[4], ',');
 	if (m == NULL)
-		return (data->errnmb = errno, free(cylinder), NULL);
-	if (fill_color(data, cylinder, m) == FALSE)
-		return (data->errnmb = ECOLORS, free_matrix(m), free(cylinder), NULL);
-	return (free_matrix(m), cylinder);
+		return (data->errnmb = errno, free(cy), NULL);
+	if (fill_color(data, cy, m) == FALSE)
+		return (data->errnmb = ECOLORS, free_matrix(m), free(cy), NULL);
+	return (free_matrix(m), cy);
 }

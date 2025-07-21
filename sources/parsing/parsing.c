@@ -49,15 +49,15 @@ int	parse_scene(int argc, char **argv, t_data *data)
 	data->scene->num_objects = 0;
 	if (check_num_args(argc, data) != SUCCESS)
 		return (data->errnmb);
-	if(check_file_valid(argv[1], data) != SUCCESS)
+	if (check_file_valid(argv[1], data) != SUCCESS)
 		return (data->errnmb);
-	if(check_file(argv[1], data) != SUCCESS)
+	if (check_file(argv[1], data) != SUCCESS)
 		return (data->errnmb);
-	if(data->scene->ambient == NULL || data->scene->ligths == NULL \
+	if (data->scene->ambient == NULL || data->scene->ligths == NULL
 		|| data->scene->camera == NULL)
-		{
-			data->errnmb = EINVAFF;
-			return(ft_err_pri(PROG_NAME, NULL, data, 0));
-		}
-	return(SUCCESS);
+	{
+		data->errnmb = EINVAFF;
+		return (ft_err_pri(PROG_NAME, NULL, data, 0));
+	}
+	return (SUCCESS);
 }

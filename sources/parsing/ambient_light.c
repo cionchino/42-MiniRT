@@ -1,55 +1,54 @@
 #include <miniRT.h>
 
-static int fill_color(char **n, t_ambient *amb)
+static int	fill_color(char **n, t_ambient *amb)
 {
-	int i;
+	int	i;
 
 	i = 0;
-	while(n[i])
+	while (n[i])
 	{
 		if (ft_is_num(n[i], FALSE) == FALSE)
 			return (FALSE);
 		i++;
 	}
-	if(i != 3)
+	if (i != 3)
 		return (FALSE);
-	if(atol(n[0]) < 0 || atol(n[0]) > 255)
-		return(FALSE);
-	amb->color.red = (int) atol(n[0]);
-	if(atol(n[1]) < 0 || atol(n[1]) > 255)
-		return(FALSE);
-	amb->color.green = (int) atol(n[1]);
-	if(atol(n[2]) < 0 || atol(n[2]) > 255)
-		return(FALSE);
-	amb->color.blue = (int) atol(n[2]);
+	if (atol(n[0]) < 0 || atol(n[0]) > 255)
+		return (FALSE);
+	amb->color.red = (int)atol(n[0]);
+	if (atol(n[1]) < 0 || atol(n[1]) > 255)
+		return (FALSE);
+	amb->color.green = (int)atol(n[1]);
+	if (atol(n[2]) < 0 || atol(n[2]) > 255)
+		return (FALSE);
+	amb->color.blue = (int)atol(n[2]);
 	return (TRUE);
 }
 
-static int fill_ratio(char *num)
+static int	fill_ratio(char *num)
 {
-
-	if(ft_is_num(num, TRUE) == FALSE || ft_is_double(num) == FALSE)
-		return(FALSE);
-	if(ft_atof(num) > 1 || ft_atof(num) < 0)
+	if (ft_is_num(num, TRUE) == FALSE || ft_is_double(num) == FALSE)
+		return (FALSE);
+	if (ft_atof(num) > 1 || ft_atof(num) < 0)
 		return (FALSE);
 	return (TRUE);
 }
 
-t_ambient *ambient_light(char **coordinate, t_data *data)
+t_ambient	*ambient_light(char **coordinate, t_data *data)
 {
-	t_ambient *ambient;
-	char **color;
+	t_ambient	*ambient;
+	char		**color;
 
 	if (num_args(coordinate, 2) == FALSE || data->scene->ambient != NULL)
 		return (data->errnmb = EINVAFF, NULL);
 	ambient = malloc(sizeof(t_ambient));
-	if(ambient == NULL)
-		return (data->errnmb= errno, NULL);	
-	if( fill_ratio(coordinate[0]) == FALSE )
+	if (ambient == NULL)
+		return (data->errnmb = errno, NULL);
+	if (fill_ratio(coordinate[0]) == FALSE)
 		return (data->errnmb = ERATIO, free(ambient), NULL);
 	color = ft_split(coordinate[1], ',');
-	if(color == NULL)
-		return (data->errnmb= errno, free(ambient), NULL);
+	if (color == NULL)
+		return (data->errnmb = errno, free(ambient), NULL);
 	if (fill_color(color, ambient) == FALSE)
 	{
 		data->errnmb = ECOLORS;
