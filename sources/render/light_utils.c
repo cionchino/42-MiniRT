@@ -2,8 +2,10 @@
 #include <miniRT.h>
 
 #define LIGHT_DIAMETER	0.2
+#define SHADOW_BIAS		0.001
 
-static t_ligth *single_light(t_scene *scene, t_ray ray, t_hit *rec, t_uint i);
+static t_ligth	*single_light(t_scene *scene, t_ray ray, t_hit *rec, t_uint i);
+static bool		is_behind_obj(t_scene *scene, t_ligth *light);
 
 t_ligth	*find_hit_light(t_scene *scene, t_ray ray, t_hit *record)
 {
@@ -27,7 +29,7 @@ t_ligth	*find_hit_light(t_scene *scene, t_ray ray, t_hit *record)
 	return (closest_light);
 }
 
-static t_ligth *single_light(t_scene *scene, t_ray ray, t_hit *rec, t_uint i)
+static t_ligth	*single_light(t_scene *scene, t_ray ray, t_hit *rec, t_uint i)
 {
 	t_ligth	*hit_light;
 	t_hit	tmp_record;
@@ -37,6 +39,8 @@ static t_ligth *single_light(t_scene *scene, t_ray ray, t_hit *rec, t_uint i)
 	hit_light = NULL;
 	tmp_record.full = FALSE;
 	light = &scene->ligths[i];
+	if (is_behind_obj(scene, light) == TRUE)
+		return (NULL);
 	ret = hit_sphere(light->point, LIGHT_DIAMETER, ray, &tmp_record);
 	if (ret == TRUE && (rec->full == FALSE || tmp_record.t < rec->t))
 	{
@@ -44,4 +48,31 @@ static t_ligth *single_light(t_scene *scene, t_ray ray, t_hit *rec, t_uint i)
 		hit_light = light;
 	}
 	return (hit_light);
+}
+
+/*
+DESCRIPTION
+This function verifies if the light is behind an object as seen from the camera.
+This is needed because the light on the screen is represented as a sphere, and
+sometimes it happens that the center of the sphere is behind an object, so it
+does not illuminate the face of the object seen from the camera, but part of the
+sphere is still visible. When that happens, I don't want to show the sphere.
+It works similarly to the function is_in_shadow in the file lighting.c.
+*/
+static bool	is_behind_obj(t_scene *scene, t_ligth *light)
+{
+	t_ray		ray;
+	t_hit		hit;
+	double_t	dist;
+
+	ray.dir = v3_unit_vector(v3_diff(light->point, scene->camera->point));
+	ray.origin = scene->camera->point;
+	hit.full = FALSE;
+	dist = v3_dist(scene->camera->point, light->point);
+	if (hit_anything(scene, ray, &hit) == TRUE)
+	{
+		if (hit.t < dist - SHADOW_BIAS)
+			return (TRUE);
+	}
+	return (FALSE);
 }
