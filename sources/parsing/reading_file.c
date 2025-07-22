@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 16:06:20 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/21 18:18:43 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/22 10:18:04 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,8 +70,10 @@ static int	check_format(char *line, t_data *data)
 	return (free_matrix(matrix), data->errnmb);
 }
 
-static int	lav_line(char *line, int *i)
+static int	lav_line(char *line)
 {
+	int	j;
+
 	if (line[0] == '#')
 	{
 		free(line);
@@ -80,9 +82,10 @@ static int	lav_line(char *line, int *i)
 	line = remove_newline(line);
 	if (line == NULL)
 		return (FALSE);
-	while (ft_isspace(line[*i]) && line[*i] != '\0')
-		(*i)++;
-	if (line[*i] == '\0')
+	j = 0;
+	while (ft_isspace(line[j]) && line[j] != '\0')
+		j++;
+	if (line[j] == '\0')
 	{
 		free(line);
 		return (FALSE);
@@ -90,7 +93,7 @@ static int	lav_line(char *line, int *i)
 	return (TRUE);
 }
 
-static int	reading(char *nf, t_data *data, int *n_li, int i)
+static int	reading(char *nf, t_data *data, int *n_li)
 {
 	int		fd;
 	char	*line;
@@ -102,7 +105,7 @@ static int	reading(char *nf, t_data *data, int *n_li, int i)
 		if (line == NULL)
 			break ;
 		(*n_li)++;
-		if (lav_line(line, &i) == FALSE)
+		if (lav_line(line) == FALSE)
 			continue ;
 		if (check_format(line, data) != SUCCESS)
 		{
@@ -124,7 +127,7 @@ int	check_file(char *file, t_data *data)
 
 	num_line = 0;
 	data->scene->num_objects = 0;
-	if (reading(file, data, &num_line, 0) != SUCCESS)
+	if (reading(file, data, &num_line) != SUCCESS)
 	{
 		ft_err_pri(PROG_NAME, file, data, num_line);
 		return (data->errnmb);
