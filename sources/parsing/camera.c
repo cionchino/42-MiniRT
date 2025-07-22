@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 16:05:34 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/21 21:59:57 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/22 12:38:46 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,7 +89,7 @@ static void	fill_fov(t_data *data, t_camera *camera, char *value)
 	if (data->errnmb == EFOV)
 		return ;
 	camera->fov = ft_atof(value);
-	if (camera->fov < 0 || camera->fov > 180)
+	if (camera->fov < 1 || camera->fov > 179)
 		data->errnmb = EFOV;
 }
 
