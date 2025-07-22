@@ -6,7 +6,7 @@
 #    By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/02/17 09:59:56 by daromoli          #+#    #+#              #
-#    Updated: 2025/07/21 14:27:49 by daromoli         ###   ########.fr        #
+#    Updated: 2025/07/22 12:34:22 by daromoli         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -208,7 +208,7 @@ $(MLX_PATH):
 
 
 #	Rules that compile the program miniRT and executes it with valgrind
-PROGRAM_ARGS = cacca.rt
+PROGRAM_ARGS = scenes/complex/all-white-complex-multiple-lights.rt
 
 .PHONY: valgrind
 valgrind: $(NAME)
@@ -218,6 +218,9 @@ valgrind: $(NAME)
 val: $(NAME)
 	$(VALGRIND) $(VAL_FLAGS) $(VAL_QFLAG) ./$(NAME) $(PROGRAM_ARGS)
 
+.PHONY: run
+run: $(NAME)
+	./$(NAME) $(PROGRAM_ARGS)
 
 #	The rule clean removes all the temporary generated files
 .PHONY: clean
