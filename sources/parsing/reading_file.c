@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 16:06:20 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/22 10:18:04 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/22 13:00:00 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,12 +93,13 @@ static int	lav_line(char *line)
 	return (TRUE);
 }
 
-static int	reading(char *nf, t_data *data, int *n_li)
+static int	reading(char *nf, t_data *data, int *n_li, int fd)
 {
-	int		fd;
 	char	*line;
 
 	fd = open(nf, O_RDONLY);
+	if (fd < 0)
+		return (data->errnmb = EINVALF, data->errnmb);
 	while (1)
 	{
 		line = get_next_line(fd);
@@ -118,7 +119,7 @@ static int	reading(char *nf, t_data *data, int *n_li)
 		}
 		free(line);
 	}
-	return (close(fd), (data->errnmb));
+	return (close(fd), data->errnmb);
 }
 
 int	check_file(char *file, t_data *data)
@@ -127,7 +128,7 @@ int	check_file(char *file, t_data *data)
 
 	num_line = 0;
 	data->scene->num_objects = 0;
-	if (reading(file, data, &num_line) != SUCCESS)
+	if (reading(file, data, &num_line, -1) != SUCCESS)
 	{
 		ft_err_pri(PROG_NAME, file, data, num_line);
 		return (data->errnmb);

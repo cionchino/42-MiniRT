@@ -6,7 +6,7 @@
 /*   By: daromoli <daromoli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 16:06:01 by daromoli          #+#    #+#             */
-/*   Updated: 2025/07/21 18:18:43 by daromoli         ###   ########.fr       */
+/*   Updated: 2025/07/22 12:47:01 by daromoli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,14 +20,18 @@ static int	check_file_valid(char *file, t_data *data)
 	int		fd;
 	char	str2[3];
 
+	if (!file)
+		return (data->errnmb = EINVALF, ft_err_pri(PROG_NAME, file, data, 0));
 	fd = open(file, O_RDONLY);
-	if (fd < 0 || !file)
+	if (fd < 0)
 		return (data->errnmb = EINVALF, ft_err_pri(PROG_NAME, file, data, 0));
 	str = ft_strrchr(file, '.');
 	if (!str)
-		return (data->errnmb = EINVALF, ft_err_pri(PROG_NAME, file, data, 0));
+		return (data->errnmb = EINVALF, close(fd), \
+			ft_err_pri(PROG_NAME, file, data, 0));
 	else if (str[1] != 'r' || str[2] != 't' || str[3] != '\0')
-		return (data->errnmb = EINVALF, ft_err_pri(PROG_NAME, file, data, 0));
+		return (data->errnmb = EINVALF, close(fd), \
+			ft_err_pri(PROG_NAME, file, data, 0));
 	if (read(fd, str2, 1) <= 0)
 	{
 		data->errnmb = EEMPTYF;
